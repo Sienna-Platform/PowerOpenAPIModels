@@ -203,7 +203,7 @@ const _SCHEMA_RESOURCE_DATA = Any[
         id="https://openapi.invalid/schema/external-b22424e257b193e5d5fb.json",
         retrieval="https://openapi.invalid/schema/external-b22424e257b193e5d5fb.json",
         media_type="application/schema+json",
-        json="{\"\$schema\":\"https://json-schema.org/draft/2020-12/schema\",\"description\":\"Supplemental attribute defining which existing generators mapped to a supply technology are eligible for retrofit.\",\"properties\":{\"id\":{\"description\":\"ID for individual component.\",\"type\":\"integer\"},\"eligible_generators\":{\"description\":\"Names of individual generation units mapped to this technology that can be retrofitted.\",\"type\":\"array\",\"items\":{\"type\":\"string\"}},\"retrofit_fraction\":{\"description\":\"Fraction of existing capacity that is eligible for retrofits. Units: 1.\",\"type\":\"number\",\"default\":1.0,\"x-unit\":\"1\",\"x-quantity\":\"Fraction\"},\"retrofit_cost\":{\"description\":\"Cost associated with retrofitting the eligible generators. Units: USD/MW.\",\"\$ref\":\"https://openapi.invalid/schema/external-bfc1913848b9653bdd99.json#/\$defs/ValueCurve\",\"x-unit\":\"USD/MW\"}},\"required\":[\"id\",\"eligible_generators\",\"retrofit_cost\"],\"title\":\"RetrofitPotential\",\"type\":\"object\"}",
+        json="{\"\$schema\":\"https://json-schema.org/draft/2020-12/schema\",\"description\":\"Supplemental attribute linking a retrofit: existing generators of a source supply technology that can be converted into a retrofit option supply technology. The same attribute is attached to both the source and the option, one attribute per source and option pair.\",\"properties\":{\"id\":{\"description\":\"ID for individual component.\",\"type\":\"integer\"},\"eligible_generators\":{\"description\":\"Names of the existing generation units of the source technology that can be retrofitted into the option technology.\",\"type\":\"array\",\"items\":{\"type\":\"string\"}},\"retrofit_efficiency\":{\"description\":\"Capacity of the option technology obtained per unit of source capacity retrofitted, e.g. below 1 when a retrofit derates the plant. Units: 1.\",\"type\":\"number\",\"default\":1.0,\"x-unit\":\"1\",\"x-quantity\":\"Fraction\"},\"retrofit_cost\":{\"description\":\"Cost associated with retrofitting the eligible generators. Units: USD/MW.\",\"\$ref\":\"https://openapi.invalid/schema/external-bfc1913848b9653bdd99.json#/\$defs/ValueCurve\",\"x-unit\":\"USD/MW\"}},\"required\":[\"id\",\"eligible_generators\"],\"title\":\"RetrofitPotential\",\"type\":\"object\"}",
     ),
     (
         id="https://openapi.invalid/schema/external-b4b9f1019c3a32b076ed.json",
@@ -228,6 +228,12 @@ const _SCHEMA_RESOURCE_DATA = Any[
         retrieval="https://openapi.invalid/schema/external-efe01904b38f03c0555a.json",
         media_type="application/schema+json",
         json="{\"\$schema\":\"https://json-schema.org/draft/2020-12/schema\",\"description\":\"Policy requirement that the total capacity of all eligible technologies in the target year be less than the specified limit in MW.\",\"properties\":{\"id\":{\"description\":\"ID for individual component.\",\"type\":\"integer\"},\"name\":{\"description\":\"Name of the component.\",\"type\":\"string\"},\"available\":{\"description\":\"Indicator of whether the component is connected and online (`true`) or disconnected, offline, or down (`false`).\",\"type\":\"boolean\"},\"target_year\":{\"description\":\"Year in which this requirement is applied.\",\"type\":\"integer\"},\"max_capacity_mw\":{\"description\":\"Maximum total capacity across all eligible resources. Units: MW.\",\"type\":\"number\",\"x-unit\":\"MW\"}},\"required\":[\"name\",\"id\",\"available\"],\"title\":\"MaximumCapacityRequirements\",\"type\":\"object\"}",
+    ),
+    (
+        id="https://openapi.invalid/schema/external-f9ab7078fc2ea0e1c154.json",
+        retrieval="https://openapi.invalid/schema/external-f9ab7078fc2ea0e1c154.json",
+        media_type="application/schema+json",
+        json="{\"\$schema\":\"https://json-schema.org/draft/2020-12/schema\",\"description\":\"A projected demand in a region: an exogenous load profile that must be served, with optional voluntary curtailment and time shifting. A demand with existing loads in the base system takes its peak from them and grows from the base year; a new demand starts in its construction year at `peak_demand_mw`. Conforming demands grow by `growth_rate`. Curtailment up to `max_demand_curtailment` is priced by `curtailment_cost`, and the rest of the demand by `value_of_lost_load`.\",\"properties\":{\"id\":{\"description\":\"ID for individual component.\",\"type\":\"integer\"},\"name\":{\"description\":\"Name of the component.\",\"type\":\"string\"},\"available\":{\"description\":\"Indicator of whether the component is connected and online (`true`) or disconnected, offline, or down (`false`).\",\"type\":\"boolean\",\"default\":true},\"power_systems_type\":{\"description\":\"Corresponding type to be used in PCM modeling.\",\"type\":\"string\"},\"region\":{\"description\":\"Location where the component applies. Can be a zone or node.\",\"type\":\"array\",\"items\":{\"type\":\"integer\"}},\"peak_demand_mw\":{\"description\":\"Peak demand. Demands with existing loads in the base system derive their peak demand from those loads, not from this value. Units: MW.\",\"type\":\"number\",\"default\":0.0,\"x-unit\":\"MW\"},\"construction_year\":{\"description\":\"The year in which a new demand starts. Should only be used for new demands.\",\"type\":\"integer\",\"default\":2020},\"growth_rate\":{\"description\":\"The annual growth rate of the demand, used to scale present-day loads into future projections. Only used for conforming demands. Units: 1.\",\"type\":\"number\",\"default\":0.0,\"x-unit\":\"1\",\"x-quantity\":\"Fraction\"},\"conformity\":{\"description\":\"Whether the demand is conforming (grows by `growth_rate`) or non-conforming (does not grow). Must be set for new demands.\",\"type\":\"string\",\"default\":\"UNDEFINED\"},\"max_demand_curtailment\":{\"description\":\"Maximum fraction of demand that can be curtailed voluntarily. Units: 1.\",\"type\":\"number\",\"default\":0.0,\"x-unit\":\"1\",\"x-quantity\":\"Fraction\"},\"curtailment_cost\":{\"description\":\"Cost of voluntary curtailment. A linear curve is a single price for all curtailable demand; a piecewise incremental curve gives tiers whose x coordinates are fractions of demand, from 0 to `max_demand_curtailment`, and whose slopes are prices. Units: USD/MWh.\",\"\$ref\":\"https://openapi.invalid/schema/external-bfc1913848b9653bdd99.json#/\$defs/ValueCurve\",\"x-unit\":\"USD/MWh\"},\"value_of_lost_load\":{\"description\":\"Cost of involuntary shedding of the demand that cannot be curtailed. Units: USD/MWh.\",\"type\":\"number\",\"default\":1.0e8,\"x-unit\":\"USD/MWh\"},\"flexible_fraction\":{\"description\":\"Fraction of demand that can be shifted in time. Units: 1.\",\"type\":\"number\",\"default\":0.0,\"x-unit\":\"1\",\"x-quantity\":\"Fraction\"},\"max_demand_delay\":{\"description\":\"Maximum time that flexible demand can be delayed. Units: min.\",\"type\":\"number\",\"default\":0.0,\"x-unit\":\"min\"},\"max_demand_advance\":{\"description\":\"Maximum time that flexible demand can be served in advance. Units: min.\",\"type\":\"number\",\"default\":0.0,\"x-unit\":\"min\"},\"shift_efficiency\":{\"description\":\"Fraction of shifted energy that is kept. Represents energy losses due to time shifting. Units: 1.\",\"type\":\"number\",\"default\":1.0,\"x-unit\":\"1\",\"x-quantity\":\"Fraction\"},\"shift_cost\":{\"description\":\"Cost of shifting demand, per MWh shifted. Units: USD/MWh.\",\"\$ref\":\"https://openapi.invalid/schema/external-bfc1913848b9653bdd99.json#/\$defs/ValueCurve\",\"x-unit\":\"USD/MWh\"}},\"required\":[\"id\",\"name\",\"power_systems_type\"],\"title\":\"ProjectedDemand\",\"type\":\"object\"}",
     ),
     (
         id="https://openapi.invalid/schema/root.json",
@@ -274,11 +280,6 @@ const _SCHEMA_ROOT_DATA = Any[
     ),
     (
         resource="https://openapi.invalid/schema/external-58ab4ef9451f5ae59aa9.json",
-        pointer="",
-        dialect=SchemaEngine.dialect(:draft202012),
-    ),
-    (
-        resource="https://openapi.invalid/schema/external-6195854905af537ab71d.json",
         pointer="",
         dialect=SchemaEngine.dialect(:draft202012),
     ),
@@ -343,6 +344,11 @@ const _SCHEMA_ROOT_DATA = Any[
         dialect=SchemaEngine.dialect(:draft202012),
     ),
     (
+        resource="https://openapi.invalid/schema/external-f9ab7078fc2ea0e1c154.json",
+        pointer="",
+        dialect=SchemaEngine.dialect(:draft202012),
+    ),
+    (
         resource="https://openapi.invalid/schema/root.json",
         pointer="/components/schemas/AggregateTransportTechnology",
         dialect=SchemaEngine.dialect(:draft202012),
@@ -385,11 +391,6 @@ const _SCHEMA_ROOT_DATA = Any[
     (
         resource="https://openapi.invalid/schema/root.json",
         pointer="/components/schemas/CostCurve",
-        dialect=SchemaEngine.dialect(:draft202012),
-    ),
-    (
-        resource="https://openapi.invalid/schema/root.json",
-        pointer="/components/schemas/DemandRequirement",
         dialect=SchemaEngine.dialect(:draft202012),
     ),
     (
@@ -459,6 +460,11 @@ const _SCHEMA_ROOT_DATA = Any[
     ),
     (
         resource="https://openapi.invalid/schema/root.json",
+        pointer="/components/schemas/LoadCost",
+        dialect=SchemaEngine.dialect(:draft202012),
+    ),
+    (
+        resource="https://openapi.invalid/schema/root.json",
         pointer="/components/schemas/MaximumCapacityRequirements",
         dialect=SchemaEngine.dialect(:draft202012),
     ),
@@ -510,6 +516,11 @@ const _SCHEMA_ROOT_DATA = Any[
     (
         resource="https://openapi.invalid/schema/root.json",
         pointer="/components/schemas/ProductionVariableCostCurve",
+        dialect=SchemaEngine.dialect(:draft202012),
+    ),
+    (
+        resource="https://openapi.invalid/schema/root.json",
+        pointer="/components/schemas/ProjectedDemand",
         dialect=SchemaEngine.dialect(:draft202012),
     ),
     (
@@ -699,10 +710,7 @@ include("models/model_CapacityReserveMargin.jl")
 include("models/model_CarbonCaps.jl")
 include("models/model_CarbonTax.jl")
 include("models/model_ColocatedSupplyStorageTechnologyOperationCostsInverter.jl")
-include("models/model_DemandRequirementUnservedDemandCurve.jl")
 include("models/model_DemandSideTechnologyPricePerUnit.jl")
-include("models/model_DemandSideTechnologyShiftVariableCost.jl")
-include("models/model_DemandSideTechnologyCurtailmentCost.jl")
 include("models/model_EnergyShareRequirements.jl")
 include("models/model_ExistingDevices.jl")
 include("models/model_HourlyMatching.jl")
@@ -721,10 +729,10 @@ include("models/model_SupplyTechnologyOperationCosts.jl")
 include("models/model_SupplyTechnologyCapacityLimits.jl")
 include("models/model_AggregateTransportTechnology.jl")
 include("models/model_ColocatedSupplyStorageTechnology.jl")
-include("models/model_DemandRequirement.jl")
 include("models/model_DemandSideTechnology.jl")
 include("models/model_NodalACTransportTechnology.jl")
 include("models/model_NodalHVDCTransportTechnology.jl")
+include("models/model_ProjectedDemand.jl")
 include("models/model_RetirementPotential.jl")
 include("models/model_RetrofitPotential.jl")
 include("models/model_StorageTechnology.jl")
@@ -740,12 +748,8 @@ export CarbonCaps
 export CarbonTax
 export ColocatedSupplyStorageTechnology
 export ColocatedSupplyStorageTechnologyOperationCostsInverter
-export DemandRequirement
-export DemandRequirementUnservedDemandCurve
 export DemandSideTechnology
-export DemandSideTechnologyCurtailmentCost
 export DemandSideTechnologyPricePerUnit
-export DemandSideTechnologyShiftVariableCost
 export EnergyShareRequirements
 export ExistingDevices
 export HourlyMatching

@@ -12,18 +12,8 @@ function __init__()
     InfrastructureCoreOpenAPIModels.register_model_type!(
         ColocatedSupplyStorageTechnologyOperationCostsInverter,
     )
-    InfrastructureCoreOpenAPIModels.register_model_type!(DemandRequirement)
-    InfrastructureCoreOpenAPIModels.register_model_type!(
-        DemandRequirementUnservedDemandCurve,
-    )
     InfrastructureCoreOpenAPIModels.register_model_type!(DemandSideTechnology)
-    InfrastructureCoreOpenAPIModels.register_model_type!(
-        DemandSideTechnologyCurtailmentCost,
-    )
     InfrastructureCoreOpenAPIModels.register_model_type!(DemandSideTechnologyPricePerUnit)
-    InfrastructureCoreOpenAPIModels.register_model_type!(
-        DemandSideTechnologyShiftVariableCost,
-    )
     InfrastructureCoreOpenAPIModels.register_model_type!(EnergyShareRequirements)
     InfrastructureCoreOpenAPIModels.register_model_type!(ExistingDevices)
     InfrastructureCoreOpenAPIModels.register_model_type!(HourlyMatching)

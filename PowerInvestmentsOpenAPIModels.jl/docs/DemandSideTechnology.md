@@ -1,6 +1,6 @@
 # DemandSideTechnology
 
-Demand-side technology such as an electric vehicle fleet or a hydrogen electrolyzer. Its flexibility is described by how far demand may be delayed or advanced, how much of it may be curtailed, and the cost and energy losses of doing either.
+An end-use technology that consumes electricity and can be built, such as a hydrogen electrolyzer, direct air capture, or an industrial heat pump. Its consumption is a decision, valued by what it produces: `technology_efficiency` converts electricity into product and `price_per_unit` prices the product. It carries the capital and operating cost of new capacity together with its capacity limits, minimum consumption, and ramp limits.
 
 ## Properties
 Name | Type | Description | Notes
