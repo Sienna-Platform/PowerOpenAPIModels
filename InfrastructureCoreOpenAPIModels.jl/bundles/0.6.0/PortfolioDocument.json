@@ -713,11 +713,11 @@
           "description": "Energy cost of curtailed demand, USD per MWh. Units: USD/MWh."
         },
         "capital_costs": {
-          "$ref": "#/definitions/CapitalCost",
+          "$ref": "#/$defs/CapitalCost",
           "description": "Capital and interconnection cost for investing in a technology (capital cost in USD/MW)."
         },
         "financial_data": {
-          "$ref": "#/definitions/TechnologyFinancialData",
+          "$ref": "#/$defs/TechnologyFinancialData",
           "description": "Struct containing relevant financial information for a technology."
         },
         "id": {
@@ -739,7 +739,7 @@
           "type": "string"
         },
         "operation_costs": {
-          "$ref": "#/definitions/LoadCost",
+          "$ref": "#/$defs/LoadCost",
           "description": "Fixed and variable O&M costs, the variable cost per MWh consumed. Units: USD/MWh."
         },
         "power_systems_type": {
@@ -1714,7 +1714,7 @@
           "type": "number"
         },
         "variable_operation_cost": {
-          "$ref": "#/definitions/CostCurve"
+          "$ref": "#/$defs/CostCurve"
         }
       },
       "required": [
@@ -2507,8 +2507,12 @@
           "type": "integer"
         },
         "curtailment_cost": {
-          "$ref": "#/definitions/ValueCurve",
+          "$ref": "#/$defs/ValueCurve",
           "description": "Cost of voluntary curtailment. A linear curve is a single price for all curtailable demand; a piecewise incremental curve gives tiers whose x coordinates are fractions of demand, from 0 to `max_demand_curtailment`, and whose slopes are prices. Units: USD/MWh."
+        },
+        "financial_data": {
+          "$ref": "#/$defs/TechnologyFinancialData",
+          "description": "Struct containing relevant financial information for a technology."
         },
         "flexible_fraction": {
           "default": 0.0,
@@ -2560,7 +2564,7 @@
           "type": "array"
         },
         "shift_cost": {
-          "$ref": "#/definitions/ValueCurve",
+          "$ref": "#/$defs/ValueCurve",
           "description": "Cost of shifting demand, per MWh shifted. Units: USD/MWh."
         },
         "shift_efficiency": {
@@ -2575,6 +2579,7 @@
         }
       },
       "required": [
+        "financial_data",
         "id",
         "name",
         "power_systems_type"
@@ -4211,7 +4216,7 @@
         },
         "ProjectedDemand": {
           "items": {
-            "$ref": "#/definitions/ProjectedDemand"
+            "$ref": "#/$defs/ProjectedDemand"
           },
           "type": "array"
         },
