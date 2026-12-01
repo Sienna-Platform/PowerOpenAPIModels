@@ -20,6 +20,7 @@ A projected demand in a region: an exogenous load profile that must be served, w
   - `max_demand_advance`: Maximum time that flexible demand can be served in advance. Units: min.
   - `shift_efficiency`: Fraction of shifted energy that is kept. Represents energy losses due to time shifting. Units: 1.
   - `shift_cost`: Cost of shifting demand, per MWh shifted. Units: USD/MWh.
+  - `financial_data`: Struct containing relevant financial information for a technology.
 """
 Base.@kwdef struct ProjectedDemand <: APIModel
     id::Int64
@@ -39,6 +40,7 @@ Base.@kwdef struct ProjectedDemand <: APIModel
     max_demand_advance::Union{Absent, Float64, Nothing} = ABSENT
     shift_efficiency::Union{Absent, Float64, Nothing} = ABSENT
     shift_cost::Union{Absent, Nothing, ProjectedDemandShiftCost} = ABSENT
+    financial_data::TechnologyFinancialData
     additional_properties::Dict{String, Any} = Dict{String, Any}()
 end
 _decode(::Type{ProjectedDemand}, value) = _decode(ProjectedDemand, value, true)
@@ -158,6 +160,11 @@ function _decode(::Type{ProjectedDemand}, _openapi_raw, _openapi_validate::Bool)
             _openapi_object["shift_cost"],
             false,
         ) : ABSENT
+    _openapi_field_financial_data = _decode_zoned(
+        TechnologyFinancialData,
+        _required(_openapi_object, "financial_data", "ProjectedDemand"),
+        false,
+    )
     _openapi_additional_properties = Dict{String, Any}()
     for (_openapi_key, _openapi_item) in _openapi_object
         String(_openapi_key) in (
@@ -178,6 +185,7 @@ function _decode(::Type{ProjectedDemand}, _openapi_raw, _openapi_validate::Bool)
             "max_demand_advance",
             "shift_efficiency",
             "shift_cost",
+            "financial_data",
         ) && continue
         _openapi_additional_properties[String(_openapi_key)] =
             _decode_zoned(Any, _openapi_item, false)
@@ -200,6 +208,7 @@ function _decode(::Type{ProjectedDemand}, _openapi_raw, _openapi_validate::Bool)
         max_demand_advance=_openapi_field_max_demand_advance,
         shift_efficiency=_openapi_field_shift_efficiency,
         shift_cost=_openapi_field_shift_cost,
+        financial_data=_openapi_field_financial_data,
         additional_properties=_openapi_additional_properties,
     )
 end
@@ -259,6 +268,10 @@ function _encode_unvalidated(_openapi_value::ProjectedDemand)
     )
     _openapi_value.shift_cost isa Absent ||
         (_openapi_output["shift_cost"] = _encode_unvalidated(_openapi_value.shift_cost))
+    _openapi_value.financial_data isa Absent || (
+        _openapi_output["financial_data"] =
+            _encode_unvalidated(_openapi_value.financial_data)
+    )
     for (_openapi_key, _openapi_item) in _openapi_value.additional_properties
         haskey(_openapi_output, _openapi_key) && throw(
             ArgumentError(
@@ -316,6 +329,8 @@ function _form_fields(_openapi_value::ProjectedDemand)
         push!(_openapi_output, "shift_efficiency" => _openapi_value.shift_efficiency)
     _openapi_value.shift_cost isa Absent ||
         push!(_openapi_output, "shift_cost" => _openapi_value.shift_cost)
+    _openapi_value.financial_data isa Absent ||
+        push!(_openapi_output, "financial_data" => _openapi_value.financial_data)
     append!(_openapi_output, collect(_openapi_value.additional_properties))
     return _openapi_output
 end

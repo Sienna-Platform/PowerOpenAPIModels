@@ -22,3 +22,4 @@ Name | Type | Description | Notes
 **`max_demand_advance`** | **`Union{Absent,Float64,Nothing}`** | Maximum time that flexible demand can be served in advance. Units: min. | [optional]
 **`shift_efficiency`** | **`Union{Absent,Float64,Nothing}`** | Fraction of shifted energy that is kept. Represents energy losses due to time shifting. Units: 1. | [optional]
 **`shift_cost`** | **`Union{Absent,Nothing,ProjectedDemandShiftCost}`** | Cost of shifting demand, per MWh shifted. Units: USD/MWh. | [optional]
+**`financial_data`** | **`TechnologyFinancialData`** | Struct containing relevant financial information for a technology. | [required]
