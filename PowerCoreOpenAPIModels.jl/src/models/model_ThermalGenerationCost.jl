@@ -6,7 +6,7 @@ Cost representation for thermal generation units
   - `fixed`: Fixed cost of keeping the unit online. For some cost represenations this field can be duplicative
   - `shut_down`: Cost to turn the unit off
   - `start_up`: Start-up cost can take linear or multi-stage cost
-  - `variable_operation_cost`: Variable production cost of a device, selected by `variable_cost_type` between a curve denominated directly in currency (`COST`) and one denominated in fuel with a separate fuel price (`FUEL`).
+  - `variable_operation_cost`: Variable production cost of a device, selected by `variable_cost_type` between a curve denominated directly in currency (`COST`) and one denominated in energy input (fuel or heat) with a separate price (`ENERGY_INPUT`).
 """
 Base.@kwdef struct ThermalGenerationCost <: APIModel
     cost_type::String = "THERMAL"

@@ -7,7 +7,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **`id`** | **`Int64`** | Unique integer identifier for this component. | [required]
 **`name`** | **`String`** | Name of the component. Components of the same type (e.g., `PowerLoad`) must have unique names, but components of different types (e.g., `PowerLoad` and `ACBus`) can have the same name. | [required]
-**`available`** | **`Bool`** | Indicator of whether the component is connected and online (`true`) or disconnected, offline, or down (`false`). Unavailable components are excluded during simulations. | [required]
+**`available`** | **`Bool`** | Indicator of whether the component is connected and online (`true`) or disconnected, offline, or down (`false`). | [required]
 **`active_power_flow_limits`** | **`MinMax`** | Minimum and maximum active power flow limits on the interface. Units: per power_units — NATURAL_UNITS: MW, COMPONENT_BASE: pu . | [required]
 **`violation_penalty`** | **`Union{Absent,Float64,Nothing}`** | Penalty cost for violating the flow limits in the interface. | [optional]
 **`direction_mapping`** | **`Union{Absent,Nothing,TransmissionInterfaceDirectionMapping}`** | Dictionary of the line `name`s in the interface and their direction of flow (1 or -1) relative to the flow of the interface. | [optional]

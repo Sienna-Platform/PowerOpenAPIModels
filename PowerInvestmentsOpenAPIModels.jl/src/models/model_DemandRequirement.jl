@@ -6,7 +6,7 @@ Demand requirements for a region. New demand enters at a stated peak in its cons
   - `id`: ID for individual component.
   - `name`: Name of the component.
   - `available`: Indicator of whether the component is connected and online (`true`) or disconnected, offline, or down (`false`).
-  - `power_systems_type`: Corresponding type to be used in PCM modeling.
+  - `power_systems_type`: Name of the operations component type that corresponds to this technology.
   - `conformity`: Indicator of how the demand requirement should conform to the load profile of existing technologies in the system. Should only be used for new demand requirements.
   - `growth_rate`: The annual growth rate of the demand requirement, used to scale present-day loads into future projections. Should only be used for conforming loads. Units: 1.
   - `new_demand_mw`: The value of the peak demand to be used for new DemandRequirements. Units: MW.

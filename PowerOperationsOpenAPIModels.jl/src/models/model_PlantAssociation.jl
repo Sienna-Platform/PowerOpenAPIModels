@@ -1,11 +1,11 @@
 """
     PlantAssociation
 
-Association between a power plant supplemental attribute and a generating unit, identifying the group the unit belongs to within the plant. Covers 1-to-n cases: ThermalPowerPlant shafts, HydroPowerPlant penstocks, RenewablePowerPlant PCCs, and CombinedCycleFractional exclusion groups. The semantics of group_index are determined by the parent plant's type.
+Association between a power plant supplemental attribute and a member unit, identifying the group the unit belongs to within the plant. Covers 1-to-n cases: ThermalPowerPlant shafts, HydroPowerPlant penstocks, RenewablePowerPlant PCCs, CombinedCycleFractional exclusion groups, and HybridPowerPlant members, which share the plant's single PCC. The semantics of group_index are determined by the parent plant's type.
 
   - `plant_id`: ID of the parent plant supplemental attribute
-  - `entity_id`: ID of the generating unit (entity) participating in the plant
-  - `group_index`: Group number within the plant (shaft, penstock, PCC, or exclusion group, depending on the parent plant's type)
+  - `entity_id`: ID of the member unit (entity) of the plant: a generator, or for a HybridPowerPlant also a load or a storage unit
+  - `group_index`: Group number within the plant (shaft, penstock, PCC, or exclusion group, depending on the parent plant's type). Always 1 for a HybridPowerPlant member, because the plant has one PCC.
 """
 Base.@kwdef struct PlantAssociation <: APIModel
     plant_id::Int64

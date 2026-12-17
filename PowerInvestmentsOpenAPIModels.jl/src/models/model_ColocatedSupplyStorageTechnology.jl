@@ -6,7 +6,7 @@ Supply technology co-located with storage behind a shared grid connection. The g
   - `id`: ID for individual component.
   - `name`: Name of the component.
   - `available`: Indicator of whether the component is connected and online (`true`) or disconnected, offline, or down (`false`).
-  - `power_systems_type`: Corresponding type to be used in PCM modeling.
+  - `power_systems_type`: Name of the operations component type that corresponds to this technology.
   - `region`: Location where the component applies. Can be a zone or node.
   - `financial_data`: Struct containing relevant financial information for a technology.
   - `supply_technology`: The ID of the underlying supply technology (e.g., wind or solar) co-located with storage.

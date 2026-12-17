@@ -5,9 +5,8 @@ A Non-Capacitor Line Commutated Converter (LCC)-HVDC transmission line. As imple
 
   - `id`: Unique integer identifier for this component.
   - `name`: Name of the component. Components of the same type (e.g., `PowerLoad`) must have unique names, but components of different types (e.g., `PowerLoad` and `ACBus`) can have the same name.
-  - `available`: Indicator of whether the component is connected and online (`true`) or disconnected, offline, or down (`false`). Unavailable components are excluded during simulations.
+  - `available`: Indicator of whether the component is connected and online (`true`) or disconnected, offline, or down (`false`).
   - `arc`: An Arc defining this line `from` a rectifier bus `to` an inverter bus. The rectifier bus must be specified in the `from` bus and inverter bus in the `to` bus.
-  - `active_power_flow`: Initial condition of active power flow on the line. Units: per power_units — NATURAL_UNITS: MW, COMPONENT_BASE: pu .
   - `r`: Series resistance of the DC line. Units: ohm.
   - `power_transfer_setpoint`: Scheduled power transfer, used when `control_mode` is `POWER`; `null` otherwise. Must not be specified in per-unit. A positive value is the power consumed at the rectifier bus; a negative value is the power delivered at the inverter bus (its absolute value is the generated power at the inverter bus). Units: per power_units — NATURAL_UNITS: MW, COMPONENT_BASE: pu .
   - `current_transfer_setpoint`: Scheduled current transfer, used when `control_mode` is `CURRENT`; `null` otherwise. Units: kA.
@@ -27,16 +26,14 @@ A Non-Capacitor Line Commutated Converter (LCC)-HVDC transmission line. As imple
   - `compounding_resistance`: Compounding Resistance. This parameter is for control of the DC voltage in the rectifier or inverter end. For inverter DC voltage control, the parameter is set to zero; for rectifier DC voltage control, the parameter is set to the DC line resistance; otherwise, set to a fraction of the DC line resistance. Units: ohm.
   - `min_compounding_voltage`: Minimum compounded voltage. Only used in constant gamma operation (gamma_min = gamma_max), and the AC transformer is used to control the DC voltage. Units: kV.
   - `rectifier_transformer_ratio`: Rectifier transformer ratio between the primary and secondary side AC voltages. Units: 1.
-  - `rectifier_tap_setting`: Rectifier transformer tap setting. Units: 1.
+  - `rectifier_tap_setting`: Rectifier transformer tap. A solve uses it as the start position; the solved tap is an output. Units: 1.
   - `rectifier_tap_limits`: Minimum and maximum rectifier tap limits as a ratio between the primary and secondary side AC voltages. Units: 1.
   - `rectifier_tap_step`: Rectifier transformer tap step value. Units: 1.
-  - `rectifier_delay_angle`: Rectifier firing delay angle (alpha). Units: rad.
   - `rectifier_capacitor_reactance`: Commutating rectifier capacitor reactance magnitude per bridge. Units: ohm.
   - `inverter_transformer_ratio`: Inverter transformer ratio between the primary and secondary side AC voltages. Units: 1.
-  - `inverter_tap_setting`: Inverter transformer tap setting. Units: 1.
+  - `inverter_tap_setting`: Inverter transformer tap. A solve uses it as the start position; the solved tap is an output. Units: 1.
   - `inverter_tap_limits`: Minimum and maximum inverter tap limits as a ratio between the primary and secondary side AC voltages. Units: 1.
   - `inverter_tap_step`: Inverter transformer tap step value. Units: 1.
-  - `inverter_extinction_angle`: Inverter extinction angle (gamma). Units: rad.
   - `inverter_capacitor_reactance`: Commutating inverter capacitor reactance magnitude per bridge. Units: ohm.
   - `rating`: Transfer rating of the DC line, independent of the converter ratings at each end. Units: per power_units — NATURAL_UNITS: MVA, COMPONENT_BASE: pu .
   - `rating_from`: Converter rating in the `from` bus. Absent means the converter imposes no limit beyond `rating`. Units: per power_units — NATURAL_UNITS: MVA, COMPONENT_BASE: pu .
@@ -53,7 +50,6 @@ Base.@kwdef struct TwoTerminalLCCLine <: APIModel
     name::String
     available::Bool
     arc::Int64
-    active_power_flow::Float64
     r::Float64
     power_transfer_setpoint::Union{Absent, Union{Float64, Nothing}} = ABSENT
     current_transfer_setpoint::Union{Absent, Union{Float64, Nothing}} = ABSENT
@@ -76,13 +72,11 @@ Base.@kwdef struct TwoTerminalLCCLine <: APIModel
     rectifier_tap_setting::Union{Absent, Float64, Nothing} = ABSENT
     rectifier_tap_limits::Union{Absent, Nothing, MinMax} = ABSENT
     rectifier_tap_step::Union{Absent, Float64, Nothing} = ABSENT
-    rectifier_delay_angle::Union{Absent, Float64, Nothing} = ABSENT
     rectifier_capacitor_reactance::Union{Absent, Float64, Nothing} = ABSENT
     inverter_transformer_ratio::Union{Absent, Float64, Nothing} = ABSENT
     inverter_tap_setting::Union{Absent, Float64, Nothing} = ABSENT
     inverter_tap_limits::Union{Absent, Nothing, MinMax} = ABSENT
     inverter_tap_step::Union{Absent, Float64, Nothing} = ABSENT
-    inverter_extinction_angle::Union{Absent, Float64, Nothing} = ABSENT
     inverter_capacitor_reactance::Union{Absent, Float64, Nothing} = ABSENT
     rating::Float64
     rating_from::Union{Absent, Float64, Nothing} = ABSENT
@@ -122,11 +116,6 @@ function _decode(::Type{TwoTerminalLCCLine}, _openapi_raw, _openapi_validate::Bo
     )
     _openapi_field_arc =
         _decode_zoned(Int64, _required(_openapi_object, "arc", "TwoTerminalLCCLine"), false)
-    _openapi_field_active_power_flow = _decode_zoned(
-        Float64,
-        _required(_openapi_object, "active_power_flow", "TwoTerminalLCCLine"),
-        false,
-    )
     _openapi_field_r =
         _decode_zoned(Float64, _required(_openapi_object, "r", "TwoTerminalLCCLine"), false)
     _openapi_field_power_transfer_setpoint =
@@ -258,13 +247,6 @@ function _decode(::Type{TwoTerminalLCCLine}, _openapi_raw, _openapi_validate::Bo
             _openapi_object["rectifier_tap_step"],
             false,
         ) : ABSENT
-    _openapi_field_rectifier_delay_angle =
-        haskey(_openapi_object, "rectifier_delay_angle") ?
-        _decode_zoned(
-            Union{Absent, Float64, Nothing},
-            _openapi_object["rectifier_delay_angle"],
-            false,
-        ) : ABSENT
     _openapi_field_rectifier_capacitor_reactance =
         haskey(_openapi_object, "rectifier_capacitor_reactance") ?
         _decode_zoned(
@@ -298,13 +280,6 @@ function _decode(::Type{TwoTerminalLCCLine}, _openapi_raw, _openapi_validate::Bo
         _decode_zoned(
             Union{Absent, Float64, Nothing},
             _openapi_object["inverter_tap_step"],
-            false,
-        ) : ABSENT
-    _openapi_field_inverter_extinction_angle =
-        haskey(_openapi_object, "inverter_extinction_angle") ?
-        _decode_zoned(
-            Union{Absent, Float64, Nothing},
-            _openapi_object["inverter_extinction_angle"],
             false,
         ) : ABSENT
     _openapi_field_inverter_capacitor_reactance =
@@ -375,7 +350,6 @@ function _decode(::Type{TwoTerminalLCCLine}, _openapi_raw, _openapi_validate::Bo
             "name",
             "available",
             "arc",
-            "active_power_flow",
             "r",
             "power_transfer_setpoint",
             "current_transfer_setpoint",
@@ -398,13 +372,11 @@ function _decode(::Type{TwoTerminalLCCLine}, _openapi_raw, _openapi_validate::Bo
             "rectifier_tap_setting",
             "rectifier_tap_limits",
             "rectifier_tap_step",
-            "rectifier_delay_angle",
             "rectifier_capacitor_reactance",
             "inverter_transformer_ratio",
             "inverter_tap_setting",
             "inverter_tap_limits",
             "inverter_tap_step",
-            "inverter_extinction_angle",
             "inverter_capacitor_reactance",
             "rating",
             "rating_from",
@@ -424,7 +396,6 @@ function _decode(::Type{TwoTerminalLCCLine}, _openapi_raw, _openapi_validate::Bo
         name=_openapi_field_name,
         available=_openapi_field_available,
         arc=_openapi_field_arc,
-        active_power_flow=_openapi_field_active_power_flow,
         r=_openapi_field_r,
         power_transfer_setpoint=_openapi_field_power_transfer_setpoint,
         current_transfer_setpoint=_openapi_field_current_transfer_setpoint,
@@ -447,13 +418,11 @@ function _decode(::Type{TwoTerminalLCCLine}, _openapi_raw, _openapi_validate::Bo
         rectifier_tap_setting=_openapi_field_rectifier_tap_setting,
         rectifier_tap_limits=_openapi_field_rectifier_tap_limits,
         rectifier_tap_step=_openapi_field_rectifier_tap_step,
-        rectifier_delay_angle=_openapi_field_rectifier_delay_angle,
         rectifier_capacitor_reactance=_openapi_field_rectifier_capacitor_reactance,
         inverter_transformer_ratio=_openapi_field_inverter_transformer_ratio,
         inverter_tap_setting=_openapi_field_inverter_tap_setting,
         inverter_tap_limits=_openapi_field_inverter_tap_limits,
         inverter_tap_step=_openapi_field_inverter_tap_step,
-        inverter_extinction_angle=_openapi_field_inverter_extinction_angle,
         inverter_capacitor_reactance=_openapi_field_inverter_capacitor_reactance,
         rating=_openapi_field_rating,
         rating_from=_openapi_field_rating_from,
@@ -477,10 +446,6 @@ function _encode_unvalidated(_openapi_value::TwoTerminalLCCLine)
         (_openapi_output["available"] = _encode_unvalidated(_openapi_value.available))
     _openapi_value.arc isa Absent ||
         (_openapi_output["arc"] = _encode_unvalidated(_openapi_value.arc))
-    _openapi_value.active_power_flow isa Absent || (
-        _openapi_output["active_power_flow"] =
-            _encode_unvalidated(_openapi_value.active_power_flow)
-    )
     _openapi_value.r isa Absent ||
         (_openapi_output["r"] = _encode_unvalidated(_openapi_value.r))
     _openapi_value.power_transfer_setpoint isa Absent || (
@@ -557,10 +522,6 @@ function _encode_unvalidated(_openapi_value::TwoTerminalLCCLine)
         _openapi_output["rectifier_tap_step"] =
             _encode_unvalidated(_openapi_value.rectifier_tap_step)
     )
-    _openapi_value.rectifier_delay_angle isa Absent || (
-        _openapi_output["rectifier_delay_angle"] =
-            _encode_unvalidated(_openapi_value.rectifier_delay_angle)
-    )
     _openapi_value.rectifier_capacitor_reactance isa Absent || (
         _openapi_output["rectifier_capacitor_reactance"] =
             _encode_unvalidated(_openapi_value.rectifier_capacitor_reactance)
@@ -580,10 +541,6 @@ function _encode_unvalidated(_openapi_value::TwoTerminalLCCLine)
     _openapi_value.inverter_tap_step isa Absent || (
         _openapi_output["inverter_tap_step"] =
             _encode_unvalidated(_openapi_value.inverter_tap_step)
-    )
-    _openapi_value.inverter_extinction_angle isa Absent || (
-        _openapi_output["inverter_extinction_angle"] =
-            _encode_unvalidated(_openapi_value.inverter_extinction_angle)
     )
     _openapi_value.inverter_capacitor_reactance isa Absent || (
         _openapi_output["inverter_capacitor_reactance"] =
@@ -641,8 +598,6 @@ function _form_fields(_openapi_value::TwoTerminalLCCLine)
     _openapi_value.available isa Absent ||
         push!(_openapi_output, "available" => _openapi_value.available)
     _openapi_value.arc isa Absent || push!(_openapi_output, "arc" => _openapi_value.arc)
-    _openapi_value.active_power_flow isa Absent ||
-        push!(_openapi_output, "active_power_flow" => _openapi_value.active_power_flow)
     _openapi_value.r isa Absent || push!(_openapi_output, "r" => _openapi_value.r)
     _openapi_value.power_transfer_setpoint isa Absent || push!(
         _openapi_output,
@@ -711,10 +666,6 @@ function _form_fields(_openapi_value::TwoTerminalLCCLine)
     )
     _openapi_value.rectifier_tap_step isa Absent ||
         push!(_openapi_output, "rectifier_tap_step" => _openapi_value.rectifier_tap_step)
-    _openapi_value.rectifier_delay_angle isa Absent || push!(
-        _openapi_output,
-        "rectifier_delay_angle" => _openapi_value.rectifier_delay_angle,
-    )
     _openapi_value.rectifier_capacitor_reactance isa Absent || push!(
         _openapi_output,
         "rectifier_capacitor_reactance" => _openapi_value.rectifier_capacitor_reactance,
@@ -731,10 +682,6 @@ function _form_fields(_openapi_value::TwoTerminalLCCLine)
         push!(_openapi_output, "inverter_tap_limits" => _openapi_value.inverter_tap_limits)
     _openapi_value.inverter_tap_step isa Absent ||
         push!(_openapi_output, "inverter_tap_step" => _openapi_value.inverter_tap_step)
-    _openapi_value.inverter_extinction_angle isa Absent || push!(
-        _openapi_output,
-        "inverter_extinction_angle" => _openapi_value.inverter_extinction_angle,
-    )
     _openapi_value.inverter_capacitor_reactance isa Absent || push!(
         _openapi_output,
         "inverter_capacitor_reactance" => _openapi_value.inverter_capacitor_reactance,

@@ -1,0 +1,32 @@
+# LogicalGenerationUnit
+
+A logical generation unit: a market-facing unit that the operator dispatches and commits as one resource, such as one configuration of a combined cycle plant.
+
+A logical unit holds its own limits, ramps, start-up data and costs, independent of the physical units behind it. It has the start-up representation of `ThermalMultiStart`, with no dynamic model.
+
+## Properties
+Name | Type | Description | Notes
+------------ | ------------- | ------------- | -------------
+**`id`** | **`Int64`** | Unique integer identifier for this component. | [required]
+**`name`** | **`String`** | Name of the component. Components of the same type (e.g., `PowerLoad`) must have unique names, but components of different types (e.g., `PowerLoad` and `ACBus`) can have the same name. | [required]
+**`available`** | **`Bool`** | Indicator of whether the component is connected and online (`true`) or disconnected, offline, or down (`false`). | [required]
+**`status`** | **`OperationalStates`** | Operating state of the unit at the start of a simulation. | [required]
+**`commitment_mode`** | **`Union{Absent,CommitmentModes,Nothing}`** | Commitment mode of the unit. | [optional]
+**`bus`** | **`Int64`** | ID of the bus that this component is connected to. | [required]
+**`active_power_setpoint`** | **`Union{Float64,Nothing}`** | Active power dispatch setpoint. `null` when the source gives no setpoint. Units: per power_units — NATURAL_UNITS: MW, COMPONENT_BASE: pu . | [required]
+**`reactive_power_setpoint`** | **`Union{Float64,Nothing}`** | Reactive power setpoint of the device. `null` when the source gives no setpoint. Units: per power_units — NATURAL_UNITS: MVAr, COMPONENT_BASE: pu . | [required]
+**`rating`** | **`Float64`** | Maximum AC side output power rating of the unit. Not to be confused with base_power. Units: per power_units — NATURAL_UNITS: MVA, COMPONENT_BASE: pu . | [required]
+**`prime_mover_type`** | **`PrimeMovers`** | Prime mover technology according to EIA 923. | [required]
+**`fuel`** | **`ThermalFuels`** | Prime mover fuel according to EIA 923. | [required]
+**`active_power_limits`** | **`MinMax`** | Minimum and maximum stable active power levels. Units: per power_units — NATURAL_UNITS: MW, COMPONENT_BASE: pu . | [required]
+**`reactive_power_limits`** | **`Union{Absent,MinMax,Nothing}`** | Minimum and maximum reactive power limits. Set to `null` if not applicable. Units: per power_units — NATURAL_UNITS: MVAr, COMPONENT_BASE: pu . | [optional]
+**`ramp_limits`** | **`Union{Absent,UpDown,Nothing}`** | Ramp up and ramp down limits. Units: per power_units — NATURAL_UNITS: MW/min, COMPONENT_BASE: pu/min . | [optional]
+**`power_trajectory`** | **`Union{Absent,StartUpShutDown,Nothing}`** | Power trajectory the unit will take during the start-up and shut-down ramp process. Units: per power_units — NATURAL_UNITS: MW, COMPONENT_BASE: pu . | [optional]
+**`time_limits`** | **`Union{Absent,UpDown,Nothing}`** | Minimum up and minimum down time limits. Units: min. | [optional]
+**`start_time_limits`** | **`Union{Absent,StartUpStages,Nothing}`** | Time limits for start-up based on turbine temperature. Units: min. | [optional]
+**`start_types`** | **`Int64`** | Number of start-up based on turbine temperature, where `1` = *hot*, `2` = *warm*, and `3` = *cold*. | [required]
+**`operation_cost`** | **`LogicalGenerationUnitOperationCost`** | Operating cost of generation. | [required]
+**`base_power`** | **`Float64`** | Base power of the unit for per unitization. Units: MVA. | [required]
+**`power_units`** | **`UnitSystem`** | Unit basis for this component's power-family fields (active/reactive/apparent power, ratings, limits, ramp rates). COMPONENT_BASE: per unit on this component's own base_power. NATURAL_UNITS: the field's physical unit. | [required]
+**`time_at_status`** | **`Union{Absent,Float64,Nothing}`** | Time the unit has been in its current status. Units: min. | [optional]
+**`switching_times`** | **`Union{Absent,UpDown,Nothing}`** | Time it takes the unit to switch ONLINE (`up`) or OFFLINE (`down`) after a start or shut-down is initiated. Set to `null` if not modeled. Units: min. | [optional]

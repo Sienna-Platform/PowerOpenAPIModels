@@ -7,11 +7,11 @@ Commonly used in dynamics simulations to represent a very large machine on a sin
 
   - `id`: Unique integer identifier for this component.
   - `name`: Name of the component. Components of the same type (e.g., `PowerLoad`) must have unique names, but components of different types (e.g., `PowerLoad` and `ACBus`) can have the same name.
-  - `available`: Indicator of whether the component is connected and online (`true`) or disconnected, offline, or down (`false`). Unavailable components are excluded during simulations.
+  - `available`: Indicator of whether the component is connected and online (`true`) or disconnected, offline, or down (`false`).
   - `bus`: ID of the bus that this component is connected to.
   - `remote_regulated_bus`: ID of the bus whose voltage this device regulates, to the `voltage_setpoint` of that bus, while the device regulates voltage; null regulates the bus this device is connected to. A value equal to `bus` is invalid.
-  - `active_power`: Initial active power set point of the unit. For power flow, this is the steady state operating point of the system. For production cost modeling, this may or may not be used as the initial starting point for the solver, depending on the solver used. Units: per power_units — NATURAL_UNITS: MW, COMPONENT_BASE: pu .
-  - `reactive_power`: Initial reactive power set point of the unit. Units: per power_units — NATURAL_UNITS: MVAr, COMPONENT_BASE: pu .
+  - `active_power_setpoint`: Active power dispatch setpoint. `null` when the source gives no setpoint. Units: per power_units — NATURAL_UNITS: MW, COMPONENT_BASE: pu .
+  - `reactive_power_setpoint`: Reactive power setpoint of the device. `null` when the source gives no setpoint. Units: per power_units — NATURAL_UNITS: MVAr, COMPONENT_BASE: pu .
   - `active_power_limits`: Minimum and maximum stable active power levels. Units: per power_units — NATURAL_UNITS: MW, COMPONENT_BASE: pu .
   - `reactive_power_limits`: Minimum and maximum reactive power limits. Set to `null` if not applicable. Units: per power_units — NATURAL_UNITS: MVAr, COMPONENT_BASE: pu .
   - `parameter_units`: Unit basis for this source's impedance fields (R_th, X_th).
@@ -31,8 +31,8 @@ Base.@kwdef struct Source <: APIModel
     available::Bool
     bus::Int64
     remote_regulated_bus::Union{Absent, Union{Int64, Nothing}} = ABSENT
-    active_power::Union{Absent, Float64, Nothing} = ABSENT
-    reactive_power::Union{Absent, Float64, Nothing} = ABSENT
+    active_power_setpoint::Union{Float64, Nothing}
+    reactive_power_setpoint::Union{Float64, Nothing}
     active_power_limits::Union{Absent, Nothing, MinMax} = ABSENT
     reactive_power_limits::Union{Absent, Nothing, MinMax} = ABSENT
     parameter_units::Union{Absent, ImpedanceUnitBasis, Nothing} = ABSENT
@@ -75,20 +75,16 @@ function _decode(::Type{Source}, _openapi_raw, _openapi_validate::Bool)
             _openapi_object["remote_regulated_bus"],
             false,
         ) : ABSENT
-    _openapi_field_active_power =
-        haskey(_openapi_object, "active_power") ?
-        _decode_zoned(
-            Union{Absent, Float64, Nothing},
-            _openapi_object["active_power"],
-            false,
-        ) : ABSENT
-    _openapi_field_reactive_power =
-        haskey(_openapi_object, "reactive_power") ?
-        _decode_zoned(
-            Union{Absent, Float64, Nothing},
-            _openapi_object["reactive_power"],
-            false,
-        ) : ABSENT
+    _openapi_field_active_power_setpoint = _decode_zoned(
+        Union{Float64, Nothing},
+        _required(_openapi_object, "active_power_setpoint", "Source"),
+        false,
+    )
+    _openapi_field_reactive_power_setpoint = _decode_zoned(
+        Union{Float64, Nothing},
+        _required(_openapi_object, "reactive_power_setpoint", "Source"),
+        false,
+    )
     _openapi_field_active_power_limits =
         haskey(_openapi_object, "active_power_limits") ?
         _decode_zoned(
@@ -171,8 +167,8 @@ function _decode(::Type{Source}, _openapi_raw, _openapi_validate::Bool)
             "available",
             "bus",
             "remote_regulated_bus",
-            "active_power",
-            "reactive_power",
+            "active_power_setpoint",
+            "reactive_power_setpoint",
             "active_power_limits",
             "reactive_power_limits",
             "parameter_units",
@@ -195,8 +191,8 @@ function _decode(::Type{Source}, _openapi_raw, _openapi_validate::Bool)
         available=_openapi_field_available,
         bus=_openapi_field_bus,
         remote_regulated_bus=_openapi_field_remote_regulated_bus,
-        active_power=_openapi_field_active_power,
-        reactive_power=_openapi_field_reactive_power,
+        active_power_setpoint=_openapi_field_active_power_setpoint,
+        reactive_power_setpoint=_openapi_field_reactive_power_setpoint,
         active_power_limits=_openapi_field_active_power_limits,
         reactive_power_limits=_openapi_field_reactive_power_limits,
         parameter_units=_openapi_field_parameter_units,
@@ -226,11 +222,13 @@ function _encode_unvalidated(_openapi_value::Source)
         _openapi_output["remote_regulated_bus"] =
             _encode_unvalidated(_openapi_value.remote_regulated_bus)
     )
-    _openapi_value.active_power isa Absent ||
-        (_openapi_output["active_power"] = _encode_unvalidated(_openapi_value.active_power))
-    _openapi_value.reactive_power isa Absent || (
-        _openapi_output["reactive_power"] =
-            _encode_unvalidated(_openapi_value.reactive_power)
+    _openapi_value.active_power_setpoint isa Absent || (
+        _openapi_output["active_power_setpoint"] =
+            _encode_unvalidated(_openapi_value.active_power_setpoint)
+    )
+    _openapi_value.reactive_power_setpoint isa Absent || (
+        _openapi_output["reactive_power_setpoint"] =
+            _encode_unvalidated(_openapi_value.reactive_power_setpoint)
     )
     _openapi_value.active_power_limits isa Absent || (
         _openapi_output["active_power_limits"] =
@@ -302,10 +300,14 @@ function _form_fields(_openapi_value::Source)
         _openapi_output,
         "remote_regulated_bus" => _openapi_value.remote_regulated_bus,
     )
-    _openapi_value.active_power isa Absent ||
-        push!(_openapi_output, "active_power" => _openapi_value.active_power)
-    _openapi_value.reactive_power isa Absent ||
-        push!(_openapi_output, "reactive_power" => _openapi_value.reactive_power)
+    _openapi_value.active_power_setpoint isa Absent || push!(
+        _openapi_output,
+        "active_power_setpoint" => _openapi_value.active_power_setpoint,
+    )
+    _openapi_value.reactive_power_setpoint isa Absent || push!(
+        _openapi_output,
+        "reactive_power_setpoint" => _openapi_value.reactive_power_setpoint,
+    )
     _openapi_value.active_power_limits isa Absent ||
         push!(_openapi_output, "active_power_limits" => _openapi_value.active_power_limits)
     _openapi_value.reactive_power_limits isa Absent || push!(

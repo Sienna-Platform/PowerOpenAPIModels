@@ -7,11 +7,10 @@ Most often used in AC power flow studies as a control of voltage and, active and
 
   - `name`: Name of the component. Components of the same type (e.g., `PowerLoad`) must have unique names, but components of different types (e.g., `PowerLoad` and `ACBus`) can have the same name.
   - `id`: Unique integer identifier for this component.
-  - `available`: Indicator of whether the component is connected and online (`true`) or disconnected, offline, or down (`false`). Unavailable components are excluded during simulations.
+  - `available`: Indicator of whether the component is connected and online (`true`) or disconnected, offline, or down (`false`).
   - `bus`: ID of the sending end bus.
   - `control_mode`: Control mode. Used to describe the behavior of the control device.
   - `max_shunt_current`: Maximum shunt current at the sending end bus; entered at unity voltage. Units: per power_units — NATURAL_UNITS: MVA, COMPONENT_BASE: pu .
-  - `reactive_power_required`: Total reactive power required to hold voltage at sending bus, as a fraction in the range 0-1. Units: 1.
   - `max_reactive_power`: Independent maximum reactive power ceiling; the device reactive limit is min(the current/susceptance law on max_shunt_current, this value). Non-binding at the 9999.0 default. Units: per power_units — NATURAL_UNITS: MVAr, COMPONENT_BASE: pu .
   - `shunt_control_type`: Device class selecting the reactive-limit law (SVC vs STATCOM).
   - `remote_regulated_bus`: ID of the bus whose voltage this device regulates, to the `voltage_setpoint` of that bus (PSS/E FCREG); null regulates the sending end bus. A value equal to `bus` is invalid.
@@ -26,7 +25,6 @@ Base.@kwdef struct FACTSControlDevice <: APIModel
     bus::Int64
     control_mode::Union{Absent, FACTSControlDeviceControlMode, Nothing} = ABSENT
     max_shunt_current::Float64
-    reactive_power_required::Float64
     max_reactive_power::Union{Absent, Float64, Nothing} = ABSENT
     shunt_control_type::Union{Absent, FACTSControlDeviceShuntControlType, Nothing} = ABSENT
     remote_regulated_bus::Union{Absent, Union{Int64, Nothing}} = ABSENT
@@ -72,11 +70,6 @@ function _decode(::Type{FACTSControlDevice}, _openapi_raw, _openapi_validate::Bo
     _openapi_field_max_shunt_current = _decode_zoned(
         Float64,
         _required(_openapi_object, "max_shunt_current", "FACTSControlDevice"),
-        false,
-    )
-    _openapi_field_reactive_power_required = _decode_zoned(
-        Float64,
-        _required(_openapi_object, "reactive_power_required", "FACTSControlDevice"),
         false,
     )
     _openapi_field_max_reactive_power =
@@ -126,7 +119,6 @@ function _decode(::Type{FACTSControlDevice}, _openapi_raw, _openapi_validate::Bo
             "bus",
             "control_mode",
             "max_shunt_current",
-            "reactive_power_required",
             "max_reactive_power",
             "shunt_control_type",
             "remote_regulated_bus",
@@ -144,7 +136,6 @@ function _decode(::Type{FACTSControlDevice}, _openapi_raw, _openapi_validate::Bo
         bus=_openapi_field_bus,
         control_mode=_openapi_field_control_mode,
         max_shunt_current=_openapi_field_max_shunt_current,
-        reactive_power_required=_openapi_field_reactive_power_required,
         max_reactive_power=_openapi_field_max_reactive_power,
         shunt_control_type=_openapi_field_shunt_control_type,
         remote_regulated_bus=_openapi_field_remote_regulated_bus,
@@ -169,10 +160,6 @@ function _encode_unvalidated(_openapi_value::FACTSControlDevice)
     _openapi_value.max_shunt_current isa Absent || (
         _openapi_output["max_shunt_current"] =
             _encode_unvalidated(_openapi_value.max_shunt_current)
-    )
-    _openapi_value.reactive_power_required isa Absent || (
-        _openapi_output["reactive_power_required"] =
-            _encode_unvalidated(_openapi_value.reactive_power_required)
     )
     _openapi_value.max_reactive_power isa Absent || (
         _openapi_output["max_reactive_power"] =
@@ -226,10 +213,6 @@ function _form_fields(_openapi_value::FACTSControlDevice)
         push!(_openapi_output, "control_mode" => _openapi_value.control_mode)
     _openapi_value.max_shunt_current isa Absent ||
         push!(_openapi_output, "max_shunt_current" => _openapi_value.max_shunt_current)
-    _openapi_value.reactive_power_required isa Absent || push!(
-        _openapi_output,
-        "reactive_power_required" => _openapi_value.reactive_power_required,
-    )
     _openapi_value.max_reactive_power isa Absent ||
         push!(_openapi_output, "max_reactive_power" => _openapi_value.max_reactive_power)
     _openapi_value.shunt_control_type isa Absent ||

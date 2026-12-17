@@ -6,14 +6,14 @@ Nodal representation of candidate AC transmission lines between two regions. Alo
   - `id`: ID for individual component.
   - `name`: Name of the component.
   - `available`: Indicator of whether the component is connected and online (`true`) or disconnected, offline, or down (`false`).
-  - `power_systems_type`: Corresponding type to be used in PCM modeling.
+  - `power_systems_type`: Name of the operations component type that corresponds to this technology.
   - `start_node`: Start node for transport technology.
   - `end_node`: End node for transport technology.
   - `capacity_limits`: Allowable capacity for a transmission line. Units: MW.
   - `capital_costs`: Capital and interconnection cost of adding new capacity to the nodal transmission line (capital cost in USD/MW).
   - `resistance`: Technology resistance in Ohms. Units: ohm.
   - `voltage`: Voltage rating of transmission line. Units: kV.
-  - `unit_size`: Used for integer investment decisions. Represents the rating capacity of individual new lines. Units: MW.
+  - `unit_size`: Represents the rating capacity of individual new lines. Units: MW.
   - `reactance`: Series reactance for a line. Units: ohm.
   - `financial_data`: Struct containing relevant financial information for a technology.
 """

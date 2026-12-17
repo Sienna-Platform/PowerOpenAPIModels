@@ -9,15 +9,15 @@ Renewable generators do not have a `max_active_power` parameter, which is instea
 
   - `id`: Unique integer identifier for this component.
   - `name`: Name of the component. Components of the same type (e.g., `PowerLoad`) must have unique names, but components of different types (e.g., `PowerLoad` and `ACBus`) can have the same name.
-  - `available`: Indicator of whether the component is connected and online (`true`) or disconnected, offline, or down (`false`). Unavailable components are excluded during simulations.
+  - `available`: Indicator of whether the component is connected and online (`true`) or disconnected, offline, or down (`false`).
   - `bus`: ID of the bus that this component is connected to.
   - `remote_regulated_bus`: ID of the bus whose voltage this device regulates, to the `voltage_setpoint` of that bus, while the device regulates voltage; null regulates the bus this device is connected to. A value equal to `bus` is invalid.
-  - `active_power`: Initial active power set point of the unit. For power flow, this is the steady state operating point of the system. For production cost modeling, this may or may not be used as the initial starting point for the solver, depending on the solver used. Units: per power_units — NATURAL_UNITS: MW, COMPONENT_BASE: pu .
-  - `reactive_power`: Initial reactive power set point of the unit, used in some production cost modeling simulations. To set the reactive power in a load flow, use `power_factor`. Units: per power_units — NATURAL_UNITS: MVAr, COMPONENT_BASE: pu .
+  - `active_power_setpoint`: Active power dispatch setpoint. `null` when the source gives no setpoint. Units: per power_units — NATURAL_UNITS: MW, COMPONENT_BASE: pu .
+  - `reactive_power_setpoint`: Reactive power setpoint of the unit. `null` when the source gives no setpoint. Units: per power_units — NATURAL_UNITS: MVAr, COMPONENT_BASE: pu .
   - `rating`: Maximum AC side output power rating of the unit. Not to be confused with base_power. Units: per power_units — NATURAL_UNITS: MVA, COMPONENT_BASE: pu .
   - `prime_mover_type`: Prime mover technology according to EIA 923.
   - `reactive_power_limits`: Minimum and maximum reactive power limits, used in some production cost model simulations and in power flow if the unit is connected to a `PV` bus. Set to `null` if not applicable. Units: per power_units — NATURAL_UNITS: MVAr, COMPONENT_BASE: pu .
-  - `power_factor`: Power factor [0, 1] set-point, used in some production cost modeling and in load flow if the unit is connected to a `PQ` bus. Units: 1.
+  - `power_factor_setpoint`: Power factor setpoint of the unit, in [0, 1]. `null` when the source gives no setpoint. Units: 1.
   - `operation_cost`: Operating cost of generation. or MarketBidCost
   - `base_power`: Base power of the unit for per unitization. Units: MVA.
   - `power_units`: Unit basis for this component's power-family fields (active/reactive/apparent power, ratings, limits, ramp rates). COMPONENT_BASE: per unit on this component's own base_power. NATURAL_UNITS: the field's physical unit.
@@ -29,12 +29,12 @@ Base.@kwdef struct RenewableDispatch <: APIModel
     available::Bool
     bus::Int64
     remote_regulated_bus::Union{Absent, Union{Int64, Nothing}} = ABSENT
-    active_power::Float64
-    reactive_power::Float64
+    active_power_setpoint::Union{Float64, Nothing}
+    reactive_power_setpoint::Union{Float64, Nothing}
     rating::Float64
     prime_mover_type::PrimeMovers
     reactive_power_limits::Union{Absent, Nothing, MinMax} = ABSENT
-    power_factor::Float64
+    power_factor_setpoint::Union{Float64, Nothing}
     operation_cost::RenewableDispatchOperationCost
     base_power::Float64
     power_units::UnitSystem
@@ -75,14 +75,14 @@ function _decode(::Type{RenewableDispatch}, _openapi_raw, _openapi_validate::Boo
             _openapi_object["remote_regulated_bus"],
             false,
         ) : ABSENT
-    _openapi_field_active_power = _decode_zoned(
-        Float64,
-        _required(_openapi_object, "active_power", "RenewableDispatch"),
+    _openapi_field_active_power_setpoint = _decode_zoned(
+        Union{Float64, Nothing},
+        _required(_openapi_object, "active_power_setpoint", "RenewableDispatch"),
         false,
     )
-    _openapi_field_reactive_power = _decode_zoned(
-        Float64,
-        _required(_openapi_object, "reactive_power", "RenewableDispatch"),
+    _openapi_field_reactive_power_setpoint = _decode_zoned(
+        Union{Float64, Nothing},
+        _required(_openapi_object, "reactive_power_setpoint", "RenewableDispatch"),
         false,
     )
     _openapi_field_rating = _decode_zoned(
@@ -102,9 +102,9 @@ function _decode(::Type{RenewableDispatch}, _openapi_raw, _openapi_validate::Boo
             _openapi_object["reactive_power_limits"],
             false,
         ) : ABSENT
-    _openapi_field_power_factor = _decode_zoned(
-        Float64,
-        _required(_openapi_object, "power_factor", "RenewableDispatch"),
+    _openapi_field_power_factor_setpoint = _decode_zoned(
+        Union{Float64, Nothing},
+        _required(_openapi_object, "power_factor_setpoint", "RenewableDispatch"),
         false,
     )
     _openapi_field_operation_cost = _decode_zoned(
@@ -137,12 +137,12 @@ function _decode(::Type{RenewableDispatch}, _openapi_raw, _openapi_validate::Boo
             "available",
             "bus",
             "remote_regulated_bus",
-            "active_power",
-            "reactive_power",
+            "active_power_setpoint",
+            "reactive_power_setpoint",
             "rating",
             "prime_mover_type",
             "reactive_power_limits",
-            "power_factor",
+            "power_factor_setpoint",
             "operation_cost",
             "base_power",
             "power_units",
@@ -157,12 +157,12 @@ function _decode(::Type{RenewableDispatch}, _openapi_raw, _openapi_validate::Boo
         available=_openapi_field_available,
         bus=_openapi_field_bus,
         remote_regulated_bus=_openapi_field_remote_regulated_bus,
-        active_power=_openapi_field_active_power,
-        reactive_power=_openapi_field_reactive_power,
+        active_power_setpoint=_openapi_field_active_power_setpoint,
+        reactive_power_setpoint=_openapi_field_reactive_power_setpoint,
         rating=_openapi_field_rating,
         prime_mover_type=_openapi_field_prime_mover_type,
         reactive_power_limits=_openapi_field_reactive_power_limits,
-        power_factor=_openapi_field_power_factor,
+        power_factor_setpoint=_openapi_field_power_factor_setpoint,
         operation_cost=_openapi_field_operation_cost,
         base_power=_openapi_field_base_power,
         power_units=_openapi_field_power_units,
@@ -184,11 +184,13 @@ function _encode_unvalidated(_openapi_value::RenewableDispatch)
         _openapi_output["remote_regulated_bus"] =
             _encode_unvalidated(_openapi_value.remote_regulated_bus)
     )
-    _openapi_value.active_power isa Absent ||
-        (_openapi_output["active_power"] = _encode_unvalidated(_openapi_value.active_power))
-    _openapi_value.reactive_power isa Absent || (
-        _openapi_output["reactive_power"] =
-            _encode_unvalidated(_openapi_value.reactive_power)
+    _openapi_value.active_power_setpoint isa Absent || (
+        _openapi_output["active_power_setpoint"] =
+            _encode_unvalidated(_openapi_value.active_power_setpoint)
+    )
+    _openapi_value.reactive_power_setpoint isa Absent || (
+        _openapi_output["reactive_power_setpoint"] =
+            _encode_unvalidated(_openapi_value.reactive_power_setpoint)
     )
     _openapi_value.rating isa Absent ||
         (_openapi_output["rating"] = _encode_unvalidated(_openapi_value.rating))
@@ -200,8 +202,10 @@ function _encode_unvalidated(_openapi_value::RenewableDispatch)
         _openapi_output["reactive_power_limits"] =
             _encode_unvalidated(_openapi_value.reactive_power_limits)
     )
-    _openapi_value.power_factor isa Absent ||
-        (_openapi_output["power_factor"] = _encode_unvalidated(_openapi_value.power_factor))
+    _openapi_value.power_factor_setpoint isa Absent || (
+        _openapi_output["power_factor_setpoint"] =
+            _encode_unvalidated(_openapi_value.power_factor_setpoint)
+    )
     _openapi_value.operation_cost isa Absent || (
         _openapi_output["operation_cost"] =
             _encode_unvalidated(_openapi_value.operation_cost)
@@ -246,10 +250,14 @@ function _form_fields(_openapi_value::RenewableDispatch)
         _openapi_output,
         "remote_regulated_bus" => _openapi_value.remote_regulated_bus,
     )
-    _openapi_value.active_power isa Absent ||
-        push!(_openapi_output, "active_power" => _openapi_value.active_power)
-    _openapi_value.reactive_power isa Absent ||
-        push!(_openapi_output, "reactive_power" => _openapi_value.reactive_power)
+    _openapi_value.active_power_setpoint isa Absent || push!(
+        _openapi_output,
+        "active_power_setpoint" => _openapi_value.active_power_setpoint,
+    )
+    _openapi_value.reactive_power_setpoint isa Absent || push!(
+        _openapi_output,
+        "reactive_power_setpoint" => _openapi_value.reactive_power_setpoint,
+    )
     _openapi_value.rating isa Absent ||
         push!(_openapi_output, "rating" => _openapi_value.rating)
     _openapi_value.prime_mover_type isa Absent ||
@@ -258,8 +266,10 @@ function _form_fields(_openapi_value::RenewableDispatch)
         _openapi_output,
         "reactive_power_limits" => _openapi_value.reactive_power_limits,
     )
-    _openapi_value.power_factor isa Absent ||
-        push!(_openapi_output, "power_factor" => _openapi_value.power_factor)
+    _openapi_value.power_factor_setpoint isa Absent || push!(
+        _openapi_output,
+        "power_factor_setpoint" => _openapi_value.power_factor_setpoint,
+    )
     _openapi_value.operation_cost isa Absent ||
         push!(_openapi_output, "operation_cost" => _openapi_value.operation_cost)
     _openapi_value.base_power isa Absent ||

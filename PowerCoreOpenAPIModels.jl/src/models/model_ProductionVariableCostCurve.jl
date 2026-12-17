@@ -1,10 +1,10 @@
 """
     ProductionVariableCostCurve
 
-Variable production cost of a device, selected by `variable_cost_type` between a curve denominated directly in currency (`COST`) and one denominated in fuel with a separate fuel price (`FUEL`).
+Variable production cost of a device, selected by `variable_cost_type` between a curve denominated directly in currency (`COST`) and one denominated in energy input (fuel or heat) with a separate price (`ENERGY_INPUT`).
 """
 struct ProductionVariableCostCurve <: OneOfAPIModel
-    value::Union{CostCurve, FuelCurve}
+    value::Union{CostCurve, EnergyInputCurve}
 end
 _decode(::Type{ProductionVariableCostCurve}, value) =
     _decode(ProductionVariableCostCurve, value, true)
@@ -27,11 +27,11 @@ function _decode(::Type{ProductionVariableCostCurve}, value, _openapi_validate::
                     pointer="/\$defs/CostCurve",
                 ),
             ),
-            "FUEL" => (
-                FuelCurve,
+            "ENERGY_INPUT" => (
+                EnergyInputCurve,
                 (
                     resource="https://openapi.invalid/schema/external-51c57f44618e4da906cb.json",
-                    pointer="/\$defs/FuelCurve",
+                    pointer="/\$defs/EnergyInputCurve",
                 ),
             ),
         ),

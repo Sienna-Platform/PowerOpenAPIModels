@@ -7,8 +7,7 @@ This line must be connected to a `DCBus` on each end. It uses a T-Model of the l
 
   - `id`: Unique integer identifier for this component.
   - `name`: Name of the component. Components of the same type (e.g., `PowerLoad`) must have unique names, but components of different types (e.g., `PowerLoad` and `ACBus`) can have the same name.
-  - `available`: Indicator of whether the component is connected and online (`true`) or disconnected, offline, or down (`false`). Unavailable components are excluded during simulations.
-  - `active_power_flow`: Initial condition of active power flow on the line. Units: MW.
+  - `available`: Indicator of whether the component is connected and online (`true`) or disconnected, offline, or down (`false`).
   - `arc`: An `Arc` defining this line `from` a bus `to` another bus.
   - `base_current`: Base current of the line as recorded by the source data. No field of this component is per-unit on it. Units: kA.
   - `r`: Total series resistance, split equally on both sides of the shunt capacitance. Units: ohm.
@@ -20,7 +19,6 @@ Base.@kwdef struct TModelHVDCLine <: APIModel
     id::Int64
     name::String
     available::Bool
-    active_power_flow::Float64
     arc::Int64
     base_current::Float64
     r::Float64
@@ -51,11 +49,6 @@ function _decode(::Type{TModelHVDCLine}, _openapi_raw, _openapi_validate::Bool)
         _required(_openapi_object, "available", "TModelHVDCLine"),
         false,
     )
-    _openapi_field_active_power_flow = _decode_zoned(
-        Float64,
-        _required(_openapi_object, "active_power_flow", "TModelHVDCLine"),
-        false,
-    )
     _openapi_field_arc =
         _decode_zoned(Int64, _required(_openapi_object, "arc", "TModelHVDCLine"), false)
     _openapi_field_base_current = _decode_zoned(
@@ -82,7 +75,6 @@ function _decode(::Type{TModelHVDCLine}, _openapi_raw, _openapi_validate::Bool)
             "id",
             "name",
             "available",
-            "active_power_flow",
             "arc",
             "base_current",
             "r",
@@ -97,7 +89,6 @@ function _decode(::Type{TModelHVDCLine}, _openapi_raw, _openapi_validate::Bool)
         id=_openapi_field_id,
         name=_openapi_field_name,
         available=_openapi_field_available,
-        active_power_flow=_openapi_field_active_power_flow,
         arc=_openapi_field_arc,
         base_current=_openapi_field_base_current,
         r=_openapi_field_r,
@@ -115,10 +106,6 @@ function _encode_unvalidated(_openapi_value::TModelHVDCLine)
         (_openapi_output["name"] = _encode_unvalidated(_openapi_value.name))
     _openapi_value.available isa Absent ||
         (_openapi_output["available"] = _encode_unvalidated(_openapi_value.available))
-    _openapi_value.active_power_flow isa Absent || (
-        _openapi_output["active_power_flow"] =
-            _encode_unvalidated(_openapi_value.active_power_flow)
-    )
     _openapi_value.arc isa Absent ||
         (_openapi_output["arc"] = _encode_unvalidated(_openapi_value.arc))
     _openapi_value.base_current isa Absent ||
@@ -160,8 +147,6 @@ function _form_fields(_openapi_value::TModelHVDCLine)
     _openapi_value.name isa Absent || push!(_openapi_output, "name" => _openapi_value.name)
     _openapi_value.available isa Absent ||
         push!(_openapi_output, "available" => _openapi_value.available)
-    _openapi_value.active_power_flow isa Absent ||
-        push!(_openapi_output, "active_power_flow" => _openapi_value.active_power_flow)
     _openapi_value.arc isa Absent || push!(_openapi_output, "arc" => _openapi_value.arc)
     _openapi_value.base_current isa Absent ||
         push!(_openapi_output, "base_current" => _openapi_value.base_current)

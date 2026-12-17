@@ -1,7 +1,7 @@
 """
     CombinedCycleAssociation
 
-Association between a CombinedCycleBlock plant and a CT or CA unit, identifying which HRSG the unit feeds into or receives from. Supports n-to-m relationships: a single CT or CA can participate in multiple HRSGs by appearing in multiple rows.
+Association between a CombinedCycleBlock plant and a CT or CA unit, identifying which HRSG the unit feeds into or receives from. Each CT feeds a single HRSG, so it appears in one row per plant. A CA can receive from several HRSGs by appearing in several rows.
 
   - `plant_id`: ID of the parent CombinedCycleBlock supplemental attribute
   - `entity_id`: ID of the CT or CA generating unit

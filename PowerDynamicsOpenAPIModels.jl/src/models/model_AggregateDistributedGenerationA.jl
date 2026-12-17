@@ -39,7 +39,7 @@ Parameters of the DERA1 model in PSS/E It has no bus of its own: exactly one sta
   - `tv`: Time constant on the output of the multiplier (s). Units: s.
   - `vpr`: Voltage below which frequency tripping is disabled (pu). Units: pu.
   - `iq_lim`: Reactive current injection limits (Iqll, Iqhl)
-  - `v_ref`: User defined voltage reference. If 0, `PowerSimulationsDynamics.jl` initializes to initial terminal voltage
+  - `v_ref`: User-defined voltage reference. If 0, the reference is the initial terminal voltage.
   - `pfa_ref`: Reference power factor
   - `frequency_ref`: Reference frequency, in natural units. Usually equal to the system frequency. Units: Hz.
   - `q_ref`: Reference reactive power, in pu. Units: pu.

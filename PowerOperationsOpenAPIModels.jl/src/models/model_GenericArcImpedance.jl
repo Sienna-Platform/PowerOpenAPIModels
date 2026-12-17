@@ -5,9 +5,7 @@ A generic branch defined by a series impedance on an `Arc` between two buses.
 
   - `id`: Unique integer identifier for this component.
   - `name`: Name of the component. Components of the same type (e.g., `PowerLoad`) must have unique names, but components of different types (e.g., `PowerLoad` and `ACBus`) can have the same name.
-  - `available`: Indicator of whether the component is connected and online (`true`) or disconnected, offline, or down (`false`). Unavailable components are excluded during simulations.
-  - `active_power_flow`: Initial condition of active power flow on the line. Units: per power_units — NATURAL_UNITS: MW, COMPONENT_BASE: pu .
-  - `reactive_power_flow`: Initial condition of reactive power flow on the line. Units: per power_units — NATURAL_UNITS: MVAr, COMPONENT_BASE: pu .
+  - `available`: Indicator of whether the component is connected and online (`true`) or disconnected, offline, or down (`false`).
   - `operational_flow_limit`: Operator-set minimum and maximum flow in each direction. Absent means no operational limit. Units: per power_units — NATURAL_UNITS: MW, COMPONENT_BASE: pu .
   - `arc`: An `Arc` defining this line `from` a bus `to` another bus.
   - `base_power`: System base power for per-unitization of this component's per-unit fields, recorded per component in lieu of a system-level table. Units: MVA.
@@ -19,8 +17,6 @@ Base.@kwdef struct GenericArcImpedance <: APIModel
     id::Int64
     name::String
     available::Bool
-    active_power_flow::Float64
-    reactive_power_flow::Float64
     operational_flow_limit::Union{Absent, OperationalFlowLimit, Nothing} = ABSENT
     arc::Int64
     base_power::Float64
@@ -52,16 +48,6 @@ function _decode(::Type{GenericArcImpedance}, _openapi_raw, _openapi_validate::B
     _openapi_field_available = _decode_zoned(
         Bool,
         _required(_openapi_object, "available", "GenericArcImpedance"),
-        false,
-    )
-    _openapi_field_active_power_flow = _decode_zoned(
-        Float64,
-        _required(_openapi_object, "active_power_flow", "GenericArcImpedance"),
-        false,
-    )
-    _openapi_field_reactive_power_flow = _decode_zoned(
-        Float64,
-        _required(_openapi_object, "reactive_power_flow", "GenericArcImpedance"),
         false,
     )
     _openapi_field_operational_flow_limit =
@@ -102,8 +88,6 @@ function _decode(::Type{GenericArcImpedance}, _openapi_raw, _openapi_validate::B
             "id",
             "name",
             "available",
-            "active_power_flow",
-            "reactive_power_flow",
             "operational_flow_limit",
             "arc",
             "base_power",
@@ -118,8 +102,6 @@ function _decode(::Type{GenericArcImpedance}, _openapi_raw, _openapi_validate::B
         id=_openapi_field_id,
         name=_openapi_field_name,
         available=_openapi_field_available,
-        active_power_flow=_openapi_field_active_power_flow,
-        reactive_power_flow=_openapi_field_reactive_power_flow,
         operational_flow_limit=_openapi_field_operational_flow_limit,
         arc=_openapi_field_arc,
         base_power=_openapi_field_base_power,
@@ -137,14 +119,6 @@ function _encode_unvalidated(_openapi_value::GenericArcImpedance)
         (_openapi_output["name"] = _encode_unvalidated(_openapi_value.name))
     _openapi_value.available isa Absent ||
         (_openapi_output["available"] = _encode_unvalidated(_openapi_value.available))
-    _openapi_value.active_power_flow isa Absent || (
-        _openapi_output["active_power_flow"] =
-            _encode_unvalidated(_openapi_value.active_power_flow)
-    )
-    _openapi_value.reactive_power_flow isa Absent || (
-        _openapi_output["reactive_power_flow"] =
-            _encode_unvalidated(_openapi_value.reactive_power_flow)
-    )
     _openapi_value.operational_flow_limit isa Absent || (
         _openapi_output["operational_flow_limit"] =
             _encode_unvalidated(_openapi_value.operational_flow_limit)
@@ -186,10 +160,6 @@ function _form_fields(_openapi_value::GenericArcImpedance)
     _openapi_value.name isa Absent || push!(_openapi_output, "name" => _openapi_value.name)
     _openapi_value.available isa Absent ||
         push!(_openapi_output, "available" => _openapi_value.available)
-    _openapi_value.active_power_flow isa Absent ||
-        push!(_openapi_output, "active_power_flow" => _openapi_value.active_power_flow)
-    _openapi_value.reactive_power_flow isa Absent ||
-        push!(_openapi_output, "reactive_power_flow" => _openapi_value.reactive_power_flow)
     _openapi_value.operational_flow_limit isa Absent || push!(
         _openapi_output,
         "operational_flow_limit" => _openapi_value.operational_flow_limit,

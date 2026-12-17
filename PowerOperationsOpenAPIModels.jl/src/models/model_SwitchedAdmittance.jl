@@ -3,17 +3,17 @@
 
 A switched admittance, with discrete steps to adjust the admittance.
 
-Most often used in power flow studies, iterating over the steps to see impacts of admittance on the results. Total admittance is `number_engaged` * `Y_increase`, unless `solved_admittance` is set, in which case that value is the effective admittance. There is no fixed base admittance: a PSS/E SWITCHED SHUNT record carries only BINIT and the per-block increments.
+Most often used in power flow studies. `admittance_setting` is the as-set admittance; the blocks give the available steps through `number_of_steps` and `Y_increase`. There is no fixed base admittance: a PSS/E SWITCHED SHUNT record carries only BINIT and the per-block increments.
 
   - `id`: Unique integer identifier for this component.
   - `name`: Name of the component. Components of the same type (e.g., `PowerLoad`) must have unique names, but components of different types (e.g., `PowerLoad` and `ACBus`) can have the same name.
-  - `available`: Indicator of whether the component is connected and online (`true`) or disconnected, offline, or down (`false`). Unavailable components are excluded during simulations.
+  - `available`: Indicator of whether the component is connected and online (`true`) or disconnected, offline, or down (`false`).
   - `bus`: ID of the bus that this component is connected to.
   - `admittance_units`: Unit basis for the shunt admittance fields. COMPONENT_MVAR is PSS/E RAW native (Mvar/MW at unity voltage).
-  - `number_engaged`: Vector with the number of steps currently engaged (switched in) for each adjustable shunt block. For example, `number_engaged[2]` is the number of steps in service at block 2, and cannot exceed `number_of_steps[2]`.
+  - `number_engaged`: Vector with the as-set number of steps engaged (switched in) for each adjustable shunt block; under control it is the start position. For example, `number_engaged[2]` is the number of steps in service at block 2, and cannot exceed `number_of_steps[2]`. The solved steps are an output.
   - `number_of_steps`: Vector with number of steps for each adjustable shunt block. For example, `number_of_steps[2]` are the number of available steps for admittance increment at block 2.
   - `y_increase`: Vector with admittance increment step for each adjustable shunt block. For example, `Y_increase[2]` is the complex admittance increment for each step at block 2. Units: per admittance_units — NATURAL_UNITS: S, COMPONENT_MVAR: MVAr .
-  - `solved_admittance`: Solved-case switched shunt admittance (PSS/E BINIT); when present it is the shunt's effective admittance, used in place of `number_engaged` * `Y_increase`. Units: per admittance_units — NATURAL_UNITS: S, COMPONENT_MVAR: MVAr .
+  - `admittance_setting`: As-set switched shunt admittance (PSS/E BINIT). In `FIXED` mode it is the locked value and must not be null; in the control modes it is the start position. `null` only when the source gives no as-set value; the start position is then `number_engaged` * `Y_increase`. The solved admittance is an output. Units: per admittance_units — NATURAL_UNITS: S, COMPONENT_MVAR: MVAr .
   - `voltage_limits`: Regulated-voltage band (PSS/E VSWLO/VSWHI) at the regulated bus, per unit of its base voltage. `null` unless `control_mode` selects it. Units: pu.
   - `reactive_power_range_limits`: Regulated reactive-power band (PSS/E VSWLO/VSWHI) as a fraction of the regulated device's reactive power range, the plant, converter or FACTS shunt at the regulated bus; 0.2 to 0.8 means 20 to 80 percent of that device's Qmin-to-Qmax span. `null` unless `control_mode` selects it. Units: 1.
   - `control_mode`: Switched-shunt control mode (PSS/E MODSW). Voltage modes use `voltage_limits`, reactive modes use `reactive_power_range_limits`; `UNDEFINED` and `FIXED` use neither.
@@ -29,9 +29,9 @@ Base.@kwdef struct SwitchedAdmittance <: APIModel
     number_engaged::Union{Absent, Nothing, Vector{Int64}} = ABSENT
     number_of_steps::Union{Absent, Nothing, Vector{Int64}} = ABSENT
     y_increase::Union{Absent, Nothing, Vector{ComplexNumber}} = ABSENT
-    solved_admittance::Union{Absent, Union{Float64, Nothing}} = ABSENT
-    voltage_limits::Union{Absent, Nothing, MinMax} = ABSENT
-    reactive_power_range_limits::Union{Absent, Nothing, MinMax} = ABSENT
+    admittance_setting::Union{Float64, Nothing}
+    voltage_limits::Union{Absent, Union{MinMax, Nothing}} = ABSENT
+    reactive_power_range_limits::Union{Absent, Union{MinMax, Nothing}} = ABSENT
     control_mode::Union{Absent, Nothing, SwitchedAdmittanceControlMode} = ABSENT
     remote_regulated_bus::Union{Absent, Union{Int64, Nothing}} = ABSENT
     dynamic_injector::Union{Absent, Union{Int64, Nothing}} = ABSENT
@@ -92,24 +92,22 @@ function _decode(::Type{SwitchedAdmittance}, _openapi_raw, _openapi_validate::Bo
             _openapi_object["Y_increase"],
             false,
         ) : ABSENT
-    _openapi_field_solved_admittance =
-        haskey(_openapi_object, "solved_admittance") ?
-        _decode_zoned(
-            Union{Absent, Union{Float64, Nothing}},
-            _openapi_object["solved_admittance"],
-            false,
-        ) : ABSENT
+    _openapi_field_admittance_setting = _decode_zoned(
+        Union{Float64, Nothing},
+        _required(_openapi_object, "admittance_setting", "SwitchedAdmittance"),
+        false,
+    )
     _openapi_field_voltage_limits =
         haskey(_openapi_object, "voltage_limits") ?
         _decode_zoned(
-            Union{Absent, Nothing, MinMax},
+            Union{Absent, Union{MinMax, Nothing}},
             _openapi_object["voltage_limits"],
             false,
         ) : ABSENT
     _openapi_field_reactive_power_range_limits =
         haskey(_openapi_object, "reactive_power_range_limits") ?
         _decode_zoned(
-            Union{Absent, Nothing, MinMax},
+            Union{Absent, Union{MinMax, Nothing}},
             _openapi_object["reactive_power_range_limits"],
             false,
         ) : ABSENT
@@ -145,7 +143,7 @@ function _decode(::Type{SwitchedAdmittance}, _openapi_raw, _openapi_validate::Bo
             "number_engaged",
             "number_of_steps",
             "Y_increase",
-            "solved_admittance",
+            "admittance_setting",
             "voltage_limits",
             "reactive_power_range_limits",
             "control_mode",
@@ -164,7 +162,7 @@ function _decode(::Type{SwitchedAdmittance}, _openapi_raw, _openapi_validate::Bo
         number_engaged=_openapi_field_number_engaged,
         number_of_steps=_openapi_field_number_of_steps,
         y_increase=_openapi_field_y_increase,
-        solved_admittance=_openapi_field_solved_admittance,
+        admittance_setting=_openapi_field_admittance_setting,
         voltage_limits=_openapi_field_voltage_limits,
         reactive_power_range_limits=_openapi_field_reactive_power_range_limits,
         control_mode=_openapi_field_control_mode,
@@ -197,9 +195,9 @@ function _encode_unvalidated(_openapi_value::SwitchedAdmittance)
     )
     _openapi_value.y_increase isa Absent ||
         (_openapi_output["Y_increase"] = _encode_unvalidated(_openapi_value.y_increase))
-    _openapi_value.solved_admittance isa Absent || (
-        _openapi_output["solved_admittance"] =
-            _encode_unvalidated(_openapi_value.solved_admittance)
+    _openapi_value.admittance_setting isa Absent || (
+        _openapi_output["admittance_setting"] =
+            _encode_unvalidated(_openapi_value.admittance_setting)
     )
     _openapi_value.voltage_limits isa Absent || (
         _openapi_output["voltage_limits"] =
@@ -255,8 +253,8 @@ function _form_fields(_openapi_value::SwitchedAdmittance)
         push!(_openapi_output, "number_of_steps" => _openapi_value.number_of_steps)
     _openapi_value.y_increase isa Absent ||
         push!(_openapi_output, "Y_increase" => _openapi_value.y_increase)
-    _openapi_value.solved_admittance isa Absent ||
-        push!(_openapi_output, "solved_admittance" => _openapi_value.solved_admittance)
+    _openapi_value.admittance_setting isa Absent ||
+        push!(_openapi_output, "admittance_setting" => _openapi_value.admittance_setting)
     _openapi_value.voltage_limits isa Absent ||
         push!(_openapi_output, "voltage_limits" => _openapi_value.voltage_limits)
     _openapi_value.reactive_power_range_limits isa Absent || push!(

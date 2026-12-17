@@ -5,7 +5,7 @@ A collection of transmission branches whose combined flow is monitored and const
 
   - `id`: Unique integer identifier for this component.
   - `name`: Name of the component. Components of the same type (e.g., `PowerLoad`) must have unique names, but components of different types (e.g., `PowerLoad` and `ACBus`) can have the same name.
-  - `available`: Indicator of whether the component is connected and online (`true`) or disconnected, offline, or down (`false`). Unavailable components are excluded during simulations.
+  - `available`: Indicator of whether the component is connected and online (`true`) or disconnected, offline, or down (`false`).
   - `active_power_flow_limits`: Minimum and maximum active power flow limits on the interface. Units: per power_units — NATURAL_UNITS: MW, COMPONENT_BASE: pu .
   - `violation_penalty`: Penalty cost for violating the flow limits in the interface.
   - `direction_mapping`: Dictionary of the line `name`s in the interface and their direction of flow (1 or -1) relative to the flow of the interface.

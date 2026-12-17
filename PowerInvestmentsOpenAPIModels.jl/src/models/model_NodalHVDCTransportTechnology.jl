@@ -6,13 +6,13 @@ A nodal representation of candidate HVDC transmission lines between two regions,
   - `id`: ID for individual component.
   - `name`: Name of the component.
   - `available`: Indicator of whether the component is connected and online (`true`) or disconnected, offline, or down (`false`).
-  - `power_systems_type`: Corresponding type to be used in PCM modeling.
+  - `power_systems_type`: Name of the operations component type that corresponds to this technology.
   - `start_node`: Start node for transport technology.
   - `end_node`: End node for transport technology.
   - `capacity_limits`: Allowable capacity for a transmission line. Units: MW.
   - `capital_costs`: Capital and interconnection cost of adding new capacity to the nodal transmission line (capital cost in USD/MW).
   - `line_loss`: Loss model coefficients. Accepts a linear model with a constant loss and a proportional loss rate, or a Piecewise loss with N segments for different proportional losses. All terms are defined as fraction of installed nameplate capacity. Units: 1.
-  - `unit_size`: Used for integer investment decisions. Represents the rating capacity of individual new lines. Units: MW.
+  - `unit_size`: Represents the rating capacity of individual new lines. Units: MW.
   - `financial_data`: Struct containing relevant financial information for a technology.
 """
 Base.@kwdef struct NodalHVDCTransportTechnology <: APIModel

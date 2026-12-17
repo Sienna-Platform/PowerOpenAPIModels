@@ -5,8 +5,8 @@ A High Voltage DC line, which must be connected to an ACBus on each end. This mo
 
   - `id`: Unique integer identifier for this component.
   - `name`: Name of the component. Components of the same type (e.g., `PowerLoad`) must have unique names, but components of different types (e.g., `PowerLoad` and `ACBus`) can have the same name.
-  - `available`: Indicator of whether the component is connected and online (`true`) or disconnected, offline, or down (`false`). Unavailable components are excluded during simulations.
-  - `active_power_flow`: Initial condition of active power flow on the line. Units: per power_units — NATURAL_UNITS: MW, COMPONENT_BASE: pu .
+  - `available`: Indicator of whether the component is connected and online (`true`) or disconnected, offline, or down (`false`).
+  - `active_power_setpoint`: Scheduled active power transfer from the `from` bus to the `to` bus. The solved from and to flows and the loss are outputs. Units: per power_units — NATURAL_UNITS: MW, COMPONENT_BASE: pu .
   - `arc`: An Arc defining this line `from` a bus `to` another bus.
   - `rating`: Transfer rating of the DC line, independent of the converter ratings at each end. Units: per power_units — NATURAL_UNITS: MVA, COMPONENT_BASE: pu .
   - `rating_from`: Converter rating in the `from` bus. Absent means the converter imposes no limit beyond `rating`. Units: per power_units — NATURAL_UNITS: MVA, COMPONENT_BASE: pu .
@@ -22,7 +22,7 @@ Base.@kwdef struct TwoTerminalGenericHVDCLine <: APIModel
     id::Int64
     name::String
     available::Bool
-    active_power_flow::Float64
+    active_power_setpoint::Float64
     arc::Int64
     rating::Float64
     rating_from::Union{Absent, Float64, Nothing} = ABSENT
@@ -64,9 +64,9 @@ function _decode(::Type{TwoTerminalGenericHVDCLine}, _openapi_raw, _openapi_vali
         _required(_openapi_object, "available", "TwoTerminalGenericHVDCLine"),
         false,
     )
-    _openapi_field_active_power_flow = _decode_zoned(
+    _openapi_field_active_power_setpoint = _decode_zoned(
         Float64,
-        _required(_openapi_object, "active_power_flow", "TwoTerminalGenericHVDCLine"),
+        _required(_openapi_object, "active_power_setpoint", "TwoTerminalGenericHVDCLine"),
         false,
     )
     _openapi_field_arc = _decode_zoned(
@@ -138,7 +138,7 @@ function _decode(::Type{TwoTerminalGenericHVDCLine}, _openapi_raw, _openapi_vali
             "id",
             "name",
             "available",
-            "active_power_flow",
+            "active_power_setpoint",
             "arc",
             "rating",
             "rating_from",
@@ -157,7 +157,7 @@ function _decode(::Type{TwoTerminalGenericHVDCLine}, _openapi_raw, _openapi_vali
         id=_openapi_field_id,
         name=_openapi_field_name,
         available=_openapi_field_available,
-        active_power_flow=_openapi_field_active_power_flow,
+        active_power_setpoint=_openapi_field_active_power_setpoint,
         arc=_openapi_field_arc,
         rating=_openapi_field_rating,
         rating_from=_openapi_field_rating_from,
@@ -179,9 +179,9 @@ function _encode_unvalidated(_openapi_value::TwoTerminalGenericHVDCLine)
         (_openapi_output["name"] = _encode_unvalidated(_openapi_value.name))
     _openapi_value.available isa Absent ||
         (_openapi_output["available"] = _encode_unvalidated(_openapi_value.available))
-    _openapi_value.active_power_flow isa Absent || (
-        _openapi_output["active_power_flow"] =
-            _encode_unvalidated(_openapi_value.active_power_flow)
+    _openapi_value.active_power_setpoint isa Absent || (
+        _openapi_output["active_power_setpoint"] =
+            _encode_unvalidated(_openapi_value.active_power_setpoint)
     )
     _openapi_value.arc isa Absent ||
         (_openapi_output["arc"] = _encode_unvalidated(_openapi_value.arc))
@@ -236,8 +236,10 @@ function _form_fields(_openapi_value::TwoTerminalGenericHVDCLine)
     _openapi_value.name isa Absent || push!(_openapi_output, "name" => _openapi_value.name)
     _openapi_value.available isa Absent ||
         push!(_openapi_output, "available" => _openapi_value.available)
-    _openapi_value.active_power_flow isa Absent ||
-        push!(_openapi_output, "active_power_flow" => _openapi_value.active_power_flow)
+    _openapi_value.active_power_setpoint isa Absent || push!(
+        _openapi_output,
+        "active_power_setpoint" => _openapi_value.active_power_setpoint,
+    )
     _openapi_value.arc isa Absent || push!(_openapi_output, "arc" => _openapi_value.arc)
     _openapi_value.rating isa Absent ||
         push!(_openapi_output, "rating" => _openapi_value.rating)

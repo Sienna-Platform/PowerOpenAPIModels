@@ -8,7 +8,7 @@ Name | Type | Description | Notes
 **`id`** | **`Int64`** | ID for individual component. | [required]
 **`name`** | **`String`** | Name of the component. | [required]
 **`available`** | **`Union{Absent,Bool,Nothing}`** | Indicator of whether the component is connected and online (`true`) or disconnected, offline, or down (`false`). | [optional]
-**`power_systems_type`** | **`String`** | Corresponding type to be used in PCM modeling. | [required]
+**`power_systems_type`** | **`String`** | Name of the operations component type that corresponds to this technology. | [required]
 **`conformity`** | **`Union{Absent,Nothing,String}`** | Indicator of how the demand requirement should conform to the load profile of existing technologies in the system. Should only be used for new demand requirements. | [optional]
 **`growth_rate`** | **`Union{Absent,Float64,Nothing}`** | The annual growth rate of the demand requirement, used to scale present-day loads into future projections. Should only be used for conforming loads. Units: 1. | [optional]
 **`new_demand_mw`** | **`Union{Absent,Float64,Nothing}`** | The value of the peak demand to be used for new DemandRequirements. Units: MW. | [optional]

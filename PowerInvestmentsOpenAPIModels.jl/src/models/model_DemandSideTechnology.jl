@@ -7,7 +7,7 @@ Demand-side technology such as an electric vehicle fleet or a hydrogen electroly
   - `name`: Name of the component.
   - `available`: Indicator of whether the component is connected and online (`true`) or disconnected, offline, or down (`false`).
   - `region`: Location where the component applies. Can be a zone or node.
-  - `power_systems_type`: Corresponding type to be used in PCM modeling.
+  - `power_systems_type`: Name of the operations component type that corresponds to this technology.
   - `technology_efficiency`: MWh of electricity per unit of output. Ex: MWh per ton of hydrogen for electrolyzers. Units: 1.
   - `price_per_unit`: Price or value per unit of output. Ex: USD per ton of hydrogen for electrolyzers. Units: USD/t.
   - `min_power`: Minimum operation of demandside unit as a fraction of peak demand. Units: 1.

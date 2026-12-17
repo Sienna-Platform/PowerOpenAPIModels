@@ -4,7 +4,7 @@
 Operational costs for using inverter in co-located systems. Units: USD/MWh.
 """
 struct ColocatedSupplyStorageTechnologyOperationCostsInverter <: OneOfAPIModel
-    value::Union{CostCurve, FuelCurve}
+    value::Union{CostCurve, EnergyInputCurve}
 end
 _decode(::Type{ColocatedSupplyStorageTechnologyOperationCostsInverter}, value) =
     _decode(ColocatedSupplyStorageTechnologyOperationCostsInverter, value, true)
@@ -31,11 +31,11 @@ function _decode(
                     pointer="/\$defs/CostCurve",
                 ),
             ),
-            "FUEL" => (
-                FuelCurve,
+            "ENERGY_INPUT" => (
+                EnergyInputCurve,
                 (
                     resource="https://openapi.invalid/schema/external-bfc1913848b9653bdd99.json",
-                    pointer="/\$defs/FuelCurve",
+                    pointer="/\$defs/EnergyInputCurve",
                 ),
             ),
         ),

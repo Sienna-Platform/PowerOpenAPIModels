@@ -8,7 +8,7 @@ Name | Type | Description | Notes
 **`id`** | **`Int64`** | ID for individual component. | [required]
 **`name`** | **`String`** | Name of the component. | [required]
 **`available`** | **`Union{Absent,Bool,Nothing}`** | Indicator of whether the component is connected and online (`true`) or disconnected, offline, or down (`false`). | [optional]
-**`power_systems_type`** | **`String`** | Corresponding type to be used in PCM modeling. | [required]
+**`power_systems_type`** | **`String`** | Name of the operations component type that corresponds to this technology. | [required]
 **`region`** | **`Union{Absent,Nothing,Vector{Int64}}`** | Location where the component applies. Can be a zone or node. | [optional]
 **`financial_data`** | **`TechnologyFinancialData`** | Struct containing relevant financial information for a technology. | [required]
 **`supply_technology`** | **`Int64`** | The ID of the underlying supply technology (e.g., wind or solar) co-located with storage. | [required]
