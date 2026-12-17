@@ -5,26 +5,24 @@ Interconnecting Power Converter (IPC) for transforming power from an ACBus to a 
 
   - `id`: Unique integer identifier for this component.
   - `name`: Name of the component. Components of the same type (e.g., `PowerLoad`) must have unique names, but components of different types (e.g., `PowerLoad` and `ACBus`) can have the same name.
-  - `available`: Indicator of whether the component is connected and online (`true`) or disconnected, offline, or down (`false`). Unavailable components are excluded during simulations.
+  - `available`: Indicator of whether the component is connected and online (`true`) or disconnected, offline, or down (`false`).
   - `bus`: ID of the bus on the AC side of this converter.
   - `dc_bus`: ID of the bus on the DC side of this converter.
-  - `active_power`: Active power on the DC side. Units: per power_units — NATURAL_UNITS: MW, COMPONENT_BASE: pu .
   - `rating`: Maximum output power rating of the converter. Units: per power_units — NATURAL_UNITS: MVA, COMPONENT_BASE: pu .
   - `active_power_limits`: Minimum and maximum stable active power levels. Units: per power_units — NATURAL_UNITS: MW, COMPONENT_BASE: pu .
   - `base_power`: Base power of the converter for per unitization. Units: MVA.
   - `power_units`: Unit basis for this component's power-family fields (active/reactive/apparent power, ratings, limits, ramp rates). COMPONENT_BASE: per unit on this component's own base_power. NATURAL_UNITS: the field's physical unit.
   - `reactive_power_limits`: Minimum and maximum reactive power limits. Set to `null` if not applicable. Units: per power_units — NATURAL_UNITS: MVAr, COMPONENT_BASE: pu .
-  - `dc_current`: DC current on the converter. Units: kA.
   - `max_dc_current`: Maximum stable dc current limits. 9999 means no limit. Units: kA.
   - `loss_function`: Linear or quadratic loss (power) as a function of the converter's DC current.
-  - `dc_control`: DC-side control mode of the converter. No default: an in-service converter always controls something on each side, so the mode is supplied explicitly.
-  - `ac_control`: AC-side control mode of the converter. No default: an in-service converter always controls something on each side, so the mode is supplied explicitly.
+  - `dc_control`: DC-side control mode of the converter. `UNDEFINED` when the input data gives no mode; then no mode-selected setpoint is required. Under `DC_VOLTAGE` and `DC_VOLTAGE_DROOP`, the DC voltage target is the `voltage_setpoint` of `dc_bus`.
+  - `ac_control`: AC-side control mode of the converter. `UNDEFINED` when the input data gives no mode; then no mode-selected setpoint is required.
   - `dc_power_setpoint`: Active-power order of the converter, used when `dc_control` is `DC_POWER`; `null` otherwise. Positive means the converter supplies power to the AC network; negative means it withdraws power from it. Units: per power_units — NATURAL_UNITS: MW, COMPONENT_BASE: pu .
-  - `dc_voltage_setpoint`: DC-side voltage target of the converter, used when `dc_control` is `DC_VOLTAGE` or `DC_VOLTAGE_DROOP`; `null` otherwise. Units: kV.
-  - `rated_dc_voltage`: Rated DC voltage of the converter, the base for `dc_voltage_setpoint` and `voltage_limits`; 0.0 means unspecified. Units: kV.
-  - `power_factor_setpoint`: Power-factor setpoint of the converter, used when `ac_control` is `AC_REACTIVE_POWER`; `null` otherwise. Units: 1.
+  - `rated_dc_voltage`: Rated DC voltage of the converter; 0.0 means unspecified. Units: kV.
+  - `reactive_power_setpoint`: Reactive power setpoint of the converter, injected into the AC bus. Required when `ac_control` is `AC_REACTIVE_POWER`; `null` otherwise. The solved reactive power is an output. Units: per power_units — NATURAL_UNITS: MVAr, COMPONENT_BASE: pu .
+  - `power_factor_setpoint`: Target power factor of the converter AC injection, required when `ac_control` is `AC_POWER_FACTOR`; `null` otherwise. Units: 1.
   - `rated_ac_voltage`: Rated AC voltage at the converter's AC terminal; 0.0 means unspecified. Units: kV.
-  - `dc_voltage_droop`: DC-voltage droop gain on the converter, used when `dc_control` is `DC_VOLTAGE_DROOP`: `V_dc = dc_voltage_setpoint - dc_voltage_droop * P_c`, with `V_dc` in kV and `P_c` in MW regardless of `power_units`. A value of 0.0 disables droop. Units: kV/MW.
+  - `dc_voltage_droop`: DC-voltage droop gain on the converter, used when `dc_control` is `DC_VOLTAGE_DROOP`: `V_dc = V_set - dc_voltage_droop * P_c`, where `V_set` is the `voltage_setpoint` of `dc_bus`, with `V_dc` and `V_set` in kV and `P_c` in MW regardless of `power_units`. A value of 0.0 disables droop. Units: kV/MW.
   - `remote_regulated_bus`: ID of the AC bus whose voltage the converter regulates when `ac_control` is `AC_VOLTAGE`, to the `voltage_setpoint` of that bus; null regulates the converter's own AC bus. A value equal to `bus` is invalid.
   - `power_factor_weighting_fraction`: Power weighting factor fraction used in reducing the active power order and either the reactive power order when the converter rating is violated. When is 0.0, only the active power is reduced; when is 1.0, only the reactive power is reduced; otherwise, a weighted reduction of both active and reactive power is applied. Units: 1.
   - `voltage_limits`: Minimum and maximum voltage at the DC bus. Units: kV.
@@ -36,20 +34,18 @@ Base.@kwdef struct InterconnectingConverter <: APIModel
     available::Bool
     bus::Int64
     dc_bus::Int64
-    active_power::Float64
     rating::Float64
     active_power_limits::MinMax
     base_power::Float64
     power_units::UnitSystem
     reactive_power_limits::Union{Absent, MinMax, Nothing} = ABSENT
-    dc_current::Union{Absent, Float64, Nothing} = ABSENT
     max_dc_current::Union{Absent, Float64, Nothing} = ABSENT
     loss_function::Union{Absent, CurrentLossCurve, Nothing} = ABSENT
-    dc_control::Union{Absent, Nothing, VSCDCControlModes} = ABSENT
-    ac_control::Union{Absent, Nothing, VSCACControlModes} = ABSENT
+    dc_control::VSCDCControlModes
+    ac_control::VSCACControlModes
     dc_power_setpoint::Union{Absent, Union{Float64, Nothing}} = ABSENT
-    dc_voltage_setpoint::Union{Absent, Union{Float64, Nothing}} = ABSENT
     rated_dc_voltage::Union{Absent, Float64, Nothing} = ABSENT
+    reactive_power_setpoint::Union{Absent, Union{Float64, Nothing}} = ABSENT
     power_factor_setpoint::Union{Absent, Union{Float64, Nothing}} = ABSENT
     rated_ac_voltage::Union{Absent, Float64, Nothing} = ABSENT
     dc_voltage_droop::Union{Absent, Float64, Nothing} = ABSENT
@@ -98,11 +94,6 @@ function _decode(::Type{InterconnectingConverter}, _openapi_raw, _openapi_valida
         _required(_openapi_object, "dc_bus", "InterconnectingConverter"),
         false,
     )
-    _openapi_field_active_power = _decode_zoned(
-        Float64,
-        _required(_openapi_object, "active_power", "InterconnectingConverter"),
-        false,
-    )
     _openapi_field_rating = _decode_zoned(
         Float64,
         _required(_openapi_object, "rating", "InterconnectingConverter"),
@@ -130,13 +121,6 @@ function _decode(::Type{InterconnectingConverter}, _openapi_raw, _openapi_valida
             _openapi_object["reactive_power_limits"],
             false,
         ) : ABSENT
-    _openapi_field_dc_current =
-        haskey(_openapi_object, "dc_current") ?
-        _decode_zoned(
-            Union{Absent, Float64, Nothing},
-            _openapi_object["dc_current"],
-            false,
-        ) : ABSENT
     _openapi_field_max_dc_current =
         haskey(_openapi_object, "max_dc_current") ?
         _decode_zoned(
@@ -151,20 +135,16 @@ function _decode(::Type{InterconnectingConverter}, _openapi_raw, _openapi_valida
             _openapi_object["loss_function"],
             false,
         ) : ABSENT
-    _openapi_field_dc_control =
-        haskey(_openapi_object, "dc_control") ?
-        _decode_zoned(
-            Union{Absent, Nothing, VSCDCControlModes},
-            _openapi_object["dc_control"],
-            false,
-        ) : ABSENT
-    _openapi_field_ac_control =
-        haskey(_openapi_object, "ac_control") ?
-        _decode_zoned(
-            Union{Absent, Nothing, VSCACControlModes},
-            _openapi_object["ac_control"],
-            false,
-        ) : ABSENT
+    _openapi_field_dc_control = _decode_zoned(
+        VSCDCControlModes,
+        _required(_openapi_object, "dc_control", "InterconnectingConverter"),
+        false,
+    )
+    _openapi_field_ac_control = _decode_zoned(
+        VSCACControlModes,
+        _required(_openapi_object, "ac_control", "InterconnectingConverter"),
+        false,
+    )
     _openapi_field_dc_power_setpoint =
         haskey(_openapi_object, "dc_power_setpoint") ?
         _decode_zoned(
@@ -172,18 +152,18 @@ function _decode(::Type{InterconnectingConverter}, _openapi_raw, _openapi_valida
             _openapi_object["dc_power_setpoint"],
             false,
         ) : ABSENT
-    _openapi_field_dc_voltage_setpoint =
-        haskey(_openapi_object, "dc_voltage_setpoint") ?
-        _decode_zoned(
-            Union{Absent, Union{Float64, Nothing}},
-            _openapi_object["dc_voltage_setpoint"],
-            false,
-        ) : ABSENT
     _openapi_field_rated_dc_voltage =
         haskey(_openapi_object, "rated_dc_voltage") ?
         _decode_zoned(
             Union{Absent, Float64, Nothing},
             _openapi_object["rated_dc_voltage"],
+            false,
+        ) : ABSENT
+    _openapi_field_reactive_power_setpoint =
+        haskey(_openapi_object, "reactive_power_setpoint") ?
+        _decode_zoned(
+            Union{Absent, Union{Float64, Nothing}},
+            _openapi_object["reactive_power_setpoint"],
             false,
         ) : ABSENT
     _openapi_field_power_factor_setpoint =
@@ -243,20 +223,18 @@ function _decode(::Type{InterconnectingConverter}, _openapi_raw, _openapi_valida
             "available",
             "bus",
             "dc_bus",
-            "active_power",
             "rating",
             "active_power_limits",
             "base_power",
             "power_units",
             "reactive_power_limits",
-            "dc_current",
             "max_dc_current",
             "loss_function",
             "dc_control",
             "ac_control",
             "dc_power_setpoint",
-            "dc_voltage_setpoint",
             "rated_dc_voltage",
+            "reactive_power_setpoint",
             "power_factor_setpoint",
             "rated_ac_voltage",
             "dc_voltage_droop",
@@ -274,20 +252,18 @@ function _decode(::Type{InterconnectingConverter}, _openapi_raw, _openapi_valida
         available=_openapi_field_available,
         bus=_openapi_field_bus,
         dc_bus=_openapi_field_dc_bus,
-        active_power=_openapi_field_active_power,
         rating=_openapi_field_rating,
         active_power_limits=_openapi_field_active_power_limits,
         base_power=_openapi_field_base_power,
         power_units=_openapi_field_power_units,
         reactive_power_limits=_openapi_field_reactive_power_limits,
-        dc_current=_openapi_field_dc_current,
         max_dc_current=_openapi_field_max_dc_current,
         loss_function=_openapi_field_loss_function,
         dc_control=_openapi_field_dc_control,
         ac_control=_openapi_field_ac_control,
         dc_power_setpoint=_openapi_field_dc_power_setpoint,
-        dc_voltage_setpoint=_openapi_field_dc_voltage_setpoint,
         rated_dc_voltage=_openapi_field_rated_dc_voltage,
+        reactive_power_setpoint=_openapi_field_reactive_power_setpoint,
         power_factor_setpoint=_openapi_field_power_factor_setpoint,
         rated_ac_voltage=_openapi_field_rated_ac_voltage,
         dc_voltage_droop=_openapi_field_dc_voltage_droop,
@@ -310,8 +286,6 @@ function _encode_unvalidated(_openapi_value::InterconnectingConverter)
         (_openapi_output["bus"] = _encode_unvalidated(_openapi_value.bus))
     _openapi_value.dc_bus isa Absent ||
         (_openapi_output["dc_bus"] = _encode_unvalidated(_openapi_value.dc_bus))
-    _openapi_value.active_power isa Absent ||
-        (_openapi_output["active_power"] = _encode_unvalidated(_openapi_value.active_power))
     _openapi_value.rating isa Absent ||
         (_openapi_output["rating"] = _encode_unvalidated(_openapi_value.rating))
     _openapi_value.active_power_limits isa Absent || (
@@ -326,8 +300,6 @@ function _encode_unvalidated(_openapi_value::InterconnectingConverter)
         _openapi_output["reactive_power_limits"] =
             _encode_unvalidated(_openapi_value.reactive_power_limits)
     )
-    _openapi_value.dc_current isa Absent ||
-        (_openapi_output["dc_current"] = _encode_unvalidated(_openapi_value.dc_current))
     _openapi_value.max_dc_current isa Absent || (
         _openapi_output["max_dc_current"] =
             _encode_unvalidated(_openapi_value.max_dc_current)
@@ -344,13 +316,13 @@ function _encode_unvalidated(_openapi_value::InterconnectingConverter)
         _openapi_output["dc_power_setpoint"] =
             _encode_unvalidated(_openapi_value.dc_power_setpoint)
     )
-    _openapi_value.dc_voltage_setpoint isa Absent || (
-        _openapi_output["dc_voltage_setpoint"] =
-            _encode_unvalidated(_openapi_value.dc_voltage_setpoint)
-    )
     _openapi_value.rated_dc_voltage isa Absent || (
         _openapi_output["rated_dc_voltage"] =
             _encode_unvalidated(_openapi_value.rated_dc_voltage)
+    )
+    _openapi_value.reactive_power_setpoint isa Absent || (
+        _openapi_output["reactive_power_setpoint"] =
+            _encode_unvalidated(_openapi_value.reactive_power_setpoint)
     )
     _openapi_value.power_factor_setpoint isa Absent || (
         _openapi_output["power_factor_setpoint"] =
@@ -410,8 +382,6 @@ function _form_fields(_openapi_value::InterconnectingConverter)
     _openapi_value.bus isa Absent || push!(_openapi_output, "bus" => _openapi_value.bus)
     _openapi_value.dc_bus isa Absent ||
         push!(_openapi_output, "dc_bus" => _openapi_value.dc_bus)
-    _openapi_value.active_power isa Absent ||
-        push!(_openapi_output, "active_power" => _openapi_value.active_power)
     _openapi_value.rating isa Absent ||
         push!(_openapi_output, "rating" => _openapi_value.rating)
     _openapi_value.active_power_limits isa Absent ||
@@ -424,8 +394,6 @@ function _form_fields(_openapi_value::InterconnectingConverter)
         _openapi_output,
         "reactive_power_limits" => _openapi_value.reactive_power_limits,
     )
-    _openapi_value.dc_current isa Absent ||
-        push!(_openapi_output, "dc_current" => _openapi_value.dc_current)
     _openapi_value.max_dc_current isa Absent ||
         push!(_openapi_output, "max_dc_current" => _openapi_value.max_dc_current)
     _openapi_value.loss_function isa Absent ||
@@ -436,10 +404,12 @@ function _form_fields(_openapi_value::InterconnectingConverter)
         push!(_openapi_output, "ac_control" => _openapi_value.ac_control)
     _openapi_value.dc_power_setpoint isa Absent ||
         push!(_openapi_output, "dc_power_setpoint" => _openapi_value.dc_power_setpoint)
-    _openapi_value.dc_voltage_setpoint isa Absent ||
-        push!(_openapi_output, "dc_voltage_setpoint" => _openapi_value.dc_voltage_setpoint)
     _openapi_value.rated_dc_voltage isa Absent ||
         push!(_openapi_output, "rated_dc_voltage" => _openapi_value.rated_dc_voltage)
+    _openapi_value.reactive_power_setpoint isa Absent || push!(
+        _openapi_output,
+        "reactive_power_setpoint" => _openapi_value.reactive_power_setpoint,
+    )
     _openapi_value.power_factor_setpoint isa Absent || push!(
         _openapi_output,
         "power_factor_setpoint" => _openapi_value.power_factor_setpoint,

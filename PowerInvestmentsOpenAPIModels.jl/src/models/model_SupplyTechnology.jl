@@ -6,7 +6,7 @@ Candidate generation technology for a region, representing either a thermal or a
   - `id`: ID for individual component.
   - `name`: Name of the component.
   - `available`: Indicator of whether the component is connected and online (`true`) or disconnected, offline, or down (`false`).
-  - `power_systems_type`: Corresponding type to be used in PCM modeling.
+  - `power_systems_type`: Name of the operations component type that corresponds to this technology.
   - `region`: Location where the component applies. Can be a zone or node.
   - `prime_mover_type`: Prime mover for generator.
   - `fuel`: Fuel type according to IEA.
@@ -14,7 +14,7 @@ Candidate generation technology for a region, representing either a thermal or a
   - `cofire_level_limits`: Minimum and maximum blending level of each fuel during normal generation process for multi-fuel generator. Units: 1.
   - `capital_costs`: Capital and interconnection cost for investing in a technology (capital cost in USD/MW).
   - `operation_costs`: Fixed and variable O&M costs for a technology. Units: USD/MWh.
-  - `unit_size`: Used for discrete investment decisions. Size of each unit being built. Units: MW.
+  - `unit_size`: Size of each unit being built. Units: MW.
   - `capacity_limits`: Minimum and maximum allowable installed capacity for a technology, given either as a single bound applied to all capacity or as a mapping from a float key (stringified) to the bound that applies at that key. Units: MW.
   - `outage_factor`: Planned and forced outage factors for a technology, each a fraction of total availability (the fraction of hours in a year the technology is unavailable).
   - `min_generation_fraction`: Minimum generation as a fraction of total capacity. Units: 1.

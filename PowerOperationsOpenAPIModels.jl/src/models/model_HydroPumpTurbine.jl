@@ -5,11 +5,11 @@ A hydropower pumped turbine that needs to have two `HydroReservoir`s attached, s
 
   - `id`: Unique integer identifier for this component.
   - `name`: Name of the component. Components of the same type (e.g., `PowerLoad`) must have unique names, but components of different types (e.g., `PowerLoad` and `ACBus`) can have the same name.
-  - `available`: Indicator of whether the component is connected and online (`true`) or disconnected, offline, or down (`false`). Unavailable components are excluded during simulations.
+  - `available`: Indicator of whether the component is connected and online (`true`) or disconnected, offline, or down (`false`).
   - `bus`: ID of the bus that this component is connected to.
   - `remote_regulated_bus`: ID of the bus whose voltage this device regulates, to the `voltage_setpoint` of that bus, while the device regulates voltage; null regulates the bus this device is connected to. A value equal to `bus` is invalid.
-  - `active_power`: Initial active power set point of the turbine unit. For power flow, this is the steady state operating point of the system. For production cost modeling, this may or may not be used as the initial starting point for the solver, depending on the solver used. Units: per power_units — NATURAL_UNITS: MW, COMPONENT_BASE: pu .
-  - `reactive_power`: Initial reactive power set point of the unit. Units: per power_units — NATURAL_UNITS: MVAr, COMPONENT_BASE: pu .
+  - `active_power_setpoint`: Active power dispatch setpoint of the turbine unit. `null` when the source gives no setpoint. Units: per power_units — NATURAL_UNITS: MW, COMPONENT_BASE: pu .
+  - `reactive_power_setpoint`: Reactive power setpoint of the device. `null` when the source gives no setpoint. Units: per power_units — NATURAL_UNITS: MVAr, COMPONENT_BASE: pu .
   - `rating`: Maximum AC side output power rating of the unit. Not to be confused with base_power. Units: per power_units — NATURAL_UNITS: MVA, COMPONENT_BASE: pu .
   - `active_power_limits`: Minimum and maximum stable active power levels for the turbine. Units: per power_units — NATURAL_UNITS: MW, COMPONENT_BASE: pu .
   - `reactive_power_limits`: Minimum and maximum reactive power limits. Set to `null` if not applicable. in psy5 a required param with an option to be nothing. Units: per power_units — NATURAL_UNITS: MVAr, COMPONENT_BASE: pu .
@@ -24,8 +24,8 @@ A hydropower pumped turbine that needs to have two `HydroReservoir`s attached, s
   - `status`: Operating state of the unit at the start of a simulation.
   - `time_at_status`: Time the generator has been in its current `status`. default is the INFINITE_TIME sentinel (1e4 hours, 600000 minutes). Units: min.
   - `operation_cost`: Operating cost of generation. or MarketBidCost; default PSY.HydroGenerationCost(nothing)
-  - `active_power_pump`: Initial active power set point of the pump unit. For power flow, this is the steady state operating point of the system. For production cost modeling, this may or may not be used as the initial starting point for the solver, depending on the solver used. Units: per power_units — NATURAL_UNITS: MW, COMPONENT_BASE: pu .
-  - `efficiency`: Turbine/Pump efficiency [0, 1.0]. Units: 1.
+  - `active_power_pump_setpoint`: Active power dispatch setpoint of the pump unit. At a `REF` bus, or for a unit that shares the slack, the solve can change the delivered active power, which is an output. Units: per power_units — NATURAL_UNITS: MW, COMPONENT_BASE: pu .
+  - `efficiency`: Turbine/Pump efficiency (0, 1.0]. Both must be greater than zero. Units: 1.
   - `transition_time`: Transition time to switch into the specific mode. Units: min.
   - `minimum_time`: Minimum operating time for the specific mode. Units: min.
   - `travel_time`: Downstream (from reservoir into turbine) travel time. Set to `null` if not applicable. Units: min.
@@ -40,8 +40,8 @@ Base.@kwdef struct HydroPumpTurbine <: APIModel
     available::Bool
     bus::Int64
     remote_regulated_bus::Union{Absent, Union{Int64, Nothing}} = ABSENT
-    active_power::Float64
-    reactive_power::Float64
+    active_power_setpoint::Union{Float64, Nothing}
+    reactive_power_setpoint::Union{Float64, Nothing}
     rating::Float64
     active_power_limits::MinMax
     reactive_power_limits::Union{Absent, MinMax, Nothing} = ABSENT
@@ -56,7 +56,7 @@ Base.@kwdef struct HydroPumpTurbine <: APIModel
     status::Union{Absent, Nothing, OperationalStates} = ABSENT
     time_at_status::Union{Absent, Float64, Nothing} = ABSENT
     operation_cost::HydroPumpTurbineOperationCost
-    active_power_pump::Union{Absent, Float64, Nothing} = ABSENT
+    active_power_pump_setpoint::Union{Absent, Float64, Nothing} = ABSENT
     efficiency::Union{Absent, TurbinePump, Nothing} = ABSENT
     transition_time::Union{Absent, TurbinePump, Nothing} = ABSENT
     minimum_time::Union{Absent, TurbinePump, Nothing} = ABSENT
@@ -98,14 +98,14 @@ function _decode(::Type{HydroPumpTurbine}, _openapi_raw, _openapi_validate::Bool
             _openapi_object["remote_regulated_bus"],
             false,
         ) : ABSENT
-    _openapi_field_active_power = _decode_zoned(
-        Float64,
-        _required(_openapi_object, "active_power", "HydroPumpTurbine"),
+    _openapi_field_active_power_setpoint = _decode_zoned(
+        Union{Float64, Nothing},
+        _required(_openapi_object, "active_power_setpoint", "HydroPumpTurbine"),
         false,
     )
-    _openapi_field_reactive_power = _decode_zoned(
-        Float64,
-        _required(_openapi_object, "reactive_power", "HydroPumpTurbine"),
+    _openapi_field_reactive_power_setpoint = _decode_zoned(
+        Union{Float64, Nothing},
+        _required(_openapi_object, "reactive_power_setpoint", "HydroPumpTurbine"),
         false,
     )
     _openapi_field_rating = _decode_zoned(
@@ -192,11 +192,11 @@ function _decode(::Type{HydroPumpTurbine}, _openapi_raw, _openapi_validate::Bool
         _required(_openapi_object, "operation_cost", "HydroPumpTurbine"),
         false,
     )
-    _openapi_field_active_power_pump =
-        haskey(_openapi_object, "active_power_pump") ?
+    _openapi_field_active_power_pump_setpoint =
+        haskey(_openapi_object, "active_power_pump_setpoint") ?
         _decode_zoned(
             Union{Absent, Float64, Nothing},
-            _openapi_object["active_power_pump"],
+            _openapi_object["active_power_pump_setpoint"],
             false,
         ) : ABSENT
     _openapi_field_efficiency =
@@ -263,8 +263,8 @@ function _decode(::Type{HydroPumpTurbine}, _openapi_raw, _openapi_validate::Bool
             "available",
             "bus",
             "remote_regulated_bus",
-            "active_power",
-            "reactive_power",
+            "active_power_setpoint",
+            "reactive_power_setpoint",
             "rating",
             "active_power_limits",
             "reactive_power_limits",
@@ -279,7 +279,7 @@ function _decode(::Type{HydroPumpTurbine}, _openapi_raw, _openapi_validate::Bool
             "status",
             "time_at_status",
             "operation_cost",
-            "active_power_pump",
+            "active_power_pump_setpoint",
             "efficiency",
             "transition_time",
             "minimum_time",
@@ -298,8 +298,8 @@ function _decode(::Type{HydroPumpTurbine}, _openapi_raw, _openapi_validate::Bool
         available=_openapi_field_available,
         bus=_openapi_field_bus,
         remote_regulated_bus=_openapi_field_remote_regulated_bus,
-        active_power=_openapi_field_active_power,
-        reactive_power=_openapi_field_reactive_power,
+        active_power_setpoint=_openapi_field_active_power_setpoint,
+        reactive_power_setpoint=_openapi_field_reactive_power_setpoint,
         rating=_openapi_field_rating,
         active_power_limits=_openapi_field_active_power_limits,
         reactive_power_limits=_openapi_field_reactive_power_limits,
@@ -314,7 +314,7 @@ function _decode(::Type{HydroPumpTurbine}, _openapi_raw, _openapi_validate::Bool
         status=_openapi_field_status,
         time_at_status=_openapi_field_time_at_status,
         operation_cost=_openapi_field_operation_cost,
-        active_power_pump=_openapi_field_active_power_pump,
+        active_power_pump_setpoint=_openapi_field_active_power_pump_setpoint,
         efficiency=_openapi_field_efficiency,
         transition_time=_openapi_field_transition_time,
         minimum_time=_openapi_field_minimum_time,
@@ -340,11 +340,13 @@ function _encode_unvalidated(_openapi_value::HydroPumpTurbine)
         _openapi_output["remote_regulated_bus"] =
             _encode_unvalidated(_openapi_value.remote_regulated_bus)
     )
-    _openapi_value.active_power isa Absent ||
-        (_openapi_output["active_power"] = _encode_unvalidated(_openapi_value.active_power))
-    _openapi_value.reactive_power isa Absent || (
-        _openapi_output["reactive_power"] =
-            _encode_unvalidated(_openapi_value.reactive_power)
+    _openapi_value.active_power_setpoint isa Absent || (
+        _openapi_output["active_power_setpoint"] =
+            _encode_unvalidated(_openapi_value.active_power_setpoint)
+    )
+    _openapi_value.reactive_power_setpoint isa Absent || (
+        _openapi_output["reactive_power_setpoint"] =
+            _encode_unvalidated(_openapi_value.reactive_power_setpoint)
     )
     _openapi_value.rating isa Absent ||
         (_openapi_output["rating"] = _encode_unvalidated(_openapi_value.rating))
@@ -390,9 +392,9 @@ function _encode_unvalidated(_openapi_value::HydroPumpTurbine)
         _openapi_output["operation_cost"] =
             _encode_unvalidated(_openapi_value.operation_cost)
     )
-    _openapi_value.active_power_pump isa Absent || (
-        _openapi_output["active_power_pump"] =
-            _encode_unvalidated(_openapi_value.active_power_pump)
+    _openapi_value.active_power_pump_setpoint isa Absent || (
+        _openapi_output["active_power_pump_setpoint"] =
+            _encode_unvalidated(_openapi_value.active_power_pump_setpoint)
     )
     _openapi_value.efficiency isa Absent ||
         (_openapi_output["efficiency"] = _encode_unvalidated(_openapi_value.efficiency))
@@ -452,10 +454,14 @@ function _form_fields(_openapi_value::HydroPumpTurbine)
         _openapi_output,
         "remote_regulated_bus" => _openapi_value.remote_regulated_bus,
     )
-    _openapi_value.active_power isa Absent ||
-        push!(_openapi_output, "active_power" => _openapi_value.active_power)
-    _openapi_value.reactive_power isa Absent ||
-        push!(_openapi_output, "reactive_power" => _openapi_value.reactive_power)
+    _openapi_value.active_power_setpoint isa Absent || push!(
+        _openapi_output,
+        "active_power_setpoint" => _openapi_value.active_power_setpoint,
+    )
+    _openapi_value.reactive_power_setpoint isa Absent || push!(
+        _openapi_output,
+        "reactive_power_setpoint" => _openapi_value.reactive_power_setpoint,
+    )
     _openapi_value.rating isa Absent ||
         push!(_openapi_output, "rating" => _openapi_value.rating)
     _openapi_value.active_power_limits isa Absent ||
@@ -490,8 +496,10 @@ function _form_fields(_openapi_value::HydroPumpTurbine)
         push!(_openapi_output, "time_at_status" => _openapi_value.time_at_status)
     _openapi_value.operation_cost isa Absent ||
         push!(_openapi_output, "operation_cost" => _openapi_value.operation_cost)
-    _openapi_value.active_power_pump isa Absent ||
-        push!(_openapi_output, "active_power_pump" => _openapi_value.active_power_pump)
+    _openapi_value.active_power_pump_setpoint isa Absent || push!(
+        _openapi_output,
+        "active_power_pump_setpoint" => _openapi_value.active_power_pump_setpoint,
+    )
     _openapi_value.efficiency isa Absent ||
         push!(_openapi_output, "efficiency" => _openapi_value.efficiency)
     _openapi_value.transition_time isa Absent ||

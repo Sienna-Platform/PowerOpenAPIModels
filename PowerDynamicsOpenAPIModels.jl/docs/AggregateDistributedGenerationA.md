@@ -41,7 +41,7 @@ Name | Type | Description | Notes
 **`tv`** | **`Float64`** | Time constant on the output of the multiplier (s). Units: s. | [required]
 **`vpr`** | **`Float64`** | Voltage below which frequency tripping is disabled (pu). Units: pu. | [required]
 **`iq_lim`** | **`MinMax`** | Reactive current injection limits (Iqll, Iqhl) | [required]
-**`v_ref`** | **`Union{Absent,Float64,Nothing}`** | User defined voltage reference. If 0, `PowerSimulationsDynamics.jl` initializes to initial terminal voltage | [optional]
+**`v_ref`** | **`Union{Absent,Float64,Nothing}`** | User-defined voltage reference. If 0, the reference is the initial terminal voltage. | [optional]
 **`pfa_ref`** | **`Union{Absent,Float64,Nothing}`** | Reference power factor | [optional]
 **`frequency_ref`** | **`Union{Absent,Float64,Nothing}`** | Reference frequency, in natural units. Usually equal to the system frequency. Units: Hz. | [optional]
 **`q_ref`** | **`Union{Absent,Float64,Nothing}`** | Reference reactive power, in pu. Units: pu. | [optional]

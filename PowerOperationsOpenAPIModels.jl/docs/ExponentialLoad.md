@@ -9,10 +9,10 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **`id`** | **`Int64`** | Unique integer identifier for this component. | [required]
 **`name`** | **`String`** | Name of the component. Components of the same type (e.g., `PowerLoad`) must have unique names, but components of different types (e.g., `PowerLoad` and `ACBus`) can have the same name. | [required]
-**`available`** | **`Bool`** | Indicator of whether the component is connected and online (`true`) or disconnected, offline, or down (`false`). Unavailable components are excluded during simulations. | [required]
+**`available`** | **`Bool`** | Indicator of whether the component is connected and online (`true`) or disconnected, offline, or down (`false`). | [required]
 **`bus`** | **`Int64`** | ID of the bus that this component is connected to. | [required]
-**`active_power`** | **`Float64`** | Active power coefficient, P0. Units: per power_units — NATURAL_UNITS: MW, COMPONENT_BASE: pu . | [required]
-**`reactive_power`** | **`Float64`** | Reactive power coefficient, Q0. Units: per power_units — NATURAL_UNITS: MVAr, COMPONENT_BASE: pu . | [required]
+**`active_power`** | **`Float64`** | Active power coefficient P0, the active power demand at 1 pu voltage. Units: per power_units — NATURAL_UNITS: MW, COMPONENT_BASE: pu . | [required]
+**`reactive_power`** | **`Float64`** | Reactive power coefficient Q0, the reactive power demand at 1 pu voltage. Units: per power_units — NATURAL_UNITS: MVAr, COMPONENT_BASE: pu . | [required]
 **`alpha`** | **`Float64`** | Exponent relating voltage dependency for active power. 0 = constant power only, 1 = constant current only, and 2 = constant impedance only. | [required]
 **`beta`** | **`Float64`** | Exponent relating voltage dependency for reactive power. 0 = constant power only, 1 = constant current only, and 2 = constant impedance only. | [required]
 **`base_power`** | **`Float64`** | Base power of the unit for per unitization. Units: MVA. | [required]

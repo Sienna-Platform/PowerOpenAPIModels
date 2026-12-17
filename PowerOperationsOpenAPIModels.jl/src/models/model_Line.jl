@@ -5,9 +5,7 @@ An AC transmission line.
 
   - `id`: Unique integer identifier for this component.
   - `name`: Name of the component. Components of the same type (e.g., `PowerLoad`) must have unique names, but components of different types (e.g., `PowerLoad` and `ACBus`) can have the same name.
-  - `available`: Indicator of whether the component is connected and online (`true`) or disconnected, offline, or down (`false`). Unavailable components are excluded during simulations.
-  - `active_power_flow`: Initial condition of active power flow on the line. Units: per power_units — NATURAL_UNITS: MW, COMPONENT_BASE: pu .
-  - `reactive_power_flow`: Initial condition of reactive power flow on the line. Units: per power_units — NATURAL_UNITS: MVAr, COMPONENT_BASE: pu .
+  - `available`: Indicator of whether the component is connected and online (`true`) or disconnected, offline, or down (`false`).
   - `arc`: An `Arc` defining this line `from` a bus `to` another bus.
   - `r`: Resistance. Units: per parameter_units — NATURAL_UNITS: ohm, COMPONENT_BASE: pu .
   - `x`: Reactance. Units: per parameter_units — NATURAL_UNITS: ohm, COMPONENT_BASE: pu .
@@ -26,8 +24,6 @@ Base.@kwdef struct Line <: APIModel
     id::Int64
     name::String
     available::Bool
-    active_power_flow::Float64
-    reactive_power_flow::Float64
     arc::Int64
     r::Float64
     x::Float64
@@ -62,16 +58,6 @@ function _decode(::Type{Line}, _openapi_raw, _openapi_validate::Bool)
         _decode_zoned(String, _required(_openapi_object, "name", "Line"), false)
     _openapi_field_available =
         _decode_zoned(Bool, _required(_openapi_object, "available", "Line"), false)
-    _openapi_field_active_power_flow = _decode_zoned(
-        Float64,
-        _required(_openapi_object, "active_power_flow", "Line"),
-        false,
-    )
-    _openapi_field_reactive_power_flow = _decode_zoned(
-        Float64,
-        _required(_openapi_object, "reactive_power_flow", "Line"),
-        false,
-    )
     _openapi_field_arc =
         _decode_zoned(Int64, _required(_openapi_object, "arc", "Line"), false)
     _openapi_field_r =
@@ -120,8 +106,6 @@ function _decode(::Type{Line}, _openapi_raw, _openapi_validate::Bool)
             "id",
             "name",
             "available",
-            "active_power_flow",
-            "reactive_power_flow",
             "arc",
             "r",
             "x",
@@ -143,8 +127,6 @@ function _decode(::Type{Line}, _openapi_raw, _openapi_validate::Bool)
         id=_openapi_field_id,
         name=_openapi_field_name,
         available=_openapi_field_available,
-        active_power_flow=_openapi_field_active_power_flow,
-        reactive_power_flow=_openapi_field_reactive_power_flow,
         arc=_openapi_field_arc,
         r=_openapi_field_r,
         x=_openapi_field_x,
@@ -169,14 +151,6 @@ function _encode_unvalidated(_openapi_value::Line)
         (_openapi_output["name"] = _encode_unvalidated(_openapi_value.name))
     _openapi_value.available isa Absent ||
         (_openapi_output["available"] = _encode_unvalidated(_openapi_value.available))
-    _openapi_value.active_power_flow isa Absent || (
-        _openapi_output["active_power_flow"] =
-            _encode_unvalidated(_openapi_value.active_power_flow)
-    )
-    _openapi_value.reactive_power_flow isa Absent || (
-        _openapi_output["reactive_power_flow"] =
-            _encode_unvalidated(_openapi_value.reactive_power_flow)
-    )
     _openapi_value.arc isa Absent ||
         (_openapi_output["arc"] = _encode_unvalidated(_openapi_value.arc))
     _openapi_value.r isa Absent ||
@@ -234,10 +208,6 @@ function _form_fields(_openapi_value::Line)
     _openapi_value.name isa Absent || push!(_openapi_output, "name" => _openapi_value.name)
     _openapi_value.available isa Absent ||
         push!(_openapi_output, "available" => _openapi_value.available)
-    _openapi_value.active_power_flow isa Absent ||
-        push!(_openapi_output, "active_power_flow" => _openapi_value.active_power_flow)
-    _openapi_value.reactive_power_flow isa Absent ||
-        push!(_openapi_output, "reactive_power_flow" => _openapi_value.reactive_power_flow)
     _openapi_value.arc isa Absent || push!(_openapi_output, "arc" => _openapi_value.arc)
     _openapi_value.r isa Absent || push!(_openapi_output, "r" => _openapi_value.r)
     _openapi_value.x isa Absent || push!(_openapi_output, "x" => _openapi_value.x)

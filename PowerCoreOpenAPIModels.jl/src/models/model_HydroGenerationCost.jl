@@ -3,7 +3,7 @@
 
 Cost representation for hydro gen units
 
-  - `variable_operation_cost`: Variable production cost of a device, selected by `variable_cost_type` between a curve denominated directly in currency (`COST`) and one denominated in fuel with a separate fuel price (`FUEL`).
+  - `variable_operation_cost`: Variable production cost of a device, selected by `variable_cost_type` between a curve denominated directly in currency (`COST`) and one denominated in energy input (fuel or heat) with a separate price (`ENERGY_INPUT`).
 """
 Base.@kwdef struct HydroGenerationCost <: APIModel
     cost_type::String = "HYDRO_GEN"

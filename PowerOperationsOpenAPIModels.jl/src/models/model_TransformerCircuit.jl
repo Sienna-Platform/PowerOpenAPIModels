@@ -8,8 +8,8 @@ A `TwoWindingTransformer` has one circuit; a `ThreeWindingTransformer` has three
   - `id`: Unique integer identifier for this component.
   - `available`: Indicator of whether this circuit is connected and online.
   - `arc`: An `Arc` defining this circuit `from` a terminal bus `to` the transformer's other terminal or star bus.
-  - `tap`: Normalized tap changer position for voltage control, varying between 0 and 2, with 1 centered at the nominal voltage. Units: 1.
-  - `alpha`: Initial condition of phase shift across this circuit. Units: rad.
+  - `tap`: Normalized tap ratio, varying between 0 and 2, with 1 centered at the nominal voltage. When `control_objective` moves the tap, this is the start position; the solved position is an output. Units: 1.
+  - `alpha`: Phase shift across this circuit. When `control_objective` moves the phase angle, this is the start position; the solved phase shift is an output. Units: rad.
   - `parameter_units`: Unit basis for this circuit's impedance fields (r, x).
   - `r`: Circuit resistance. Units: per parameter_units — NATURAL_UNITS: ohm, COMPONENT_BASE: pu .
   - `x`: Circuit reactance. Units: per parameter_units — NATURAL_UNITS: ohm, COMPONENT_BASE: pu .
@@ -26,8 +26,6 @@ A `TwoWindingTransformer` has one circuit; a `ThreeWindingTransformer` has three
   - `rating_b`: Short-term thermal rating (Rate B in PSS/E), the flow allowed for a limited time, such as after a contingency. Absent means no short-term rating. Units: per power_units — NATURAL_UNITS: MVA, COMPONENT_BASE: pu .
   - `rating_c`: Emergency thermal rating (Rate C in PSS/E), the highest flow allowed for a brief period. Absent means no emergency rating. Units: per power_units — NATURAL_UNITS: MVA, COMPONENT_BASE: pu .
   - `operational_flow_limit`: Operator-set minimum and maximum flow in each direction, applied in addition to `rating`. Absent means no operational limit. Units: per power_units — NATURAL_UNITS: MW, COMPONENT_BASE: pu .
-  - `active_power_flow`: Initial condition of active power flow through this circuit. Units: per power_units — NATURAL_UNITS: MW, COMPONENT_BASE: pu .
-  - `reactive_power_flow`: Initial condition of reactive power flow through this circuit. Units: per power_units — NATURAL_UNITS: MVAr, COMPONENT_BASE: pu .
   - `base_power`: Base power for per unitization of this circuit. Units: MVA.
   - `power_units`: Unit basis for this component's power-family fields (active/reactive/apparent power, ratings, limits, ramp rates). COMPONENT_BASE: per unit on this component's own base_power. NATURAL_UNITS: the field's physical unit.
   - `base_voltage_primary`: Primary (from) terminal-side base voltage; the reference voltage for this circuit's per-unit impedance. Units: kV.
@@ -46,18 +44,16 @@ Base.@kwdef struct TransformerCircuit <: APIModel
     regulated_bus::Union{Absent, Union{Int64, Nothing}} = ABSENT
     regulated_bus_orientation::Union{Absent, Nothing, TransformerRegulationOrientation} =
         ABSENT
-    tap_ratio_limits::Union{Absent, Nothing, MinMax} = ABSENT
-    phase_angle_limits::Union{Absent, Nothing, MinMax} = ABSENT
-    controlled_voltage_limits::Union{Absent, Nothing, MinMax} = ABSENT
-    controlled_reactive_power_flow_limits::Union{Absent, Nothing, MinMax} = ABSENT
-    controlled_active_power_flow_limits::Union{Absent, Nothing, MinMax} = ABSENT
+    tap_ratio_limits::Union{Absent, Union{MinMax, Nothing}} = ABSENT
+    phase_angle_limits::Union{Absent, Union{MinMax, Nothing}} = ABSENT
+    controlled_voltage_limits::Union{Absent, Union{MinMax, Nothing}} = ABSENT
+    controlled_reactive_power_flow_limits::Union{Absent, Union{MinMax, Nothing}} = ABSENT
+    controlled_active_power_flow_limits::Union{Absent, Union{MinMax, Nothing}} = ABSENT
     number_of_tap_positions::Union{Absent, Int64, Nothing} = ABSENT
     rating::Float64
     rating_b::Union{Absent, Float64, Nothing} = ABSENT
     rating_c::Union{Absent, Float64, Nothing} = ABSENT
     operational_flow_limit::Union{Absent, Nothing, OperationalFlowLimit} = ABSENT
-    active_power_flow::Union{Absent, Float64, Nothing} = ABSENT
-    reactive_power_flow::Union{Absent, Float64, Nothing} = ABSENT
     base_power::Union{Absent, Float64, Nothing} = ABSENT
     power_units::UnitSystem
     base_voltage_primary::Union{Absent, Float64, Nothing} = ABSENT
@@ -131,35 +127,35 @@ function _decode(::Type{TransformerCircuit}, _openapi_raw, _openapi_validate::Bo
     _openapi_field_tap_ratio_limits =
         haskey(_openapi_object, "tap_ratio_limits") ?
         _decode_zoned(
-            Union{Absent, Nothing, MinMax},
+            Union{Absent, Union{MinMax, Nothing}},
             _openapi_object["tap_ratio_limits"],
             false,
         ) : ABSENT
     _openapi_field_phase_angle_limits =
         haskey(_openapi_object, "phase_angle_limits") ?
         _decode_zoned(
-            Union{Absent, Nothing, MinMax},
+            Union{Absent, Union{MinMax, Nothing}},
             _openapi_object["phase_angle_limits"],
             false,
         ) : ABSENT
     _openapi_field_controlled_voltage_limits =
         haskey(_openapi_object, "controlled_voltage_limits") ?
         _decode_zoned(
-            Union{Absent, Nothing, MinMax},
+            Union{Absent, Union{MinMax, Nothing}},
             _openapi_object["controlled_voltage_limits"],
             false,
         ) : ABSENT
     _openapi_field_controlled_reactive_power_flow_limits =
         haskey(_openapi_object, "controlled_reactive_power_flow_limits") ?
         _decode_zoned(
-            Union{Absent, Nothing, MinMax},
+            Union{Absent, Union{MinMax, Nothing}},
             _openapi_object["controlled_reactive_power_flow_limits"],
             false,
         ) : ABSENT
     _openapi_field_controlled_active_power_flow_limits =
         haskey(_openapi_object, "controlled_active_power_flow_limits") ?
         _decode_zoned(
-            Union{Absent, Nothing, MinMax},
+            Union{Absent, Union{MinMax, Nothing}},
             _openapi_object["controlled_active_power_flow_limits"],
             false,
         ) : ABSENT
@@ -188,20 +184,6 @@ function _decode(::Type{TransformerCircuit}, _openapi_raw, _openapi_validate::Bo
         _decode_zoned(
             Union{Absent, Nothing, OperationalFlowLimit},
             _openapi_object["operational_flow_limit"],
-            false,
-        ) : ABSENT
-    _openapi_field_active_power_flow =
-        haskey(_openapi_object, "active_power_flow") ?
-        _decode_zoned(
-            Union{Absent, Float64, Nothing},
-            _openapi_object["active_power_flow"],
-            false,
-        ) : ABSENT
-    _openapi_field_reactive_power_flow =
-        haskey(_openapi_object, "reactive_power_flow") ?
-        _decode_zoned(
-            Union{Absent, Float64, Nothing},
-            _openapi_object["reactive_power_flow"],
             false,
         ) : ABSENT
     _openapi_field_base_power =
@@ -254,8 +236,6 @@ function _decode(::Type{TransformerCircuit}, _openapi_raw, _openapi_validate::Bo
             "rating_b",
             "rating_c",
             "operational_flow_limit",
-            "active_power_flow",
-            "reactive_power_flow",
             "base_power",
             "power_units",
             "base_voltage_primary",
@@ -286,8 +266,6 @@ function _decode(::Type{TransformerCircuit}, _openapi_raw, _openapi_validate::Bo
         rating_b=_openapi_field_rating_b,
         rating_c=_openapi_field_rating_c,
         operational_flow_limit=_openapi_field_operational_flow_limit,
-        active_power_flow=_openapi_field_active_power_flow,
-        reactive_power_flow=_openapi_field_reactive_power_flow,
         base_power=_openapi_field_base_power,
         power_units=_openapi_field_power_units,
         base_voltage_primary=_openapi_field_base_voltage_primary,
@@ -360,14 +338,6 @@ function _encode_unvalidated(_openapi_value::TransformerCircuit)
     _openapi_value.operational_flow_limit isa Absent || (
         _openapi_output["operational_flow_limit"] =
             _encode_unvalidated(_openapi_value.operational_flow_limit)
-    )
-    _openapi_value.active_power_flow isa Absent || (
-        _openapi_output["active_power_flow"] =
-            _encode_unvalidated(_openapi_value.active_power_flow)
-    )
-    _openapi_value.reactive_power_flow isa Absent || (
-        _openapi_output["reactive_power_flow"] =
-            _encode_unvalidated(_openapi_value.reactive_power_flow)
     )
     _openapi_value.base_power isa Absent ||
         (_openapi_output["base_power"] = _encode_unvalidated(_openapi_value.base_power))
@@ -455,10 +425,6 @@ function _form_fields(_openapi_value::TransformerCircuit)
         _openapi_output,
         "operational_flow_limit" => _openapi_value.operational_flow_limit,
     )
-    _openapi_value.active_power_flow isa Absent ||
-        push!(_openapi_output, "active_power_flow" => _openapi_value.active_power_flow)
-    _openapi_value.reactive_power_flow isa Absent ||
-        push!(_openapi_output, "reactive_power_flow" => _openapi_value.reactive_power_flow)
     _openapi_value.base_power isa Absent ||
         push!(_openapi_output, "base_power" => _openapi_value.base_power)
     _openapi_value.power_units isa Absent ||

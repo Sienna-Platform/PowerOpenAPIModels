@@ -16,5 +16,5 @@ Name | Type | Description | Notes
 **`tw`** | **`Float64`** | Water time constant. Units: s. | [required]
 **`at`** | **`Float64`** | Turbine gain | [required]
 **`d_t`** | **`Float64`** | Turbine damping | [required]
-**`q_nl`** | **`Float64`** | No power flow | [required]
+**`q_nl`** | **`Float64`** | No-load water flow. | [required]
 **`p_ref`** | **`Union{Absent,Float64,Nothing}`** | Reference load set-point | [optional]

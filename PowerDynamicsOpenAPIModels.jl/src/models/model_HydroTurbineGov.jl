@@ -14,7 +14,7 @@ Hydro turbine-governor
   - `tw`: Water time constant. Units: s.
   - `at`: Turbine gain
   - `d_t`: Turbine damping
-  - `q_nl`: No power flow
+  - `q_nl`: No-load water flow.
   - `p_ref`: Reference load set-point
 """
 Base.@kwdef struct HydroTurbineGov <: APIModel

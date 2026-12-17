@@ -5,8 +5,8 @@ Flow exchanged between Areas. This Interchange is agnostic to the lines connecti
 
   - `id`: Unique integer identifier for this component.
   - `name`: Name of the component. Components of the same type (e.g., `PowerLoad`) must have unique names, but components of different types (e.g., `PowerLoad` and `ACBus`) can have the same name.
-  - `available`: Indicator of whether the component is connected and online (`true`) or disconnected, offline, or down (`false`). Unavailable components are excluded during simulations.
-  - `active_power_flow`: Initial condition of active power flow on the line. Units: per power_units — NATURAL_UNITS: MW, COMPONENT_BASE: pu .
+  - `available`: Indicator of whether the component is connected and online (`true`) or disconnected, offline, or down (`false`).
+  - `scheduled_transfer`: Scheduled active power transfer from `from_area` to `to_area`. It is a schedule, not a solved flow. Units: per power_units — NATURAL_UNITS: MW, COMPONENT_BASE: pu .
   - `from_area`: Area from which the power is extracted.
   - `to_area`: Area to which the power is injected.
   - `flow_limits`: Max flow between the areas. It ignores lines and other branches totals. Units: per power_units — NATURAL_UNITS: MW, COMPONENT_BASE: pu .
@@ -17,7 +17,7 @@ Base.@kwdef struct AreaInterchange <: APIModel
     id::Int64
     name::String
     available::Bool
-    active_power_flow::Float64
+    scheduled_transfer::Float64
     from_area::Int64
     to_area::Int64
     flow_limits::FromToToFrom
@@ -47,9 +47,9 @@ function _decode(::Type{AreaInterchange}, _openapi_raw, _openapi_validate::Bool)
         _required(_openapi_object, "available", "AreaInterchange"),
         false,
     )
-    _openapi_field_active_power_flow = _decode_zoned(
+    _openapi_field_scheduled_transfer = _decode_zoned(
         Float64,
-        _required(_openapi_object, "active_power_flow", "AreaInterchange"),
+        _required(_openapi_object, "scheduled_transfer", "AreaInterchange"),
         false,
     )
     _openapi_field_from_area = _decode_zoned(
@@ -83,7 +83,7 @@ function _decode(::Type{AreaInterchange}, _openapi_raw, _openapi_validate::Bool)
             "id",
             "name",
             "available",
-            "active_power_flow",
+            "scheduled_transfer",
             "from_area",
             "to_area",
             "flow_limits",
@@ -97,7 +97,7 @@ function _decode(::Type{AreaInterchange}, _openapi_raw, _openapi_validate::Bool)
         id=_openapi_field_id,
         name=_openapi_field_name,
         available=_openapi_field_available,
-        active_power_flow=_openapi_field_active_power_flow,
+        scheduled_transfer=_openapi_field_scheduled_transfer,
         from_area=_openapi_field_from_area,
         to_area=_openapi_field_to_area,
         flow_limits=_openapi_field_flow_limits,
@@ -114,9 +114,9 @@ function _encode_unvalidated(_openapi_value::AreaInterchange)
         (_openapi_output["name"] = _encode_unvalidated(_openapi_value.name))
     _openapi_value.available isa Absent ||
         (_openapi_output["available"] = _encode_unvalidated(_openapi_value.available))
-    _openapi_value.active_power_flow isa Absent || (
-        _openapi_output["active_power_flow"] =
-            _encode_unvalidated(_openapi_value.active_power_flow)
+    _openapi_value.scheduled_transfer isa Absent || (
+        _openapi_output["scheduled_transfer"] =
+            _encode_unvalidated(_openapi_value.scheduled_transfer)
     )
     _openapi_value.from_area isa Absent ||
         (_openapi_output["from_area"] = _encode_unvalidated(_openapi_value.from_area))
@@ -155,8 +155,8 @@ function _form_fields(_openapi_value::AreaInterchange)
     _openapi_value.name isa Absent || push!(_openapi_output, "name" => _openapi_value.name)
     _openapi_value.available isa Absent ||
         push!(_openapi_output, "available" => _openapi_value.available)
-    _openapi_value.active_power_flow isa Absent ||
-        push!(_openapi_output, "active_power_flow" => _openapi_value.active_power_flow)
+    _openapi_value.scheduled_transfer isa Absent ||
+        push!(_openapi_output, "scheduled_transfer" => _openapi_value.scheduled_transfer)
     _openapi_value.from_area isa Absent ||
         push!(_openapi_output, "from_area" => _openapi_value.from_area)
     _openapi_value.to_area isa Absent ||

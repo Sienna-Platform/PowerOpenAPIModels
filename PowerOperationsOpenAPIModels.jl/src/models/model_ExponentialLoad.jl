@@ -7,10 +7,10 @@ An `ExponentialLoad` models active power as P = P0 * V^α and reactive power as 
 
   - `id`: Unique integer identifier for this component.
   - `name`: Name of the component. Components of the same type (e.g., `PowerLoad`) must have unique names, but components of different types (e.g., `PowerLoad` and `ACBus`) can have the same name.
-  - `available`: Indicator of whether the component is connected and online (`true`) or disconnected, offline, or down (`false`). Unavailable components are excluded during simulations.
+  - `available`: Indicator of whether the component is connected and online (`true`) or disconnected, offline, or down (`false`).
   - `bus`: ID of the bus that this component is connected to.
-  - `active_power`: Active power coefficient, P0. Units: per power_units — NATURAL_UNITS: MW, COMPONENT_BASE: pu .
-  - `reactive_power`: Reactive power coefficient, Q0. Units: per power_units — NATURAL_UNITS: MVAr, COMPONENT_BASE: pu .
+  - `active_power`: Active power coefficient P0, the active power demand at 1 pu voltage. Units: per power_units — NATURAL_UNITS: MW, COMPONENT_BASE: pu .
+  - `reactive_power`: Reactive power coefficient Q0, the reactive power demand at 1 pu voltage. Units: per power_units — NATURAL_UNITS: MVAr, COMPONENT_BASE: pu .
   - `alpha`: Exponent relating voltage dependency for active power. 0 = constant power only, 1 = constant current only, and 2 = constant impedance only.
   - `beta`: Exponent relating voltage dependency for reactive power. 0 = constant power only, 1 = constant current only, and 2 = constant impedance only.
   - `base_power`: Base power of the unit for per unitization. Units: MVA.

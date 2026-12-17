@@ -5,18 +5,16 @@ A High Voltage Voltage-Source Converter DC line, which must be connected to an A
 
   - `id`: Unique integer identifier for this component.
   - `name`: Name of the component. Components of the same type (e.g., `PowerLoad`) must have unique names, but components of different types (e.g., `PowerLoad` and `ACBus`) can have the same name.
-  - `available`: Indicator of whether the component is connected and online (`true`) or disconnected, offline, or down (`false`). Unavailable components are excluded during simulations.
+  - `available`: Indicator of whether the component is connected and online (`true`) or disconnected, offline, or down (`false`).
   - `arc`: An Arc defining this line `from` a bus `to` another bus.
-  - `active_power_flow`: Initial condition of active power flowing from the from-bus to the to-bus in DC. Units: per power_units — NATURAL_UNITS: MW, COMPONENT_BASE: pu .
   - `rating`: Transfer rating of the DC line, independent of the converter ratings at each end. Units: per power_units — NATURAL_UNITS: MVA, COMPONENT_BASE: pu .
   - `g`: Series conductance of the DC line. Units: S.
-  - `dc_current`: DC current on the converter flowing in the DC line, from `from` bus to `to` bus. Units: kA.
-  - `reactive_power_from`: Initial condition of reactive power flowing into the from-bus. Units: per power_units — NATURAL_UNITS: MVAr, COMPONENT_BASE: pu .
-  - `dc_control_from`: DC-side control mode of the `from` converter. No default: an in-service converter always controls something on each side, so the mode is supplied explicitly.
-  - `ac_control_from`: AC-side control mode of the `from` converter. No default: an in-service converter always controls something on each side, so the mode is supplied explicitly.
+  - `reactive_power_setpoint_from`: Reactive power setpoint of the `from` converter, injected into the `from` bus. Required when `ac_control_from` is `AC_REACTIVE_POWER`; `null` otherwise. The solved reactive power is an output. Units: per power_units — NATURAL_UNITS: MVAr, COMPONENT_BASE: pu .
+  - `dc_control_from`: DC-side control mode of the `from` converter. `UNDEFINED` when the input data gives no mode; then no mode-selected setpoint is required.
+  - `ac_control_from`: AC-side control mode of the `from` converter. `UNDEFINED` when the input data gives no mode; then no mode-selected setpoint is required.
   - `dc_power_setpoint_from`: Active-power order of the `from` bus converter, used when `dc_control_from` is `DC_POWER`; `null` otherwise. Positive means the converter supplies power to the AC network; negative means it withdraws power from it. Units: per power_units — NATURAL_UNITS: MW, COMPONENT_BASE: pu .
   - `dc_voltage_setpoint_from`: DC-side voltage target of the `from` bus converter, used when `dc_control_from` is `DC_VOLTAGE` or `DC_VOLTAGE_DROOP`; `null` otherwise. Units: kV.
-  - `power_factor_setpoint_from`: Power-factor setpoint of the `from` bus converter, used when `ac_control_from` is `AC_REACTIVE_POWER`; `null` otherwise. Units: 1.
+  - `power_factor_setpoint_from`: Target power factor of the `from` converter AC injection, required when `ac_control_from` is `AC_POWER_FACTOR`; `null` otherwise. Units: 1.
   - `rated_ac_voltage_from`: Rated AC voltage at the `from` converter's AC terminal; 0.0 means unspecified. Units: kV.
   - `converter_loss_from`: Loss model coefficients in the `from` bus converter. It accepts a linear model or quadratic. Same converter data is used in both ends.
   - `max_dc_current_from`: Maximum stable dc current limits. 9999 means no limit. Units: kA.
@@ -25,12 +23,12 @@ A High Voltage Voltage-Source Converter DC line, which must be connected to an A
   - `power_factor_weighting_fraction_from`: Power weighting factor fraction used in reducing the active power order and either the reactive power order when the converter rating is violated. When is 0.0, only the active power is reduced; when is 1.0, only the reactive power is reduced; otherwise, a weighted reduction of both active and reactive power is applied. Units: 1.
   - `voltage_limits_from`: Minimum and maximum voltage at the DC `from` bus. Units: kV.
   - `dc_voltage_droop_from`: DC-voltage droop gain on the `from` converter, used when `dc_control_from` is `DC_VOLTAGE_DROOP`: `V_dc = dc_voltage_setpoint_from - dc_voltage_droop_from * P_c`, with `V_dc` in kV and `P_c` in MW regardless of `power_units`. A value of 0.0 disables droop. Units: kV/MW.
-  - `reactive_power_to`: Initial condition of reactive power flowing into the to-bus. Units: per power_units — NATURAL_UNITS: MVAr, COMPONENT_BASE: pu .
-  - `dc_control_to`: DC-side control mode of the `to` converter. No default: an in-service converter always controls something on each side, so the mode is supplied explicitly.
-  - `ac_control_to`: AC-side control mode of the `to` converter. No default: an in-service converter always controls something on each side, so the mode is supplied explicitly.
+  - `reactive_power_setpoint_to`: Reactive power setpoint of the `to` converter, injected into the `to` bus. Required when `ac_control_to` is `AC_REACTIVE_POWER`; `null` otherwise. The solved reactive power is an output. Units: per power_units — NATURAL_UNITS: MVAr, COMPONENT_BASE: pu .
+  - `dc_control_to`: DC-side control mode of the `to` converter. `UNDEFINED` when the input data gives no mode; then no mode-selected setpoint is required.
+  - `ac_control_to`: AC-side control mode of the `to` converter. `UNDEFINED` when the input data gives no mode; then no mode-selected setpoint is required.
   - `dc_power_setpoint_to`: Active-power order of the `to` bus converter, used when `dc_control_to` is `DC_POWER`; `null` otherwise. Positive means the converter supplies power to the AC network; negative means it withdraws power from it. Units: per power_units — NATURAL_UNITS: MW, COMPONENT_BASE: pu .
   - `dc_voltage_setpoint_to`: DC-side voltage target of the `to` bus converter, used when `dc_control_to` is `DC_VOLTAGE` or `DC_VOLTAGE_DROOP`; `null` otherwise. Units: kV.
-  - `power_factor_setpoint_to`: Power-factor setpoint of the `to` bus converter, used when `ac_control_to` is `AC_REACTIVE_POWER`; `null` otherwise. Units: 1.
+  - `power_factor_setpoint_to`: Target power factor of the `to` converter AC injection, required when `ac_control_to` is `AC_POWER_FACTOR`; `null` otherwise. Units: 1.
   - `rated_ac_voltage_to`: Rated AC voltage at the `to` converter's AC terminal; 0.0 means unspecified. Units: kV.
   - `converter_loss_to`: Loss model coefficients in the `to` bus converter. It accepts a linear model or quadratic. Same converter data is used in both ends.
   - `max_dc_current_to`: Maximum stable dc current limits. 9999 means no limit. Units: kA.
@@ -51,13 +49,11 @@ Base.@kwdef struct TwoTerminalVSCLine <: APIModel
     name::String
     available::Bool
     arc::Int64
-    active_power_flow::Float64
     rating::Float64
     g::Union{Absent, Float64, Nothing} = ABSENT
-    dc_current::Union{Absent, Float64, Nothing} = ABSENT
-    reactive_power_from::Union{Absent, Float64, Nothing} = ABSENT
-    dc_control_from::Union{Absent, Nothing, VSCDCControlModes} = ABSENT
-    ac_control_from::Union{Absent, Nothing, VSCACControlModes} = ABSENT
+    reactive_power_setpoint_from::Union{Absent, Union{Float64, Nothing}} = ABSENT
+    dc_control_from::VSCDCControlModes
+    ac_control_from::VSCACControlModes
     dc_power_setpoint_from::Union{Absent, Union{Float64, Nothing}} = ABSENT
     dc_voltage_setpoint_from::Union{Absent, Union{Float64, Nothing}} = ABSENT
     power_factor_setpoint_from::Union{Absent, Union{Float64, Nothing}} = ABSENT
@@ -69,9 +65,9 @@ Base.@kwdef struct TwoTerminalVSCLine <: APIModel
     power_factor_weighting_fraction_from::Union{Absent, Float64, Nothing} = ABSENT
     voltage_limits_from::Union{Absent, Nothing, MinMax} = ABSENT
     dc_voltage_droop_from::Union{Absent, Float64, Nothing} = ABSENT
-    reactive_power_to::Union{Absent, Float64, Nothing} = ABSENT
-    dc_control_to::Union{Absent, Nothing, VSCDCControlModes} = ABSENT
-    ac_control_to::Union{Absent, Nothing, VSCACControlModes} = ABSENT
+    reactive_power_setpoint_to::Union{Absent, Union{Float64, Nothing}} = ABSENT
+    dc_control_to::VSCDCControlModes
+    ac_control_to::VSCACControlModes
     dc_power_setpoint_to::Union{Absent, Union{Float64, Nothing}} = ABSENT
     dc_voltage_setpoint_to::Union{Absent, Union{Float64, Nothing}} = ABSENT
     power_factor_setpoint_to::Union{Absent, Union{Float64, Nothing}} = ABSENT
@@ -118,11 +114,6 @@ function _decode(::Type{TwoTerminalVSCLine}, _openapi_raw, _openapi_validate::Bo
     )
     _openapi_field_arc =
         _decode_zoned(Int64, _required(_openapi_object, "arc", "TwoTerminalVSCLine"), false)
-    _openapi_field_active_power_flow = _decode_zoned(
-        Float64,
-        _required(_openapi_object, "active_power_flow", "TwoTerminalVSCLine"),
-        false,
-    )
     _openapi_field_rating = _decode_zoned(
         Float64,
         _required(_openapi_object, "rating", "TwoTerminalVSCLine"),
@@ -131,34 +122,23 @@ function _decode(::Type{TwoTerminalVSCLine}, _openapi_raw, _openapi_validate::Bo
     _openapi_field_g =
         haskey(_openapi_object, "g") ?
         _decode_zoned(Union{Absent, Float64, Nothing}, _openapi_object["g"], false) : ABSENT
-    _openapi_field_dc_current =
-        haskey(_openapi_object, "dc_current") ?
+    _openapi_field_reactive_power_setpoint_from =
+        haskey(_openapi_object, "reactive_power_setpoint_from") ?
         _decode_zoned(
-            Union{Absent, Float64, Nothing},
-            _openapi_object["dc_current"],
+            Union{Absent, Union{Float64, Nothing}},
+            _openapi_object["reactive_power_setpoint_from"],
             false,
         ) : ABSENT
-    _openapi_field_reactive_power_from =
-        haskey(_openapi_object, "reactive_power_from") ?
-        _decode_zoned(
-            Union{Absent, Float64, Nothing},
-            _openapi_object["reactive_power_from"],
-            false,
-        ) : ABSENT
-    _openapi_field_dc_control_from =
-        haskey(_openapi_object, "dc_control_from") ?
-        _decode_zoned(
-            Union{Absent, Nothing, VSCDCControlModes},
-            _openapi_object["dc_control_from"],
-            false,
-        ) : ABSENT
-    _openapi_field_ac_control_from =
-        haskey(_openapi_object, "ac_control_from") ?
-        _decode_zoned(
-            Union{Absent, Nothing, VSCACControlModes},
-            _openapi_object["ac_control_from"],
-            false,
-        ) : ABSENT
+    _openapi_field_dc_control_from = _decode_zoned(
+        VSCDCControlModes,
+        _required(_openapi_object, "dc_control_from", "TwoTerminalVSCLine"),
+        false,
+    )
+    _openapi_field_ac_control_from = _decode_zoned(
+        VSCACControlModes,
+        _required(_openapi_object, "ac_control_from", "TwoTerminalVSCLine"),
+        false,
+    )
     _openapi_field_dc_power_setpoint_from =
         haskey(_openapi_object, "dc_power_setpoint_from") ?
         _decode_zoned(
@@ -236,27 +216,23 @@ function _decode(::Type{TwoTerminalVSCLine}, _openapi_raw, _openapi_validate::Bo
             _openapi_object["dc_voltage_droop_from"],
             false,
         ) : ABSENT
-    _openapi_field_reactive_power_to =
-        haskey(_openapi_object, "reactive_power_to") ?
+    _openapi_field_reactive_power_setpoint_to =
+        haskey(_openapi_object, "reactive_power_setpoint_to") ?
         _decode_zoned(
-            Union{Absent, Float64, Nothing},
-            _openapi_object["reactive_power_to"],
+            Union{Absent, Union{Float64, Nothing}},
+            _openapi_object["reactive_power_setpoint_to"],
             false,
         ) : ABSENT
-    _openapi_field_dc_control_to =
-        haskey(_openapi_object, "dc_control_to") ?
-        _decode_zoned(
-            Union{Absent, Nothing, VSCDCControlModes},
-            _openapi_object["dc_control_to"],
-            false,
-        ) : ABSENT
-    _openapi_field_ac_control_to =
-        haskey(_openapi_object, "ac_control_to") ?
-        _decode_zoned(
-            Union{Absent, Nothing, VSCACControlModes},
-            _openapi_object["ac_control_to"],
-            false,
-        ) : ABSENT
+    _openapi_field_dc_control_to = _decode_zoned(
+        VSCDCControlModes,
+        _required(_openapi_object, "dc_control_to", "TwoTerminalVSCLine"),
+        false,
+    )
+    _openapi_field_ac_control_to = _decode_zoned(
+        VSCACControlModes,
+        _required(_openapi_object, "ac_control_to", "TwoTerminalVSCLine"),
+        false,
+    )
     _openapi_field_dc_power_setpoint_to =
         haskey(_openapi_object, "dc_power_setpoint_to") ?
         _decode_zoned(
@@ -379,11 +355,9 @@ function _decode(::Type{TwoTerminalVSCLine}, _openapi_raw, _openapi_validate::Bo
             "name",
             "available",
             "arc",
-            "active_power_flow",
             "rating",
             "g",
-            "dc_current",
-            "reactive_power_from",
+            "reactive_power_setpoint_from",
             "dc_control_from",
             "ac_control_from",
             "dc_power_setpoint_from",
@@ -397,7 +371,7 @@ function _decode(::Type{TwoTerminalVSCLine}, _openapi_raw, _openapi_validate::Bo
             "power_factor_weighting_fraction_from",
             "voltage_limits_from",
             "dc_voltage_droop_from",
-            "reactive_power_to",
+            "reactive_power_setpoint_to",
             "dc_control_to",
             "ac_control_to",
             "dc_power_setpoint_to",
@@ -426,11 +400,9 @@ function _decode(::Type{TwoTerminalVSCLine}, _openapi_raw, _openapi_validate::Bo
         name=_openapi_field_name,
         available=_openapi_field_available,
         arc=_openapi_field_arc,
-        active_power_flow=_openapi_field_active_power_flow,
         rating=_openapi_field_rating,
         g=_openapi_field_g,
-        dc_current=_openapi_field_dc_current,
-        reactive_power_from=_openapi_field_reactive_power_from,
+        reactive_power_setpoint_from=_openapi_field_reactive_power_setpoint_from,
         dc_control_from=_openapi_field_dc_control_from,
         ac_control_from=_openapi_field_ac_control_from,
         dc_power_setpoint_from=_openapi_field_dc_power_setpoint_from,
@@ -444,7 +416,7 @@ function _decode(::Type{TwoTerminalVSCLine}, _openapi_raw, _openapi_validate::Bo
         power_factor_weighting_fraction_from=_openapi_field_power_factor_weighting_fraction_from,
         voltage_limits_from=_openapi_field_voltage_limits_from,
         dc_voltage_droop_from=_openapi_field_dc_voltage_droop_from,
-        reactive_power_to=_openapi_field_reactive_power_to,
+        reactive_power_setpoint_to=_openapi_field_reactive_power_setpoint_to,
         dc_control_to=_openapi_field_dc_control_to,
         ac_control_to=_openapi_field_ac_control_to,
         dc_power_setpoint_to=_openapi_field_dc_power_setpoint_to,
@@ -477,19 +449,13 @@ function _encode_unvalidated(_openapi_value::TwoTerminalVSCLine)
         (_openapi_output["available"] = _encode_unvalidated(_openapi_value.available))
     _openapi_value.arc isa Absent ||
         (_openapi_output["arc"] = _encode_unvalidated(_openapi_value.arc))
-    _openapi_value.active_power_flow isa Absent || (
-        _openapi_output["active_power_flow"] =
-            _encode_unvalidated(_openapi_value.active_power_flow)
-    )
     _openapi_value.rating isa Absent ||
         (_openapi_output["rating"] = _encode_unvalidated(_openapi_value.rating))
     _openapi_value.g isa Absent ||
         (_openapi_output["g"] = _encode_unvalidated(_openapi_value.g))
-    _openapi_value.dc_current isa Absent ||
-        (_openapi_output["dc_current"] = _encode_unvalidated(_openapi_value.dc_current))
-    _openapi_value.reactive_power_from isa Absent || (
-        _openapi_output["reactive_power_from"] =
-            _encode_unvalidated(_openapi_value.reactive_power_from)
+    _openapi_value.reactive_power_setpoint_from isa Absent || (
+        _openapi_output["reactive_power_setpoint_from"] =
+            _encode_unvalidated(_openapi_value.reactive_power_setpoint_from)
     )
     _openapi_value.dc_control_from isa Absent || (
         _openapi_output["dc_control_from"] =
@@ -541,9 +507,9 @@ function _encode_unvalidated(_openapi_value::TwoTerminalVSCLine)
         _openapi_output["dc_voltage_droop_from"] =
             _encode_unvalidated(_openapi_value.dc_voltage_droop_from)
     )
-    _openapi_value.reactive_power_to isa Absent || (
-        _openapi_output["reactive_power_to"] =
-            _encode_unvalidated(_openapi_value.reactive_power_to)
+    _openapi_value.reactive_power_setpoint_to isa Absent || (
+        _openapi_output["reactive_power_setpoint_to"] =
+            _encode_unvalidated(_openapi_value.reactive_power_setpoint_to)
     )
     _openapi_value.dc_control_to isa Absent || (
         _openapi_output["dc_control_to"] =
@@ -643,15 +609,13 @@ function _form_fields(_openapi_value::TwoTerminalVSCLine)
     _openapi_value.available isa Absent ||
         push!(_openapi_output, "available" => _openapi_value.available)
     _openapi_value.arc isa Absent || push!(_openapi_output, "arc" => _openapi_value.arc)
-    _openapi_value.active_power_flow isa Absent ||
-        push!(_openapi_output, "active_power_flow" => _openapi_value.active_power_flow)
     _openapi_value.rating isa Absent ||
         push!(_openapi_output, "rating" => _openapi_value.rating)
     _openapi_value.g isa Absent || push!(_openapi_output, "g" => _openapi_value.g)
-    _openapi_value.dc_current isa Absent ||
-        push!(_openapi_output, "dc_current" => _openapi_value.dc_current)
-    _openapi_value.reactive_power_from isa Absent ||
-        push!(_openapi_output, "reactive_power_from" => _openapi_value.reactive_power_from)
+    _openapi_value.reactive_power_setpoint_from isa Absent || push!(
+        _openapi_output,
+        "reactive_power_setpoint_from" => _openapi_value.reactive_power_setpoint_from,
+    )
     _openapi_value.dc_control_from isa Absent ||
         push!(_openapi_output, "dc_control_from" => _openapi_value.dc_control_from)
     _openapi_value.ac_control_from isa Absent ||
@@ -693,8 +657,10 @@ function _form_fields(_openapi_value::TwoTerminalVSCLine)
         _openapi_output,
         "dc_voltage_droop_from" => _openapi_value.dc_voltage_droop_from,
     )
-    _openapi_value.reactive_power_to isa Absent ||
-        push!(_openapi_output, "reactive_power_to" => _openapi_value.reactive_power_to)
+    _openapi_value.reactive_power_setpoint_to isa Absent || push!(
+        _openapi_output,
+        "reactive_power_setpoint_to" => _openapi_value.reactive_power_setpoint_to,
+    )
     _openapi_value.dc_control_to isa Absent ||
         push!(_openapi_output, "dc_control_to" => _openapi_value.dc_control_to)
     _openapi_value.ac_control_to isa Absent ||

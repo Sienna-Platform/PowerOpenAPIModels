@@ -14,8 +14,6 @@ function line(; kwargs...)
         id=1,
         name="line1",
         available=true,
-        active_power_flow=0.0,
-        reactive_power_flow=0.0,
         arc=2,
         r=0.01,
         x=0.1,
@@ -60,7 +58,7 @@ _registrable(::Any) = false
 
     @testset "a discriminated x-unit reads the instance" begin
         # Impedance rides on `parameter_units`, which is independent of the component's
-        # `power_units`: a line can carry natural-unit flows and per-unit impedance.
+        # `power_units`: a line can carry a natural-unit rating and per-unit impedance.
         @test declared_unit(
             line(; parameter_units=ImpedanceUnitBasis("NATURAL_UNITS")),
             Val(:r),
@@ -73,8 +71,8 @@ _registrable(::Any) = false
             line(; parameter_units=ImpedanceUnitBasis("COMPONENT_BASE")),
             Val(:r),
         ) == "Resistance"
-        # A flow field follows `power_units` instead.
-        @test declared_unit(line(), Val(:active_power_flow)) == "MW"
+        # A rating follows `power_units` instead.
+        @test declared_unit(line(), Val(:rating)) == "MVA"
     end
 
     @testset "the ambiguous unit m resolves to Elevation, not Length" begin

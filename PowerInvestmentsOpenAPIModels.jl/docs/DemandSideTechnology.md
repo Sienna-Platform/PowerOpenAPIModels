@@ -9,7 +9,7 @@ Name | Type | Description | Notes
 **`name`** | **`String`** | Name of the component. | [required]
 **`available`** | **`Bool`** | Indicator of whether the component is connected and online (`true`) or disconnected, offline, or down (`false`). | [required]
 **`region`** | **`Union{Absent,Nothing,Vector{Int64}}`** | Location where the component applies. Can be a zone or node. | [optional]
-**`power_systems_type`** | **`String`** | Corresponding type to be used in PCM modeling. | [required]
+**`power_systems_type`** | **`String`** | Name of the operations component type that corresponds to this technology. | [required]
 **`technology_efficiency`** | **`Union{Absent,Float64,Nothing}`** | MWh of electricity per unit of output. Ex: MWh per ton of hydrogen for electrolyzers. Units: 1. | [optional]
 **`price_per_unit`** | **`Union{Absent,DemandSideTechnologyPricePerUnit,Nothing}`** | Price or value per unit of output. Ex: USD per ton of hydrogen for electrolyzers. Units: USD/t. | [optional]
 **`min_power`** | **`Union{Absent,Float64,Nothing}`** | Minimum operation of demandside unit as a fraction of peak demand. Units: 1. | [optional]

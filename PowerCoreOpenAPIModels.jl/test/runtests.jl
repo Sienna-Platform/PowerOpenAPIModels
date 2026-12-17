@@ -120,18 +120,16 @@ _registrable(::Any) = false
     end
 
     @testset "a fixed x-unit resolves from the type alone" begin
-        @test has_declared_unit(ACBus, Val(:angle))
-        @test declared_unit(ACBus, Val(:angle)) == "rad"
-        @test declared_quantity(ACBus, Val(:angle)) == "Angle"
+        @test has_declared_unit(ACBus, Val(:base_voltage))
         @test declared_unit(ACBus, Val(:base_voltage)) == "kV"
         @test declared_quantity(ACBus, Val(:base_voltage)) == "Voltage"
         @test !has_declared_unit(ACBus, Val(:name))
     end
 
     @testset "x-unit-base names the sibling property a per-unit value is on" begin
-        @test has_unit_base(ACBus, Val(:magnitude))
-        @test unit_base(ACBus, Val(:magnitude)) == :base_voltage
-        @test declared_unit(ACBus, Val(:magnitude)) == "pu"
+        @test has_unit_base(ACBus, Val(:voltage_setpoint))
+        @test unit_base(ACBus, Val(:voltage_setpoint)) == :base_voltage
+        @test declared_unit(ACBus, Val(:voltage_setpoint)) == "pu"
         # `pu` is the one unit the vocabulary refuses to convert: it needs that base.
         @test !has_conversion_factor("Voltage", "pu")
     end
@@ -157,11 +155,11 @@ _registrable(::Any) = false
     @testset "a discriminated x-unit also resolves by dispatch on the type" begin
         p = Val(:peak_active_power)
         @test unit_discriminator(LoadZone, p) === :power_units
-        @test unit_discriminator(ACBus, Val(:angle)) === nothing
+        @test unit_discriminator(ACBus, Val(:base_voltage)) === nothing
         @test declared_unit(LoadZone, p, Val(:NATURAL_UNITS)) == "MW"
         @test declared_quantity(LoadZone, p, Val(:COMPONENT_BASE)) == "ActivePower"
         @test unit_keys(d -> "NATURAL_UNITS", LoadZone, p) == (Val(:NATURAL_UNITS),)
-        @test unit_keys(d -> error("unread"), ACBus, Val(:angle)) == ()
+        @test unit_keys(d -> error("unread"), ACBus, Val(:base_voltage)) == ()
         @test_throws "LoadZone.peak_active_power: no unit declared for power_units=BOGUS" declared_unit(
             LoadZone,
             p,

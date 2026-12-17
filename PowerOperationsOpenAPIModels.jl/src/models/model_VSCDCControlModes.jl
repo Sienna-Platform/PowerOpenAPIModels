@@ -1,12 +1,12 @@
 """
     VSCDCControlModes
 
-DC-side control mode of a voltage-source-converter (VSC) terminal. DC_POWER: converter controls active power transferred to the DC side. DC_VOLTAGE: converter controls the DC-side voltage. DC_VOLTAGE_DROOP: P-Vdc droop, V_dc = dc_setpoint - droop_gain * P_c.
+DC-side control mode of a voltage-source-converter (VSC) terminal. UNDEFINED: the input data gives no mode, and no mode-selected setpoint is required. DC_POWER: converter controls active power transferred to the DC side. DC_VOLTAGE: converter controls the DC-side voltage. DC_VOLTAGE_DROOP: P-Vdc droop, V_dc = dc_setpoint - droop_gain * P_c.
 """
 struct VSCDCControlModes <: EnumAPIModel
     value::String
     function VSCDCControlModes(value::String)
-        value in ("DC_POWER", "DC_VOLTAGE", "DC_VOLTAGE_DROOP") ||
+        value in ("UNDEFINED", "DC_POWER", "DC_VOLTAGE", "DC_VOLTAGE_DROOP") ||
             throw(ArgumentError("invalid VSCDCControlModes value $(repr(value))"))
         return new(value)
     end

@@ -11,30 +11,30 @@ InfrastructureCoreOpenAPIModels.declared_unit(::Type{AGC}, ::Val{:delta_t}) = "s
 InfrastructureCoreOpenAPIModels.declared_quantity(::Type{AGC}, ::Val{:delta_t}) = "Duration"
 InfrastructureCoreOpenAPIModels.has_declared_unit(
     ::Type{AreaInterchange},
-    ::Val{:active_power_flow},
+    ::Val{:scheduled_transfer},
 ) = true
 InfrastructureCoreOpenAPIModels.unit_discriminator(
     ::Type{AreaInterchange},
-    ::Val{:active_power_flow},
+    ::Val{:scheduled_transfer},
 ) = :power_units
 InfrastructureCoreOpenAPIModels.declared_unit(
     ::Type{AreaInterchange},
-    ::Val{:active_power_flow},
+    ::Val{:scheduled_transfer},
     ::Val{:NATURAL_UNITS},
 ) = "MW"
 InfrastructureCoreOpenAPIModels.declared_quantity(
     ::Type{AreaInterchange},
-    ::Val{:active_power_flow},
+    ::Val{:scheduled_transfer},
     ::Val{:NATURAL_UNITS},
 ) = "ActivePower"
 InfrastructureCoreOpenAPIModels.declared_unit(
     ::Type{AreaInterchange},
-    ::Val{:active_power_flow},
+    ::Val{:scheduled_transfer},
     ::Val{:COMPONENT_BASE},
 ) = "pu"
 InfrastructureCoreOpenAPIModels.declared_quantity(
     ::Type{AreaInterchange},
-    ::Val{:active_power_flow},
+    ::Val{:scheduled_transfer},
     ::Val{:COMPONENT_BASE},
 ) = "ActivePower"
 InfrastructureCoreOpenAPIModels.has_declared_unit(
@@ -89,62 +89,6 @@ InfrastructureCoreOpenAPIModels.declared_quantity(
     ::Type{BilateralTransaction},
     ::Val{:max_active_power},
 ) = "ActivePower"
-InfrastructureCoreOpenAPIModels.has_declared_unit(
-    ::Type{DiscreteControlledACBranch},
-    ::Val{:active_power_flow},
-) = true
-InfrastructureCoreOpenAPIModels.unit_discriminator(
-    ::Type{DiscreteControlledACBranch},
-    ::Val{:active_power_flow},
-) = :power_units
-InfrastructureCoreOpenAPIModels.declared_unit(
-    ::Type{DiscreteControlledACBranch},
-    ::Val{:active_power_flow},
-    ::Val{:NATURAL_UNITS},
-) = "MW"
-InfrastructureCoreOpenAPIModels.declared_quantity(
-    ::Type{DiscreteControlledACBranch},
-    ::Val{:active_power_flow},
-    ::Val{:NATURAL_UNITS},
-) = "ActivePower"
-InfrastructureCoreOpenAPIModels.declared_unit(
-    ::Type{DiscreteControlledACBranch},
-    ::Val{:active_power_flow},
-    ::Val{:COMPONENT_BASE},
-) = "pu"
-InfrastructureCoreOpenAPIModels.declared_quantity(
-    ::Type{DiscreteControlledACBranch},
-    ::Val{:active_power_flow},
-    ::Val{:COMPONENT_BASE},
-) = "ActivePower"
-InfrastructureCoreOpenAPIModels.has_declared_unit(
-    ::Type{DiscreteControlledACBranch},
-    ::Val{:reactive_power_flow},
-) = true
-InfrastructureCoreOpenAPIModels.unit_discriminator(
-    ::Type{DiscreteControlledACBranch},
-    ::Val{:reactive_power_flow},
-) = :power_units
-InfrastructureCoreOpenAPIModels.declared_unit(
-    ::Type{DiscreteControlledACBranch},
-    ::Val{:reactive_power_flow},
-    ::Val{:NATURAL_UNITS},
-) = "MVAr"
-InfrastructureCoreOpenAPIModels.declared_quantity(
-    ::Type{DiscreteControlledACBranch},
-    ::Val{:reactive_power_flow},
-    ::Val{:NATURAL_UNITS},
-) = "ReactivePower"
-InfrastructureCoreOpenAPIModels.declared_unit(
-    ::Type{DiscreteControlledACBranch},
-    ::Val{:reactive_power_flow},
-    ::Val{:COMPONENT_BASE},
-) = "pu"
-InfrastructureCoreOpenAPIModels.declared_quantity(
-    ::Type{DiscreteControlledACBranch},
-    ::Val{:reactive_power_flow},
-    ::Val{:COMPONENT_BASE},
-) = "ReactivePower"
 InfrastructureCoreOpenAPIModels.has_declared_unit(
     ::Type{DiscreteControlledACBranch},
     ::Val{:base_power},
@@ -294,6 +238,18 @@ InfrastructureCoreOpenAPIModels.declared_quantity(
     ::Val{:COMPONENT_BASE},
 ) = "ActivePower"
 InfrastructureCoreOpenAPIModels.has_declared_unit(
+    ::Type{DuctFiring},
+    ::Val{:active_power_limits},
+) = true
+InfrastructureCoreOpenAPIModels.declared_unit(
+    ::Type{DuctFiring},
+    ::Val{:active_power_limits},
+) = "MW"
+InfrastructureCoreOpenAPIModels.declared_quantity(
+    ::Type{DuctFiring},
+    ::Val{:active_power_limits},
+) = "ActivePower"
+InfrastructureCoreOpenAPIModels.has_declared_unit(
     ::Type{EnergyReservoirStorage},
     ::Val{:storage_capacity},
 ) = true
@@ -363,30 +319,30 @@ InfrastructureCoreOpenAPIModels.declared_quantity(
 ) = "ApparentPower"
 InfrastructureCoreOpenAPIModels.has_declared_unit(
     ::Type{EnergyReservoirStorage},
-    ::Val{:active_power},
+    ::Val{:active_power_setpoint},
 ) = true
 InfrastructureCoreOpenAPIModels.unit_discriminator(
     ::Type{EnergyReservoirStorage},
-    ::Val{:active_power},
+    ::Val{:active_power_setpoint},
 ) = :power_units
 InfrastructureCoreOpenAPIModels.declared_unit(
     ::Type{EnergyReservoirStorage},
-    ::Val{:active_power},
+    ::Val{:active_power_setpoint},
     ::Val{:NATURAL_UNITS},
 ) = "MW"
 InfrastructureCoreOpenAPIModels.declared_quantity(
     ::Type{EnergyReservoirStorage},
-    ::Val{:active_power},
+    ::Val{:active_power_setpoint},
     ::Val{:NATURAL_UNITS},
 ) = "ActivePower"
 InfrastructureCoreOpenAPIModels.declared_unit(
     ::Type{EnergyReservoirStorage},
-    ::Val{:active_power},
+    ::Val{:active_power_setpoint},
     ::Val{:COMPONENT_BASE},
 ) = "pu"
 InfrastructureCoreOpenAPIModels.declared_quantity(
     ::Type{EnergyReservoirStorage},
-    ::Val{:active_power},
+    ::Val{:active_power_setpoint},
     ::Val{:COMPONENT_BASE},
 ) = "ActivePower"
 InfrastructureCoreOpenAPIModels.has_declared_unit(
@@ -447,30 +403,30 @@ InfrastructureCoreOpenAPIModels.declared_quantity(
 ) = "ActivePower"
 InfrastructureCoreOpenAPIModels.has_declared_unit(
     ::Type{EnergyReservoirStorage},
-    ::Val{:reactive_power},
+    ::Val{:reactive_power_setpoint},
 ) = true
 InfrastructureCoreOpenAPIModels.unit_discriminator(
     ::Type{EnergyReservoirStorage},
-    ::Val{:reactive_power},
+    ::Val{:reactive_power_setpoint},
 ) = :power_units
 InfrastructureCoreOpenAPIModels.declared_unit(
     ::Type{EnergyReservoirStorage},
-    ::Val{:reactive_power},
+    ::Val{:reactive_power_setpoint},
     ::Val{:NATURAL_UNITS},
 ) = "MVAr"
 InfrastructureCoreOpenAPIModels.declared_quantity(
     ::Type{EnergyReservoirStorage},
-    ::Val{:reactive_power},
+    ::Val{:reactive_power_setpoint},
     ::Val{:NATURAL_UNITS},
 ) = "ReactivePower"
 InfrastructureCoreOpenAPIModels.declared_unit(
     ::Type{EnergyReservoirStorage},
-    ::Val{:reactive_power},
+    ::Val{:reactive_power_setpoint},
     ::Val{:COMPONENT_BASE},
 ) = "pu"
 InfrastructureCoreOpenAPIModels.declared_quantity(
     ::Type{EnergyReservoirStorage},
-    ::Val{:reactive_power},
+    ::Val{:reactive_power_setpoint},
     ::Val{:COMPONENT_BASE},
 ) = "ReactivePower"
 InfrastructureCoreOpenAPIModels.has_declared_unit(
@@ -771,18 +727,6 @@ InfrastructureCoreOpenAPIModels.declared_quantity(
 ) = "ApparentPower"
 InfrastructureCoreOpenAPIModels.has_declared_unit(
     ::Type{FACTSControlDevice},
-    ::Val{:reactive_power_required},
-) = true
-InfrastructureCoreOpenAPIModels.declared_unit(
-    ::Type{FACTSControlDevice},
-    ::Val{:reactive_power_required},
-) = "1"
-InfrastructureCoreOpenAPIModels.declared_quantity(
-    ::Type{FACTSControlDevice},
-    ::Val{:reactive_power_required},
-) = "Fraction"
-InfrastructureCoreOpenAPIModels.has_declared_unit(
-    ::Type{FACTSControlDevice},
     ::Val{:max_reactive_power},
 ) = true
 InfrastructureCoreOpenAPIModels.unit_discriminator(
@@ -856,62 +800,6 @@ InfrastructureCoreOpenAPIModels.declared_quantity(
     ::Type{FixedAdmittance},
     ::Val{:base_power},
 ) = "ApparentPower"
-InfrastructureCoreOpenAPIModels.has_declared_unit(
-    ::Type{GenericArcImpedance},
-    ::Val{:active_power_flow},
-) = true
-InfrastructureCoreOpenAPIModels.unit_discriminator(
-    ::Type{GenericArcImpedance},
-    ::Val{:active_power_flow},
-) = :power_units
-InfrastructureCoreOpenAPIModels.declared_unit(
-    ::Type{GenericArcImpedance},
-    ::Val{:active_power_flow},
-    ::Val{:NATURAL_UNITS},
-) = "MW"
-InfrastructureCoreOpenAPIModels.declared_quantity(
-    ::Type{GenericArcImpedance},
-    ::Val{:active_power_flow},
-    ::Val{:NATURAL_UNITS},
-) = "ActivePower"
-InfrastructureCoreOpenAPIModels.declared_unit(
-    ::Type{GenericArcImpedance},
-    ::Val{:active_power_flow},
-    ::Val{:COMPONENT_BASE},
-) = "pu"
-InfrastructureCoreOpenAPIModels.declared_quantity(
-    ::Type{GenericArcImpedance},
-    ::Val{:active_power_flow},
-    ::Val{:COMPONENT_BASE},
-) = "ActivePower"
-InfrastructureCoreOpenAPIModels.has_declared_unit(
-    ::Type{GenericArcImpedance},
-    ::Val{:reactive_power_flow},
-) = true
-InfrastructureCoreOpenAPIModels.unit_discriminator(
-    ::Type{GenericArcImpedance},
-    ::Val{:reactive_power_flow},
-) = :power_units
-InfrastructureCoreOpenAPIModels.declared_unit(
-    ::Type{GenericArcImpedance},
-    ::Val{:reactive_power_flow},
-    ::Val{:NATURAL_UNITS},
-) = "MVAr"
-InfrastructureCoreOpenAPIModels.declared_quantity(
-    ::Type{GenericArcImpedance},
-    ::Val{:reactive_power_flow},
-    ::Val{:NATURAL_UNITS},
-) = "ReactivePower"
-InfrastructureCoreOpenAPIModels.declared_unit(
-    ::Type{GenericArcImpedance},
-    ::Val{:reactive_power_flow},
-    ::Val{:COMPONENT_BASE},
-) = "pu"
-InfrastructureCoreOpenAPIModels.declared_quantity(
-    ::Type{GenericArcImpedance},
-    ::Val{:reactive_power_flow},
-    ::Val{:COMPONENT_BASE},
-) = "ReactivePower"
 InfrastructureCoreOpenAPIModels.has_declared_unit(
     ::Type{GenericArcImpedance},
     ::Val{:operational_flow_limit},
@@ -991,251 +879,107 @@ InfrastructureCoreOpenAPIModels.declared_quantity(
     ::Val{:requirement},
 ) = "ActivePower"
 InfrastructureCoreOpenAPIModels.has_declared_unit(
-    ::Type{HybridSystem},
-    ::Val{:active_power},
-) = true
-InfrastructureCoreOpenAPIModels.unit_discriminator(
-    ::Type{HybridSystem},
-    ::Val{:active_power},
-) = :power_units
-InfrastructureCoreOpenAPIModels.declared_unit(
-    ::Type{HybridSystem},
-    ::Val{:active_power},
-    ::Val{:NATURAL_UNITS},
-) = "MW"
-InfrastructureCoreOpenAPIModels.declared_quantity(
-    ::Type{HybridSystem},
-    ::Val{:active_power},
-    ::Val{:NATURAL_UNITS},
-) = "ActivePower"
-InfrastructureCoreOpenAPIModels.declared_unit(
-    ::Type{HybridSystem},
-    ::Val{:active_power},
-    ::Val{:COMPONENT_BASE},
-) = "pu"
-InfrastructureCoreOpenAPIModels.declared_quantity(
-    ::Type{HybridSystem},
-    ::Val{:active_power},
-    ::Val{:COMPONENT_BASE},
-) = "ActivePower"
-InfrastructureCoreOpenAPIModels.has_declared_unit(
-    ::Type{HybridSystem},
-    ::Val{:reactive_power},
-) = true
-InfrastructureCoreOpenAPIModels.unit_discriminator(
-    ::Type{HybridSystem},
-    ::Val{:reactive_power},
-) = :power_units
-InfrastructureCoreOpenAPIModels.declared_unit(
-    ::Type{HybridSystem},
-    ::Val{:reactive_power},
-    ::Val{:NATURAL_UNITS},
-) = "MVAr"
-InfrastructureCoreOpenAPIModels.declared_quantity(
-    ::Type{HybridSystem},
-    ::Val{:reactive_power},
-    ::Val{:NATURAL_UNITS},
-) = "ReactivePower"
-InfrastructureCoreOpenAPIModels.declared_unit(
-    ::Type{HybridSystem},
-    ::Val{:reactive_power},
-    ::Val{:COMPONENT_BASE},
-) = "pu"
-InfrastructureCoreOpenAPIModels.declared_quantity(
-    ::Type{HybridSystem},
-    ::Val{:reactive_power},
-    ::Val{:COMPONENT_BASE},
-) = "ReactivePower"
-InfrastructureCoreOpenAPIModels.has_declared_unit(
-    ::Type{HybridSystem},
-    ::Val{:base_power},
+    ::Type{HybridPowerPlant},
+    ::Val{:interconnection_rating},
 ) = true
 InfrastructureCoreOpenAPIModels.declared_unit(
-    ::Type{HybridSystem},
-    ::Val{:base_power},
+    ::Type{HybridPowerPlant},
+    ::Val{:interconnection_rating},
 ) = "MVA"
 InfrastructureCoreOpenAPIModels.declared_quantity(
-    ::Type{HybridSystem},
-    ::Val{:base_power},
+    ::Type{HybridPowerPlant},
+    ::Val{:interconnection_rating},
 ) = "ApparentPower"
 InfrastructureCoreOpenAPIModels.has_declared_unit(
-    ::Type{HybridSystem},
-    ::Val{:interconnection_impedance},
-) = true
-InfrastructureCoreOpenAPIModels.declared_unit(
-    ::Type{HybridSystem},
-    ::Val{:interconnection_impedance},
-) = "pu"
-InfrastructureCoreOpenAPIModels.declared_quantity(
-    ::Type{HybridSystem},
-    ::Val{:interconnection_impedance},
-) = "Reactance"
-InfrastructureCoreOpenAPIModels.has_declared_unit(
-    ::Type{HybridSystem},
-    ::Val{:interconnection_rating},
-) = true
-InfrastructureCoreOpenAPIModels.unit_discriminator(
-    ::Type{HybridSystem},
-    ::Val{:interconnection_rating},
-) = :power_units
-InfrastructureCoreOpenAPIModels.declared_unit(
-    ::Type{HybridSystem},
-    ::Val{:interconnection_rating},
-    ::Val{:NATURAL_UNITS},
-) = "MVA"
-InfrastructureCoreOpenAPIModels.declared_quantity(
-    ::Type{HybridSystem},
-    ::Val{:interconnection_rating},
-    ::Val{:NATURAL_UNITS},
-) = "ApparentPower"
-InfrastructureCoreOpenAPIModels.declared_unit(
-    ::Type{HybridSystem},
-    ::Val{:interconnection_rating},
-    ::Val{:COMPONENT_BASE},
-) = "pu"
-InfrastructureCoreOpenAPIModels.declared_quantity(
-    ::Type{HybridSystem},
-    ::Val{:interconnection_rating},
-    ::Val{:COMPONENT_BASE},
-) = "ApparentPower"
-InfrastructureCoreOpenAPIModels.has_declared_unit(
-    ::Type{HybridSystem},
+    ::Type{HybridPowerPlant},
     ::Val{:input_active_power_limits},
 ) = true
-InfrastructureCoreOpenAPIModels.unit_discriminator(
-    ::Type{HybridSystem},
-    ::Val{:input_active_power_limits},
-) = :power_units
 InfrastructureCoreOpenAPIModels.declared_unit(
-    ::Type{HybridSystem},
+    ::Type{HybridPowerPlant},
     ::Val{:input_active_power_limits},
-    ::Val{:NATURAL_UNITS},
 ) = "MW"
 InfrastructureCoreOpenAPIModels.declared_quantity(
-    ::Type{HybridSystem},
+    ::Type{HybridPowerPlant},
     ::Val{:input_active_power_limits},
-    ::Val{:NATURAL_UNITS},
-) = "ActivePower"
-InfrastructureCoreOpenAPIModels.declared_unit(
-    ::Type{HybridSystem},
-    ::Val{:input_active_power_limits},
-    ::Val{:COMPONENT_BASE},
-) = "pu"
-InfrastructureCoreOpenAPIModels.declared_quantity(
-    ::Type{HybridSystem},
-    ::Val{:input_active_power_limits},
-    ::Val{:COMPONENT_BASE},
 ) = "ActivePower"
 InfrastructureCoreOpenAPIModels.has_declared_unit(
-    ::Type{HybridSystem},
+    ::Type{HybridPowerPlant},
     ::Val{:output_active_power_limits},
 ) = true
-InfrastructureCoreOpenAPIModels.unit_discriminator(
-    ::Type{HybridSystem},
-    ::Val{:output_active_power_limits},
-) = :power_units
 InfrastructureCoreOpenAPIModels.declared_unit(
-    ::Type{HybridSystem},
+    ::Type{HybridPowerPlant},
     ::Val{:output_active_power_limits},
-    ::Val{:NATURAL_UNITS},
 ) = "MW"
 InfrastructureCoreOpenAPIModels.declared_quantity(
-    ::Type{HybridSystem},
+    ::Type{HybridPowerPlant},
     ::Val{:output_active_power_limits},
-    ::Val{:NATURAL_UNITS},
-) = "ActivePower"
-InfrastructureCoreOpenAPIModels.declared_unit(
-    ::Type{HybridSystem},
-    ::Val{:output_active_power_limits},
-    ::Val{:COMPONENT_BASE},
-) = "pu"
-InfrastructureCoreOpenAPIModels.declared_quantity(
-    ::Type{HybridSystem},
-    ::Val{:output_active_power_limits},
-    ::Val{:COMPONENT_BASE},
 ) = "ActivePower"
 InfrastructureCoreOpenAPIModels.has_declared_unit(
-    ::Type{HybridSystem},
+    ::Type{HybridPowerPlant},
     ::Val{:reactive_power_limits},
 ) = true
-InfrastructureCoreOpenAPIModels.unit_discriminator(
-    ::Type{HybridSystem},
-    ::Val{:reactive_power_limits},
-) = :power_units
 InfrastructureCoreOpenAPIModels.declared_unit(
-    ::Type{HybridSystem},
+    ::Type{HybridPowerPlant},
     ::Val{:reactive_power_limits},
-    ::Val{:NATURAL_UNITS},
 ) = "MVAr"
 InfrastructureCoreOpenAPIModels.declared_quantity(
-    ::Type{HybridSystem},
+    ::Type{HybridPowerPlant},
     ::Val{:reactive_power_limits},
-    ::Val{:NATURAL_UNITS},
-) = "ReactivePower"
-InfrastructureCoreOpenAPIModels.declared_unit(
-    ::Type{HybridSystem},
-    ::Val{:reactive_power_limits},
-    ::Val{:COMPONENT_BASE},
-) = "pu"
-InfrastructureCoreOpenAPIModels.declared_quantity(
-    ::Type{HybridSystem},
-    ::Val{:reactive_power_limits},
-    ::Val{:COMPONENT_BASE},
 ) = "ReactivePower"
 InfrastructureCoreOpenAPIModels.has_declared_unit(
     ::Type{HydroDispatch},
-    ::Val{:active_power},
+    ::Val{:active_power_setpoint},
 ) = true
 InfrastructureCoreOpenAPIModels.unit_discriminator(
     ::Type{HydroDispatch},
-    ::Val{:active_power},
+    ::Val{:active_power_setpoint},
 ) = :power_units
 InfrastructureCoreOpenAPIModels.declared_unit(
     ::Type{HydroDispatch},
-    ::Val{:active_power},
+    ::Val{:active_power_setpoint},
     ::Val{:NATURAL_UNITS},
 ) = "MW"
 InfrastructureCoreOpenAPIModels.declared_quantity(
     ::Type{HydroDispatch},
-    ::Val{:active_power},
+    ::Val{:active_power_setpoint},
     ::Val{:NATURAL_UNITS},
 ) = "ActivePower"
 InfrastructureCoreOpenAPIModels.declared_unit(
     ::Type{HydroDispatch},
-    ::Val{:active_power},
+    ::Val{:active_power_setpoint},
     ::Val{:COMPONENT_BASE},
 ) = "pu"
 InfrastructureCoreOpenAPIModels.declared_quantity(
     ::Type{HydroDispatch},
-    ::Val{:active_power},
+    ::Val{:active_power_setpoint},
     ::Val{:COMPONENT_BASE},
 ) = "ActivePower"
 InfrastructureCoreOpenAPIModels.has_declared_unit(
     ::Type{HydroDispatch},
-    ::Val{:reactive_power},
+    ::Val{:reactive_power_setpoint},
 ) = true
 InfrastructureCoreOpenAPIModels.unit_discriminator(
     ::Type{HydroDispatch},
-    ::Val{:reactive_power},
+    ::Val{:reactive_power_setpoint},
 ) = :power_units
 InfrastructureCoreOpenAPIModels.declared_unit(
     ::Type{HydroDispatch},
-    ::Val{:reactive_power},
+    ::Val{:reactive_power_setpoint},
     ::Val{:NATURAL_UNITS},
 ) = "MVAr"
 InfrastructureCoreOpenAPIModels.declared_quantity(
     ::Type{HydroDispatch},
-    ::Val{:reactive_power},
+    ::Val{:reactive_power_setpoint},
     ::Val{:NATURAL_UNITS},
 ) = "ReactivePower"
 InfrastructureCoreOpenAPIModels.declared_unit(
     ::Type{HydroDispatch},
-    ::Val{:reactive_power},
+    ::Val{:reactive_power_setpoint},
     ::Val{:COMPONENT_BASE},
 ) = "pu"
 InfrastructureCoreOpenAPIModels.declared_quantity(
     ::Type{HydroDispatch},
-    ::Val{:reactive_power},
+    ::Val{:reactive_power_setpoint},
     ::Val{:COMPONENT_BASE},
 ) = "ReactivePower"
 InfrastructureCoreOpenAPIModels.has_declared_unit(::Type{HydroDispatch}, ::Val{:rating}) =
@@ -1384,58 +1128,58 @@ InfrastructureCoreOpenAPIModels.declared_quantity(
 ) = "OperationalDuration"
 InfrastructureCoreOpenAPIModels.has_declared_unit(
     ::Type{HydroPumpTurbine},
-    ::Val{:active_power},
+    ::Val{:active_power_setpoint},
 ) = true
 InfrastructureCoreOpenAPIModels.unit_discriminator(
     ::Type{HydroPumpTurbine},
-    ::Val{:active_power},
+    ::Val{:active_power_setpoint},
 ) = :power_units
 InfrastructureCoreOpenAPIModels.declared_unit(
     ::Type{HydroPumpTurbine},
-    ::Val{:active_power},
+    ::Val{:active_power_setpoint},
     ::Val{:NATURAL_UNITS},
 ) = "MW"
 InfrastructureCoreOpenAPIModels.declared_quantity(
     ::Type{HydroPumpTurbine},
-    ::Val{:active_power},
+    ::Val{:active_power_setpoint},
     ::Val{:NATURAL_UNITS},
 ) = "ActivePower"
 InfrastructureCoreOpenAPIModels.declared_unit(
     ::Type{HydroPumpTurbine},
-    ::Val{:active_power},
+    ::Val{:active_power_setpoint},
     ::Val{:COMPONENT_BASE},
 ) = "pu"
 InfrastructureCoreOpenAPIModels.declared_quantity(
     ::Type{HydroPumpTurbine},
-    ::Val{:active_power},
+    ::Val{:active_power_setpoint},
     ::Val{:COMPONENT_BASE},
 ) = "ActivePower"
 InfrastructureCoreOpenAPIModels.has_declared_unit(
     ::Type{HydroPumpTurbine},
-    ::Val{:reactive_power},
+    ::Val{:reactive_power_setpoint},
 ) = true
 InfrastructureCoreOpenAPIModels.unit_discriminator(
     ::Type{HydroPumpTurbine},
-    ::Val{:reactive_power},
+    ::Val{:reactive_power_setpoint},
 ) = :power_units
 InfrastructureCoreOpenAPIModels.declared_unit(
     ::Type{HydroPumpTurbine},
-    ::Val{:reactive_power},
+    ::Val{:reactive_power_setpoint},
     ::Val{:NATURAL_UNITS},
 ) = "MVAr"
 InfrastructureCoreOpenAPIModels.declared_quantity(
     ::Type{HydroPumpTurbine},
-    ::Val{:reactive_power},
+    ::Val{:reactive_power_setpoint},
     ::Val{:NATURAL_UNITS},
 ) = "ReactivePower"
 InfrastructureCoreOpenAPIModels.declared_unit(
     ::Type{HydroPumpTurbine},
-    ::Val{:reactive_power},
+    ::Val{:reactive_power_setpoint},
     ::Val{:COMPONENT_BASE},
 ) = "pu"
 InfrastructureCoreOpenAPIModels.declared_quantity(
     ::Type{HydroPumpTurbine},
-    ::Val{:reactive_power},
+    ::Val{:reactive_power_setpoint},
     ::Val{:COMPONENT_BASE},
 ) = "ReactivePower"
 InfrastructureCoreOpenAPIModels.has_declared_unit(
@@ -1640,30 +1384,30 @@ InfrastructureCoreOpenAPIModels.declared_quantity(
 ) = "OperationalDuration"
 InfrastructureCoreOpenAPIModels.has_declared_unit(
     ::Type{HydroPumpTurbine},
-    ::Val{:active_power_pump},
+    ::Val{:active_power_pump_setpoint},
 ) = true
 InfrastructureCoreOpenAPIModels.unit_discriminator(
     ::Type{HydroPumpTurbine},
-    ::Val{:active_power_pump},
+    ::Val{:active_power_pump_setpoint},
 ) = :power_units
 InfrastructureCoreOpenAPIModels.declared_unit(
     ::Type{HydroPumpTurbine},
-    ::Val{:active_power_pump},
+    ::Val{:active_power_pump_setpoint},
     ::Val{:NATURAL_UNITS},
 ) = "MW"
 InfrastructureCoreOpenAPIModels.declared_quantity(
     ::Type{HydroPumpTurbine},
-    ::Val{:active_power_pump},
+    ::Val{:active_power_pump_setpoint},
     ::Val{:NATURAL_UNITS},
 ) = "ActivePower"
 InfrastructureCoreOpenAPIModels.declared_unit(
     ::Type{HydroPumpTurbine},
-    ::Val{:active_power_pump},
+    ::Val{:active_power_pump_setpoint},
     ::Val{:COMPONENT_BASE},
 ) = "pu"
 InfrastructureCoreOpenAPIModels.declared_quantity(
     ::Type{HydroPumpTurbine},
-    ::Val{:active_power_pump},
+    ::Val{:active_power_pump_setpoint},
     ::Val{:COMPONENT_BASE},
 ) = "ActivePower"
 InfrastructureCoreOpenAPIModels.has_declared_unit(
@@ -1854,12 +1598,12 @@ InfrastructureCoreOpenAPIModels.declared_unit(
     ::Type{HydroReservoir},
     ::Val{:spillage_limits},
     ::Val{:HEAD},
-) = "m/s"
+) = "m3/s"
 InfrastructureCoreOpenAPIModels.declared_quantity(
     ::Type{HydroReservoir},
     ::Val{:spillage_limits},
     ::Val{:HEAD},
-) = "HeadRate"
+) = "VolumeFlowRate"
 InfrastructureCoreOpenAPIModels.declared_unit(
     ::Type{HydroReservoir},
     ::Val{:spillage_limits},
@@ -1898,12 +1642,12 @@ InfrastructureCoreOpenAPIModels.declared_unit(
     ::Type{HydroReservoir},
     ::Val{:inflow},
     ::Val{:HEAD},
-) = "m/s"
+) = "m3/s"
 InfrastructureCoreOpenAPIModels.declared_quantity(
     ::Type{HydroReservoir},
     ::Val{:inflow},
     ::Val{:HEAD},
-) = "HeadRate"
+) = "VolumeFlowRate"
 InfrastructureCoreOpenAPIModels.declared_unit(
     ::Type{HydroReservoir},
     ::Val{:inflow},
@@ -1944,12 +1688,12 @@ InfrastructureCoreOpenAPIModels.declared_unit(
     ::Type{HydroReservoir},
     ::Val{:outflow},
     ::Val{:HEAD},
-) = "m/s"
+) = "m3/s"
 InfrastructureCoreOpenAPIModels.declared_quantity(
     ::Type{HydroReservoir},
     ::Val{:outflow},
     ::Val{:HEAD},
-) = "HeadRate"
+) = "VolumeFlowRate"
 InfrastructureCoreOpenAPIModels.declared_unit(
     ::Type{HydroReservoir},
     ::Val{:outflow},
@@ -2034,58 +1778,58 @@ InfrastructureCoreOpenAPIModels.declared_quantity(
 ) = "Fraction"
 InfrastructureCoreOpenAPIModels.has_declared_unit(
     ::Type{HydroTurbine},
-    ::Val{:active_power},
+    ::Val{:active_power_setpoint},
 ) = true
 InfrastructureCoreOpenAPIModels.unit_discriminator(
     ::Type{HydroTurbine},
-    ::Val{:active_power},
+    ::Val{:active_power_setpoint},
 ) = :power_units
 InfrastructureCoreOpenAPIModels.declared_unit(
     ::Type{HydroTurbine},
-    ::Val{:active_power},
+    ::Val{:active_power_setpoint},
     ::Val{:NATURAL_UNITS},
 ) = "MW"
 InfrastructureCoreOpenAPIModels.declared_quantity(
     ::Type{HydroTurbine},
-    ::Val{:active_power},
+    ::Val{:active_power_setpoint},
     ::Val{:NATURAL_UNITS},
 ) = "ActivePower"
 InfrastructureCoreOpenAPIModels.declared_unit(
     ::Type{HydroTurbine},
-    ::Val{:active_power},
+    ::Val{:active_power_setpoint},
     ::Val{:COMPONENT_BASE},
 ) = "pu"
 InfrastructureCoreOpenAPIModels.declared_quantity(
     ::Type{HydroTurbine},
-    ::Val{:active_power},
+    ::Val{:active_power_setpoint},
     ::Val{:COMPONENT_BASE},
 ) = "ActivePower"
 InfrastructureCoreOpenAPIModels.has_declared_unit(
     ::Type{HydroTurbine},
-    ::Val{:reactive_power},
+    ::Val{:reactive_power_setpoint},
 ) = true
 InfrastructureCoreOpenAPIModels.unit_discriminator(
     ::Type{HydroTurbine},
-    ::Val{:reactive_power},
+    ::Val{:reactive_power_setpoint},
 ) = :power_units
 InfrastructureCoreOpenAPIModels.declared_unit(
     ::Type{HydroTurbine},
-    ::Val{:reactive_power},
+    ::Val{:reactive_power_setpoint},
     ::Val{:NATURAL_UNITS},
 ) = "MVAr"
 InfrastructureCoreOpenAPIModels.declared_quantity(
     ::Type{HydroTurbine},
-    ::Val{:reactive_power},
+    ::Val{:reactive_power_setpoint},
     ::Val{:NATURAL_UNITS},
 ) = "ReactivePower"
 InfrastructureCoreOpenAPIModels.declared_unit(
     ::Type{HydroTurbine},
-    ::Val{:reactive_power},
+    ::Val{:reactive_power_setpoint},
     ::Val{:COMPONENT_BASE},
 ) = "pu"
 InfrastructureCoreOpenAPIModels.declared_quantity(
     ::Type{HydroTurbine},
-    ::Val{:reactive_power},
+    ::Val{:reactive_power_setpoint},
     ::Val{:COMPONENT_BASE},
 ) = "ReactivePower"
 InfrastructureCoreOpenAPIModels.has_declared_unit(::Type{HydroTurbine}, ::Val{:rating}) =
@@ -2318,34 +2062,6 @@ InfrastructureCoreOpenAPIModels.declared_quantity(
 ) = "Angle"
 InfrastructureCoreOpenAPIModels.has_declared_unit(
     ::Type{InterconnectingConverter},
-    ::Val{:active_power},
-) = true
-InfrastructureCoreOpenAPIModels.unit_discriminator(
-    ::Type{InterconnectingConverter},
-    ::Val{:active_power},
-) = :power_units
-InfrastructureCoreOpenAPIModels.declared_unit(
-    ::Type{InterconnectingConverter},
-    ::Val{:active_power},
-    ::Val{:NATURAL_UNITS},
-) = "MW"
-InfrastructureCoreOpenAPIModels.declared_quantity(
-    ::Type{InterconnectingConverter},
-    ::Val{:active_power},
-    ::Val{:NATURAL_UNITS},
-) = "ActivePower"
-InfrastructureCoreOpenAPIModels.declared_unit(
-    ::Type{InterconnectingConverter},
-    ::Val{:active_power},
-    ::Val{:COMPONENT_BASE},
-) = "pu"
-InfrastructureCoreOpenAPIModels.declared_quantity(
-    ::Type{InterconnectingConverter},
-    ::Val{:active_power},
-    ::Val{:COMPONENT_BASE},
-) = "ActivePower"
-InfrastructureCoreOpenAPIModels.has_declared_unit(
-    ::Type{InterconnectingConverter},
     ::Val{:rating},
 ) = true
 InfrastructureCoreOpenAPIModels.unit_discriminator(
@@ -2442,18 +2158,6 @@ InfrastructureCoreOpenAPIModels.declared_quantity(
 ) = "ReactivePower"
 InfrastructureCoreOpenAPIModels.has_declared_unit(
     ::Type{InterconnectingConverter},
-    ::Val{:dc_current},
-) = true
-InfrastructureCoreOpenAPIModels.declared_unit(
-    ::Type{InterconnectingConverter},
-    ::Val{:dc_current},
-) = "kA"
-InfrastructureCoreOpenAPIModels.declared_quantity(
-    ::Type{InterconnectingConverter},
-    ::Val{:dc_current},
-) = "CurrentFlow"
-InfrastructureCoreOpenAPIModels.has_declared_unit(
-    ::Type{InterconnectingConverter},
     ::Val{:max_dc_current},
 ) = true
 InfrastructureCoreOpenAPIModels.declared_unit(
@@ -2494,28 +2198,44 @@ InfrastructureCoreOpenAPIModels.declared_quantity(
 ) = "ActivePower"
 InfrastructureCoreOpenAPIModels.has_declared_unit(
     ::Type{InterconnectingConverter},
-    ::Val{:dc_voltage_setpoint},
+    ::Val{:rated_dc_voltage},
 ) = true
 InfrastructureCoreOpenAPIModels.declared_unit(
     ::Type{InterconnectingConverter},
-    ::Val{:dc_voltage_setpoint},
+    ::Val{:rated_dc_voltage},
 ) = "kV"
 InfrastructureCoreOpenAPIModels.declared_quantity(
     ::Type{InterconnectingConverter},
-    ::Val{:dc_voltage_setpoint},
+    ::Val{:rated_dc_voltage},
 ) = "Voltage"
 InfrastructureCoreOpenAPIModels.has_declared_unit(
     ::Type{InterconnectingConverter},
-    ::Val{:rated_dc_voltage},
+    ::Val{:reactive_power_setpoint},
 ) = true
+InfrastructureCoreOpenAPIModels.unit_discriminator(
+    ::Type{InterconnectingConverter},
+    ::Val{:reactive_power_setpoint},
+) = :power_units
 InfrastructureCoreOpenAPIModels.declared_unit(
     ::Type{InterconnectingConverter},
-    ::Val{:rated_dc_voltage},
-) = "kV"
+    ::Val{:reactive_power_setpoint},
+    ::Val{:NATURAL_UNITS},
+) = "MVAr"
 InfrastructureCoreOpenAPIModels.declared_quantity(
     ::Type{InterconnectingConverter},
-    ::Val{:rated_dc_voltage},
-) = "Voltage"
+    ::Val{:reactive_power_setpoint},
+    ::Val{:NATURAL_UNITS},
+) = "ReactivePower"
+InfrastructureCoreOpenAPIModels.declared_unit(
+    ::Type{InterconnectingConverter},
+    ::Val{:reactive_power_setpoint},
+    ::Val{:COMPONENT_BASE},
+) = "pu"
+InfrastructureCoreOpenAPIModels.declared_quantity(
+    ::Type{InterconnectingConverter},
+    ::Val{:reactive_power_setpoint},
+    ::Val{:COMPONENT_BASE},
+) = "ReactivePower"
 InfrastructureCoreOpenAPIModels.has_declared_unit(
     ::Type{InterconnectingConverter},
     ::Val{:power_factor_setpoint},
@@ -3048,60 +2768,6 @@ InfrastructureCoreOpenAPIModels.declared_quantity(
     ::Val{:max_current_reactive_power},
     ::Val{:COMPONENT_BASE},
 ) = "ReactivePower"
-InfrastructureCoreOpenAPIModels.has_declared_unit(::Type{Line}, ::Val{:active_power_flow}) =
-    true
-InfrastructureCoreOpenAPIModels.unit_discriminator(
-    ::Type{Line},
-    ::Val{:active_power_flow},
-) = :power_units
-InfrastructureCoreOpenAPIModels.declared_unit(
-    ::Type{Line},
-    ::Val{:active_power_flow},
-    ::Val{:NATURAL_UNITS},
-) = "MW"
-InfrastructureCoreOpenAPIModels.declared_quantity(
-    ::Type{Line},
-    ::Val{:active_power_flow},
-    ::Val{:NATURAL_UNITS},
-) = "ActivePower"
-InfrastructureCoreOpenAPIModels.declared_unit(
-    ::Type{Line},
-    ::Val{:active_power_flow},
-    ::Val{:COMPONENT_BASE},
-) = "pu"
-InfrastructureCoreOpenAPIModels.declared_quantity(
-    ::Type{Line},
-    ::Val{:active_power_flow},
-    ::Val{:COMPONENT_BASE},
-) = "ActivePower"
-InfrastructureCoreOpenAPIModels.has_declared_unit(
-    ::Type{Line},
-    ::Val{:reactive_power_flow},
-) = true
-InfrastructureCoreOpenAPIModels.unit_discriminator(
-    ::Type{Line},
-    ::Val{:reactive_power_flow},
-) = :power_units
-InfrastructureCoreOpenAPIModels.declared_unit(
-    ::Type{Line},
-    ::Val{:reactive_power_flow},
-    ::Val{:NATURAL_UNITS},
-) = "MVAr"
-InfrastructureCoreOpenAPIModels.declared_quantity(
-    ::Type{Line},
-    ::Val{:reactive_power_flow},
-    ::Val{:NATURAL_UNITS},
-) = "ReactivePower"
-InfrastructureCoreOpenAPIModels.declared_unit(
-    ::Type{Line},
-    ::Val{:reactive_power_flow},
-    ::Val{:COMPONENT_BASE},
-) = "pu"
-InfrastructureCoreOpenAPIModels.declared_quantity(
-    ::Type{Line},
-    ::Val{:reactive_power_flow},
-    ::Val{:COMPONENT_BASE},
-) = "ReactivePower"
 InfrastructureCoreOpenAPIModels.has_declared_unit(::Type{Line}, ::Val{:r}) = true
 InfrastructureCoreOpenAPIModels.unit_discriminator(::Type{Line}, ::Val{:r}) =
     :parameter_units
@@ -3303,6 +2969,262 @@ InfrastructureCoreOpenAPIModels.declared_quantity(
     ::Val{:g},
     ::Val{:COMPONENT_BASE},
 ) = "Conductance"
+InfrastructureCoreOpenAPIModels.has_declared_unit(
+    ::Type{LogicalGenerationUnit},
+    ::Val{:active_power_setpoint},
+) = true
+InfrastructureCoreOpenAPIModels.unit_discriminator(
+    ::Type{LogicalGenerationUnit},
+    ::Val{:active_power_setpoint},
+) = :power_units
+InfrastructureCoreOpenAPIModels.declared_unit(
+    ::Type{LogicalGenerationUnit},
+    ::Val{:active_power_setpoint},
+    ::Val{:NATURAL_UNITS},
+) = "MW"
+InfrastructureCoreOpenAPIModels.declared_quantity(
+    ::Type{LogicalGenerationUnit},
+    ::Val{:active_power_setpoint},
+    ::Val{:NATURAL_UNITS},
+) = "ActivePower"
+InfrastructureCoreOpenAPIModels.declared_unit(
+    ::Type{LogicalGenerationUnit},
+    ::Val{:active_power_setpoint},
+    ::Val{:COMPONENT_BASE},
+) = "pu"
+InfrastructureCoreOpenAPIModels.declared_quantity(
+    ::Type{LogicalGenerationUnit},
+    ::Val{:active_power_setpoint},
+    ::Val{:COMPONENT_BASE},
+) = "ActivePower"
+InfrastructureCoreOpenAPIModels.has_declared_unit(
+    ::Type{LogicalGenerationUnit},
+    ::Val{:reactive_power_setpoint},
+) = true
+InfrastructureCoreOpenAPIModels.unit_discriminator(
+    ::Type{LogicalGenerationUnit},
+    ::Val{:reactive_power_setpoint},
+) = :power_units
+InfrastructureCoreOpenAPIModels.declared_unit(
+    ::Type{LogicalGenerationUnit},
+    ::Val{:reactive_power_setpoint},
+    ::Val{:NATURAL_UNITS},
+) = "MVAr"
+InfrastructureCoreOpenAPIModels.declared_quantity(
+    ::Type{LogicalGenerationUnit},
+    ::Val{:reactive_power_setpoint},
+    ::Val{:NATURAL_UNITS},
+) = "ReactivePower"
+InfrastructureCoreOpenAPIModels.declared_unit(
+    ::Type{LogicalGenerationUnit},
+    ::Val{:reactive_power_setpoint},
+    ::Val{:COMPONENT_BASE},
+) = "pu"
+InfrastructureCoreOpenAPIModels.declared_quantity(
+    ::Type{LogicalGenerationUnit},
+    ::Val{:reactive_power_setpoint},
+    ::Val{:COMPONENT_BASE},
+) = "ReactivePower"
+InfrastructureCoreOpenAPIModels.has_declared_unit(
+    ::Type{LogicalGenerationUnit},
+    ::Val{:rating},
+) = true
+InfrastructureCoreOpenAPIModels.unit_discriminator(
+    ::Type{LogicalGenerationUnit},
+    ::Val{:rating},
+) = :power_units
+InfrastructureCoreOpenAPIModels.declared_unit(
+    ::Type{LogicalGenerationUnit},
+    ::Val{:rating},
+    ::Val{:NATURAL_UNITS},
+) = "MVA"
+InfrastructureCoreOpenAPIModels.declared_quantity(
+    ::Type{LogicalGenerationUnit},
+    ::Val{:rating},
+    ::Val{:NATURAL_UNITS},
+) = "ApparentPower"
+InfrastructureCoreOpenAPIModels.declared_unit(
+    ::Type{LogicalGenerationUnit},
+    ::Val{:rating},
+    ::Val{:COMPONENT_BASE},
+) = "pu"
+InfrastructureCoreOpenAPIModels.declared_quantity(
+    ::Type{LogicalGenerationUnit},
+    ::Val{:rating},
+    ::Val{:COMPONENT_BASE},
+) = "ApparentPower"
+InfrastructureCoreOpenAPIModels.has_declared_unit(
+    ::Type{LogicalGenerationUnit},
+    ::Val{:active_power_limits},
+) = true
+InfrastructureCoreOpenAPIModels.unit_discriminator(
+    ::Type{LogicalGenerationUnit},
+    ::Val{:active_power_limits},
+) = :power_units
+InfrastructureCoreOpenAPIModels.declared_unit(
+    ::Type{LogicalGenerationUnit},
+    ::Val{:active_power_limits},
+    ::Val{:NATURAL_UNITS},
+) = "MW"
+InfrastructureCoreOpenAPIModels.declared_quantity(
+    ::Type{LogicalGenerationUnit},
+    ::Val{:active_power_limits},
+    ::Val{:NATURAL_UNITS},
+) = "ActivePower"
+InfrastructureCoreOpenAPIModels.declared_unit(
+    ::Type{LogicalGenerationUnit},
+    ::Val{:active_power_limits},
+    ::Val{:COMPONENT_BASE},
+) = "pu"
+InfrastructureCoreOpenAPIModels.declared_quantity(
+    ::Type{LogicalGenerationUnit},
+    ::Val{:active_power_limits},
+    ::Val{:COMPONENT_BASE},
+) = "ActivePower"
+InfrastructureCoreOpenAPIModels.has_declared_unit(
+    ::Type{LogicalGenerationUnit},
+    ::Val{:reactive_power_limits},
+) = true
+InfrastructureCoreOpenAPIModels.unit_discriminator(
+    ::Type{LogicalGenerationUnit},
+    ::Val{:reactive_power_limits},
+) = :power_units
+InfrastructureCoreOpenAPIModels.declared_unit(
+    ::Type{LogicalGenerationUnit},
+    ::Val{:reactive_power_limits},
+    ::Val{:NATURAL_UNITS},
+) = "MVAr"
+InfrastructureCoreOpenAPIModels.declared_quantity(
+    ::Type{LogicalGenerationUnit},
+    ::Val{:reactive_power_limits},
+    ::Val{:NATURAL_UNITS},
+) = "ReactivePower"
+InfrastructureCoreOpenAPIModels.declared_unit(
+    ::Type{LogicalGenerationUnit},
+    ::Val{:reactive_power_limits},
+    ::Val{:COMPONENT_BASE},
+) = "pu"
+InfrastructureCoreOpenAPIModels.declared_quantity(
+    ::Type{LogicalGenerationUnit},
+    ::Val{:reactive_power_limits},
+    ::Val{:COMPONENT_BASE},
+) = "ReactivePower"
+InfrastructureCoreOpenAPIModels.has_declared_unit(
+    ::Type{LogicalGenerationUnit},
+    ::Val{:ramp_limits},
+) = true
+InfrastructureCoreOpenAPIModels.unit_discriminator(
+    ::Type{LogicalGenerationUnit},
+    ::Val{:ramp_limits},
+) = :power_units
+InfrastructureCoreOpenAPIModels.declared_unit(
+    ::Type{LogicalGenerationUnit},
+    ::Val{:ramp_limits},
+    ::Val{:NATURAL_UNITS},
+) = "MW/min"
+InfrastructureCoreOpenAPIModels.declared_quantity(
+    ::Type{LogicalGenerationUnit},
+    ::Val{:ramp_limits},
+    ::Val{:NATURAL_UNITS},
+) = "ActivePowerChangeRate"
+InfrastructureCoreOpenAPIModels.declared_unit(
+    ::Type{LogicalGenerationUnit},
+    ::Val{:ramp_limits},
+    ::Val{:COMPONENT_BASE},
+) = "pu/min"
+InfrastructureCoreOpenAPIModels.declared_quantity(
+    ::Type{LogicalGenerationUnit},
+    ::Val{:ramp_limits},
+    ::Val{:COMPONENT_BASE},
+) = "ActivePowerChangeRate"
+InfrastructureCoreOpenAPIModels.has_declared_unit(
+    ::Type{LogicalGenerationUnit},
+    ::Val{:power_trajectory},
+) = true
+InfrastructureCoreOpenAPIModels.unit_discriminator(
+    ::Type{LogicalGenerationUnit},
+    ::Val{:power_trajectory},
+) = :power_units
+InfrastructureCoreOpenAPIModels.declared_unit(
+    ::Type{LogicalGenerationUnit},
+    ::Val{:power_trajectory},
+    ::Val{:NATURAL_UNITS},
+) = "MW"
+InfrastructureCoreOpenAPIModels.declared_quantity(
+    ::Type{LogicalGenerationUnit},
+    ::Val{:power_trajectory},
+    ::Val{:NATURAL_UNITS},
+) = "ActivePower"
+InfrastructureCoreOpenAPIModels.declared_unit(
+    ::Type{LogicalGenerationUnit},
+    ::Val{:power_trajectory},
+    ::Val{:COMPONENT_BASE},
+) = "pu"
+InfrastructureCoreOpenAPIModels.declared_quantity(
+    ::Type{LogicalGenerationUnit},
+    ::Val{:power_trajectory},
+    ::Val{:COMPONENT_BASE},
+) = "ActivePower"
+InfrastructureCoreOpenAPIModels.has_declared_unit(
+    ::Type{LogicalGenerationUnit},
+    ::Val{:time_limits},
+) = true
+InfrastructureCoreOpenAPIModels.declared_unit(
+    ::Type{LogicalGenerationUnit},
+    ::Val{:time_limits},
+) = "min"
+InfrastructureCoreOpenAPIModels.declared_quantity(
+    ::Type{LogicalGenerationUnit},
+    ::Val{:time_limits},
+) = "OperationalDuration"
+InfrastructureCoreOpenAPIModels.has_declared_unit(
+    ::Type{LogicalGenerationUnit},
+    ::Val{:start_time_limits},
+) = true
+InfrastructureCoreOpenAPIModels.declared_unit(
+    ::Type{LogicalGenerationUnit},
+    ::Val{:start_time_limits},
+) = "min"
+InfrastructureCoreOpenAPIModels.declared_quantity(
+    ::Type{LogicalGenerationUnit},
+    ::Val{:start_time_limits},
+) = "OperationalDuration"
+InfrastructureCoreOpenAPIModels.has_declared_unit(
+    ::Type{LogicalGenerationUnit},
+    ::Val{:base_power},
+) = true
+InfrastructureCoreOpenAPIModels.declared_unit(
+    ::Type{LogicalGenerationUnit},
+    ::Val{:base_power},
+) = "MVA"
+InfrastructureCoreOpenAPIModels.declared_quantity(
+    ::Type{LogicalGenerationUnit},
+    ::Val{:base_power},
+) = "ApparentPower"
+InfrastructureCoreOpenAPIModels.has_declared_unit(
+    ::Type{LogicalGenerationUnit},
+    ::Val{:time_at_status},
+) = true
+InfrastructureCoreOpenAPIModels.declared_unit(
+    ::Type{LogicalGenerationUnit},
+    ::Val{:time_at_status},
+) = "min"
+InfrastructureCoreOpenAPIModels.declared_quantity(
+    ::Type{LogicalGenerationUnit},
+    ::Val{:time_at_status},
+) = "OperationalDuration"
+InfrastructureCoreOpenAPIModels.has_declared_unit(
+    ::Type{LogicalGenerationUnit},
+    ::Val{:switching_times},
+) = true
+InfrastructureCoreOpenAPIModels.declared_unit(
+    ::Type{LogicalGenerationUnit},
+    ::Val{:switching_times},
+) = "min"
+InfrastructureCoreOpenAPIModels.declared_quantity(
+    ::Type{LogicalGenerationUnit},
+    ::Val{:switching_times},
+) = "OperationalDuration"
 InfrastructureCoreOpenAPIModels.has_declared_unit(::Type{MotorLoad}, ::Val{:active_power}) =
     true
 InfrastructureCoreOpenAPIModels.unit_discriminator(
@@ -3658,58 +3580,58 @@ InfrastructureCoreOpenAPIModels.declared_quantity(
 ) = "ReactivePower"
 InfrastructureCoreOpenAPIModels.has_declared_unit(
     ::Type{RenewableDispatch},
-    ::Val{:active_power},
+    ::Val{:active_power_setpoint},
 ) = true
 InfrastructureCoreOpenAPIModels.unit_discriminator(
     ::Type{RenewableDispatch},
-    ::Val{:active_power},
+    ::Val{:active_power_setpoint},
 ) = :power_units
 InfrastructureCoreOpenAPIModels.declared_unit(
     ::Type{RenewableDispatch},
-    ::Val{:active_power},
+    ::Val{:active_power_setpoint},
     ::Val{:NATURAL_UNITS},
 ) = "MW"
 InfrastructureCoreOpenAPIModels.declared_quantity(
     ::Type{RenewableDispatch},
-    ::Val{:active_power},
+    ::Val{:active_power_setpoint},
     ::Val{:NATURAL_UNITS},
 ) = "ActivePower"
 InfrastructureCoreOpenAPIModels.declared_unit(
     ::Type{RenewableDispatch},
-    ::Val{:active_power},
+    ::Val{:active_power_setpoint},
     ::Val{:COMPONENT_BASE},
 ) = "pu"
 InfrastructureCoreOpenAPIModels.declared_quantity(
     ::Type{RenewableDispatch},
-    ::Val{:active_power},
+    ::Val{:active_power_setpoint},
     ::Val{:COMPONENT_BASE},
 ) = "ActivePower"
 InfrastructureCoreOpenAPIModels.has_declared_unit(
     ::Type{RenewableDispatch},
-    ::Val{:reactive_power},
+    ::Val{:reactive_power_setpoint},
 ) = true
 InfrastructureCoreOpenAPIModels.unit_discriminator(
     ::Type{RenewableDispatch},
-    ::Val{:reactive_power},
+    ::Val{:reactive_power_setpoint},
 ) = :power_units
 InfrastructureCoreOpenAPIModels.declared_unit(
     ::Type{RenewableDispatch},
-    ::Val{:reactive_power},
+    ::Val{:reactive_power_setpoint},
     ::Val{:NATURAL_UNITS},
 ) = "MVAr"
 InfrastructureCoreOpenAPIModels.declared_quantity(
     ::Type{RenewableDispatch},
-    ::Val{:reactive_power},
+    ::Val{:reactive_power_setpoint},
     ::Val{:NATURAL_UNITS},
 ) = "ReactivePower"
 InfrastructureCoreOpenAPIModels.declared_unit(
     ::Type{RenewableDispatch},
-    ::Val{:reactive_power},
+    ::Val{:reactive_power_setpoint},
     ::Val{:COMPONENT_BASE},
 ) = "pu"
 InfrastructureCoreOpenAPIModels.declared_quantity(
     ::Type{RenewableDispatch},
-    ::Val{:reactive_power},
+    ::Val{:reactive_power_setpoint},
     ::Val{:COMPONENT_BASE},
 ) = "ReactivePower"
 InfrastructureCoreOpenAPIModels.has_declared_unit(
@@ -3770,15 +3692,15 @@ InfrastructureCoreOpenAPIModels.declared_quantity(
 ) = "ReactivePower"
 InfrastructureCoreOpenAPIModels.has_declared_unit(
     ::Type{RenewableDispatch},
-    ::Val{:power_factor},
+    ::Val{:power_factor_setpoint},
 ) = true
 InfrastructureCoreOpenAPIModels.declared_unit(
     ::Type{RenewableDispatch},
-    ::Val{:power_factor},
+    ::Val{:power_factor_setpoint},
 ) = "1"
 InfrastructureCoreOpenAPIModels.declared_quantity(
     ::Type{RenewableDispatch},
-    ::Val{:power_factor},
+    ::Val{:power_factor_setpoint},
 ) = "PowerFactor"
 InfrastructureCoreOpenAPIModels.has_declared_unit(
     ::Type{RenewableDispatch},
@@ -3794,58 +3716,58 @@ InfrastructureCoreOpenAPIModels.declared_quantity(
 ) = "ApparentPower"
 InfrastructureCoreOpenAPIModels.has_declared_unit(
     ::Type{RenewableNonDispatch},
-    ::Val{:active_power},
+    ::Val{:active_power_setpoint},
 ) = true
 InfrastructureCoreOpenAPIModels.unit_discriminator(
     ::Type{RenewableNonDispatch},
-    ::Val{:active_power},
+    ::Val{:active_power_setpoint},
 ) = :power_units
 InfrastructureCoreOpenAPIModels.declared_unit(
     ::Type{RenewableNonDispatch},
-    ::Val{:active_power},
+    ::Val{:active_power_setpoint},
     ::Val{:NATURAL_UNITS},
 ) = "MW"
 InfrastructureCoreOpenAPIModels.declared_quantity(
     ::Type{RenewableNonDispatch},
-    ::Val{:active_power},
+    ::Val{:active_power_setpoint},
     ::Val{:NATURAL_UNITS},
 ) = "ActivePower"
 InfrastructureCoreOpenAPIModels.declared_unit(
     ::Type{RenewableNonDispatch},
-    ::Val{:active_power},
+    ::Val{:active_power_setpoint},
     ::Val{:COMPONENT_BASE},
 ) = "pu"
 InfrastructureCoreOpenAPIModels.declared_quantity(
     ::Type{RenewableNonDispatch},
-    ::Val{:active_power},
+    ::Val{:active_power_setpoint},
     ::Val{:COMPONENT_BASE},
 ) = "ActivePower"
 InfrastructureCoreOpenAPIModels.has_declared_unit(
     ::Type{RenewableNonDispatch},
-    ::Val{:reactive_power},
+    ::Val{:reactive_power_setpoint},
 ) = true
 InfrastructureCoreOpenAPIModels.unit_discriminator(
     ::Type{RenewableNonDispatch},
-    ::Val{:reactive_power},
+    ::Val{:reactive_power_setpoint},
 ) = :power_units
 InfrastructureCoreOpenAPIModels.declared_unit(
     ::Type{RenewableNonDispatch},
-    ::Val{:reactive_power},
+    ::Val{:reactive_power_setpoint},
     ::Val{:NATURAL_UNITS},
 ) = "MVAr"
 InfrastructureCoreOpenAPIModels.declared_quantity(
     ::Type{RenewableNonDispatch},
-    ::Val{:reactive_power},
+    ::Val{:reactive_power_setpoint},
     ::Val{:NATURAL_UNITS},
 ) = "ReactivePower"
 InfrastructureCoreOpenAPIModels.declared_unit(
     ::Type{RenewableNonDispatch},
-    ::Val{:reactive_power},
+    ::Val{:reactive_power_setpoint},
     ::Val{:COMPONENT_BASE},
 ) = "pu"
 InfrastructureCoreOpenAPIModels.declared_quantity(
     ::Type{RenewableNonDispatch},
-    ::Val{:reactive_power},
+    ::Val{:reactive_power_setpoint},
     ::Val{:COMPONENT_BASE},
 ) = "ReactivePower"
 InfrastructureCoreOpenAPIModels.has_declared_unit(
@@ -3878,15 +3800,15 @@ InfrastructureCoreOpenAPIModels.declared_quantity(
 ) = "ApparentPower"
 InfrastructureCoreOpenAPIModels.has_declared_unit(
     ::Type{RenewableNonDispatch},
-    ::Val{:power_factor},
+    ::Val{:power_factor_setpoint},
 ) = true
 InfrastructureCoreOpenAPIModels.declared_unit(
     ::Type{RenewableNonDispatch},
-    ::Val{:power_factor},
+    ::Val{:power_factor_setpoint},
 ) = "1"
 InfrastructureCoreOpenAPIModels.declared_quantity(
     ::Type{RenewableNonDispatch},
-    ::Val{:power_factor},
+    ::Val{:power_factor_setpoint},
 ) = "PowerFactor"
 InfrastructureCoreOpenAPIModels.has_declared_unit(
     ::Type{RenewableNonDispatch},
@@ -3900,62 +3822,6 @@ InfrastructureCoreOpenAPIModels.declared_quantity(
     ::Type{RenewableNonDispatch},
     ::Val{:base_power},
 ) = "ApparentPower"
-InfrastructureCoreOpenAPIModels.has_declared_unit(
-    ::Type{SeriesCompensator},
-    ::Val{:active_power_flow},
-) = true
-InfrastructureCoreOpenAPIModels.unit_discriminator(
-    ::Type{SeriesCompensator},
-    ::Val{:active_power_flow},
-) = :power_units
-InfrastructureCoreOpenAPIModels.declared_unit(
-    ::Type{SeriesCompensator},
-    ::Val{:active_power_flow},
-    ::Val{:NATURAL_UNITS},
-) = "MW"
-InfrastructureCoreOpenAPIModels.declared_quantity(
-    ::Type{SeriesCompensator},
-    ::Val{:active_power_flow},
-    ::Val{:NATURAL_UNITS},
-) = "ActivePower"
-InfrastructureCoreOpenAPIModels.declared_unit(
-    ::Type{SeriesCompensator},
-    ::Val{:active_power_flow},
-    ::Val{:COMPONENT_BASE},
-) = "pu"
-InfrastructureCoreOpenAPIModels.declared_quantity(
-    ::Type{SeriesCompensator},
-    ::Val{:active_power_flow},
-    ::Val{:COMPONENT_BASE},
-) = "ActivePower"
-InfrastructureCoreOpenAPIModels.has_declared_unit(
-    ::Type{SeriesCompensator},
-    ::Val{:reactive_power_flow},
-) = true
-InfrastructureCoreOpenAPIModels.unit_discriminator(
-    ::Type{SeriesCompensator},
-    ::Val{:reactive_power_flow},
-) = :power_units
-InfrastructureCoreOpenAPIModels.declared_unit(
-    ::Type{SeriesCompensator},
-    ::Val{:reactive_power_flow},
-    ::Val{:NATURAL_UNITS},
-) = "MVAr"
-InfrastructureCoreOpenAPIModels.declared_quantity(
-    ::Type{SeriesCompensator},
-    ::Val{:reactive_power_flow},
-    ::Val{:NATURAL_UNITS},
-) = "ReactivePower"
-InfrastructureCoreOpenAPIModels.declared_unit(
-    ::Type{SeriesCompensator},
-    ::Val{:reactive_power_flow},
-    ::Val{:COMPONENT_BASE},
-) = "pu"
-InfrastructureCoreOpenAPIModels.declared_quantity(
-    ::Type{SeriesCompensator},
-    ::Val{:reactive_power_flow},
-    ::Val{:COMPONENT_BASE},
-) = "ReactivePower"
 InfrastructureCoreOpenAPIModels.has_declared_unit(::Type{SeriesCompensator}, ::Val{:r}) =
     true
 InfrastructureCoreOpenAPIModels.unit_discriminator(::Type{SeriesCompensator}, ::Val{:r}) =
@@ -4280,52 +4146,60 @@ InfrastructureCoreOpenAPIModels.declared_quantity(
     ::Type{ShiftablePowerLoad},
     ::Val{:base_power},
 ) = "ApparentPower"
-InfrastructureCoreOpenAPIModels.has_declared_unit(::Type{Source}, ::Val{:active_power}) =
-    true
-InfrastructureCoreOpenAPIModels.unit_discriminator(::Type{Source}, ::Val{:active_power}) =
-    :power_units
+InfrastructureCoreOpenAPIModels.has_declared_unit(
+    ::Type{Source},
+    ::Val{:active_power_setpoint},
+) = true
+InfrastructureCoreOpenAPIModels.unit_discriminator(
+    ::Type{Source},
+    ::Val{:active_power_setpoint},
+) = :power_units
 InfrastructureCoreOpenAPIModels.declared_unit(
     ::Type{Source},
-    ::Val{:active_power},
+    ::Val{:active_power_setpoint},
     ::Val{:NATURAL_UNITS},
 ) = "MW"
 InfrastructureCoreOpenAPIModels.declared_quantity(
     ::Type{Source},
-    ::Val{:active_power},
+    ::Val{:active_power_setpoint},
     ::Val{:NATURAL_UNITS},
 ) = "ActivePower"
 InfrastructureCoreOpenAPIModels.declared_unit(
     ::Type{Source},
-    ::Val{:active_power},
+    ::Val{:active_power_setpoint},
     ::Val{:COMPONENT_BASE},
 ) = "pu"
 InfrastructureCoreOpenAPIModels.declared_quantity(
     ::Type{Source},
-    ::Val{:active_power},
+    ::Val{:active_power_setpoint},
     ::Val{:COMPONENT_BASE},
 ) = "ActivePower"
-InfrastructureCoreOpenAPIModels.has_declared_unit(::Type{Source}, ::Val{:reactive_power}) =
-    true
-InfrastructureCoreOpenAPIModels.unit_discriminator(::Type{Source}, ::Val{:reactive_power}) =
-    :power_units
+InfrastructureCoreOpenAPIModels.has_declared_unit(
+    ::Type{Source},
+    ::Val{:reactive_power_setpoint},
+) = true
+InfrastructureCoreOpenAPIModels.unit_discriminator(
+    ::Type{Source},
+    ::Val{:reactive_power_setpoint},
+) = :power_units
 InfrastructureCoreOpenAPIModels.declared_unit(
     ::Type{Source},
-    ::Val{:reactive_power},
+    ::Val{:reactive_power_setpoint},
     ::Val{:NATURAL_UNITS},
 ) = "MVAr"
 InfrastructureCoreOpenAPIModels.declared_quantity(
     ::Type{Source},
-    ::Val{:reactive_power},
+    ::Val{:reactive_power_setpoint},
     ::Val{:NATURAL_UNITS},
 ) = "ReactivePower"
 InfrastructureCoreOpenAPIModels.declared_unit(
     ::Type{Source},
-    ::Val{:reactive_power},
+    ::Val{:reactive_power_setpoint},
     ::Val{:COMPONENT_BASE},
 ) = "pu"
 InfrastructureCoreOpenAPIModels.declared_quantity(
     ::Type{Source},
-    ::Val{:reactive_power},
+    ::Val{:reactive_power_setpoint},
     ::Val{:COMPONENT_BASE},
 ) = "ReactivePower"
 InfrastructureCoreOpenAPIModels.has_declared_unit(
@@ -4859,30 +4733,30 @@ InfrastructureCoreOpenAPIModels.declared_quantity(
 ) = "ReactivePower"
 InfrastructureCoreOpenAPIModels.has_declared_unit(
     ::Type{SwitchedAdmittance},
-    ::Val{:solved_admittance},
+    ::Val{:admittance_setting},
 ) = true
 InfrastructureCoreOpenAPIModels.unit_discriminator(
     ::Type{SwitchedAdmittance},
-    ::Val{:solved_admittance},
+    ::Val{:admittance_setting},
 ) = :admittance_units
 InfrastructureCoreOpenAPIModels.declared_unit(
     ::Type{SwitchedAdmittance},
-    ::Val{:solved_admittance},
+    ::Val{:admittance_setting},
     ::Val{:NATURAL_UNITS},
 ) = "S"
 InfrastructureCoreOpenAPIModels.declared_quantity(
     ::Type{SwitchedAdmittance},
-    ::Val{:solved_admittance},
+    ::Val{:admittance_setting},
     ::Val{:NATURAL_UNITS},
 ) = "Susceptance"
 InfrastructureCoreOpenAPIModels.declared_unit(
     ::Type{SwitchedAdmittance},
-    ::Val{:solved_admittance},
+    ::Val{:admittance_setting},
     ::Val{:COMPONENT_MVAR},
 ) = "MVAr"
 InfrastructureCoreOpenAPIModels.declared_quantity(
     ::Type{SwitchedAdmittance},
-    ::Val{:solved_admittance},
+    ::Val{:admittance_setting},
     ::Val{:COMPONENT_MVAR},
 ) = "ReactivePower"
 InfrastructureCoreOpenAPIModels.has_declared_unit(
@@ -4911,30 +4785,42 @@ InfrastructureCoreOpenAPIModels.declared_quantity(
 ) = "Fraction"
 InfrastructureCoreOpenAPIModels.has_declared_unit(
     ::Type{SynchronousCondenser},
-    ::Val{:reactive_power},
+    ::Val{:reactive_power_range_limits},
+) = true
+InfrastructureCoreOpenAPIModels.declared_unit(
+    ::Type{SynchronousCondenser},
+    ::Val{:reactive_power_range_limits},
+) = "1"
+InfrastructureCoreOpenAPIModels.declared_quantity(
+    ::Type{SynchronousCondenser},
+    ::Val{:reactive_power_range_limits},
+) = "Fraction"
+InfrastructureCoreOpenAPIModels.has_declared_unit(
+    ::Type{SynchronousCondenser},
+    ::Val{:reactive_power_setpoint},
 ) = true
 InfrastructureCoreOpenAPIModels.unit_discriminator(
     ::Type{SynchronousCondenser},
-    ::Val{:reactive_power},
+    ::Val{:reactive_power_setpoint},
 ) = :power_units
 InfrastructureCoreOpenAPIModels.declared_unit(
     ::Type{SynchronousCondenser},
-    ::Val{:reactive_power},
+    ::Val{:reactive_power_setpoint},
     ::Val{:NATURAL_UNITS},
 ) = "MVAr"
 InfrastructureCoreOpenAPIModels.declared_quantity(
     ::Type{SynchronousCondenser},
-    ::Val{:reactive_power},
+    ::Val{:reactive_power_setpoint},
     ::Val{:NATURAL_UNITS},
 ) = "ReactivePower"
 InfrastructureCoreOpenAPIModels.declared_unit(
     ::Type{SynchronousCondenser},
-    ::Val{:reactive_power},
+    ::Val{:reactive_power_setpoint},
     ::Val{:COMPONENT_BASE},
 ) = "pu"
 InfrastructureCoreOpenAPIModels.declared_quantity(
     ::Type{SynchronousCondenser},
-    ::Val{:reactive_power},
+    ::Val{:reactive_power_setpoint},
     ::Val{:COMPONENT_BASE},
 ) = "ReactivePower"
 InfrastructureCoreOpenAPIModels.has_declared_unit(
@@ -5032,18 +4918,6 @@ InfrastructureCoreOpenAPIModels.declared_quantity(
     ::Type{SynchronousCondenser},
     ::Val{:active_power_losses},
     ::Val{:COMPONENT_BASE},
-) = "ActivePower"
-InfrastructureCoreOpenAPIModels.has_declared_unit(
-    ::Type{TModelHVDCLine},
-    ::Val{:active_power_flow},
-) = true
-InfrastructureCoreOpenAPIModels.declared_unit(
-    ::Type{TModelHVDCLine},
-    ::Val{:active_power_flow},
-) = "MW"
-InfrastructureCoreOpenAPIModels.declared_quantity(
-    ::Type{TModelHVDCLine},
-    ::Val{:active_power_flow},
 ) = "ActivePower"
 InfrastructureCoreOpenAPIModels.has_declared_unit(
     ::Type{TModelHVDCLine},
@@ -5089,58 +4963,58 @@ InfrastructureCoreOpenAPIModels.declared_quantity(
 ) = "ActivePower"
 InfrastructureCoreOpenAPIModels.has_declared_unit(
     ::Type{ThermalMultiStart},
-    ::Val{:active_power},
+    ::Val{:active_power_setpoint},
 ) = true
 InfrastructureCoreOpenAPIModels.unit_discriminator(
     ::Type{ThermalMultiStart},
-    ::Val{:active_power},
+    ::Val{:active_power_setpoint},
 ) = :power_units
 InfrastructureCoreOpenAPIModels.declared_unit(
     ::Type{ThermalMultiStart},
-    ::Val{:active_power},
+    ::Val{:active_power_setpoint},
     ::Val{:NATURAL_UNITS},
 ) = "MW"
 InfrastructureCoreOpenAPIModels.declared_quantity(
     ::Type{ThermalMultiStart},
-    ::Val{:active_power},
+    ::Val{:active_power_setpoint},
     ::Val{:NATURAL_UNITS},
 ) = "ActivePower"
 InfrastructureCoreOpenAPIModels.declared_unit(
     ::Type{ThermalMultiStart},
-    ::Val{:active_power},
+    ::Val{:active_power_setpoint},
     ::Val{:COMPONENT_BASE},
 ) = "pu"
 InfrastructureCoreOpenAPIModels.declared_quantity(
     ::Type{ThermalMultiStart},
-    ::Val{:active_power},
+    ::Val{:active_power_setpoint},
     ::Val{:COMPONENT_BASE},
 ) = "ActivePower"
 InfrastructureCoreOpenAPIModels.has_declared_unit(
     ::Type{ThermalMultiStart},
-    ::Val{:reactive_power},
+    ::Val{:reactive_power_setpoint},
 ) = true
 InfrastructureCoreOpenAPIModels.unit_discriminator(
     ::Type{ThermalMultiStart},
-    ::Val{:reactive_power},
+    ::Val{:reactive_power_setpoint},
 ) = :power_units
 InfrastructureCoreOpenAPIModels.declared_unit(
     ::Type{ThermalMultiStart},
-    ::Val{:reactive_power},
+    ::Val{:reactive_power_setpoint},
     ::Val{:NATURAL_UNITS},
 ) = "MVAr"
 InfrastructureCoreOpenAPIModels.declared_quantity(
     ::Type{ThermalMultiStart},
-    ::Val{:reactive_power},
+    ::Val{:reactive_power_setpoint},
     ::Val{:NATURAL_UNITS},
 ) = "ReactivePower"
 InfrastructureCoreOpenAPIModels.declared_unit(
     ::Type{ThermalMultiStart},
-    ::Val{:reactive_power},
+    ::Val{:reactive_power_setpoint},
     ::Val{:COMPONENT_BASE},
 ) = "pu"
 InfrastructureCoreOpenAPIModels.declared_quantity(
     ::Type{ThermalMultiStart},
-    ::Val{:reactive_power},
+    ::Val{:reactive_power_setpoint},
     ::Val{:COMPONENT_BASE},
 ) = "ReactivePower"
 InfrastructureCoreOpenAPIModels.has_declared_unit(
@@ -5345,58 +5219,58 @@ InfrastructureCoreOpenAPIModels.declared_quantity(
 ) = "OperationalDuration"
 InfrastructureCoreOpenAPIModels.has_declared_unit(
     ::Type{ThermalStandard},
-    ::Val{:active_power},
+    ::Val{:active_power_setpoint},
 ) = true
 InfrastructureCoreOpenAPIModels.unit_discriminator(
     ::Type{ThermalStandard},
-    ::Val{:active_power},
+    ::Val{:active_power_setpoint},
 ) = :power_units
 InfrastructureCoreOpenAPIModels.declared_unit(
     ::Type{ThermalStandard},
-    ::Val{:active_power},
+    ::Val{:active_power_setpoint},
     ::Val{:NATURAL_UNITS},
 ) = "MW"
 InfrastructureCoreOpenAPIModels.declared_quantity(
     ::Type{ThermalStandard},
-    ::Val{:active_power},
+    ::Val{:active_power_setpoint},
     ::Val{:NATURAL_UNITS},
 ) = "ActivePower"
 InfrastructureCoreOpenAPIModels.declared_unit(
     ::Type{ThermalStandard},
-    ::Val{:active_power},
+    ::Val{:active_power_setpoint},
     ::Val{:COMPONENT_BASE},
 ) = "pu"
 InfrastructureCoreOpenAPIModels.declared_quantity(
     ::Type{ThermalStandard},
-    ::Val{:active_power},
+    ::Val{:active_power_setpoint},
     ::Val{:COMPONENT_BASE},
 ) = "ActivePower"
 InfrastructureCoreOpenAPIModels.has_declared_unit(
     ::Type{ThermalStandard},
-    ::Val{:reactive_power},
+    ::Val{:reactive_power_setpoint},
 ) = true
 InfrastructureCoreOpenAPIModels.unit_discriminator(
     ::Type{ThermalStandard},
-    ::Val{:reactive_power},
+    ::Val{:reactive_power_setpoint},
 ) = :power_units
 InfrastructureCoreOpenAPIModels.declared_unit(
     ::Type{ThermalStandard},
-    ::Val{:reactive_power},
+    ::Val{:reactive_power_setpoint},
     ::Val{:NATURAL_UNITS},
 ) = "MVAr"
 InfrastructureCoreOpenAPIModels.declared_quantity(
     ::Type{ThermalStandard},
-    ::Val{:reactive_power},
+    ::Val{:reactive_power_setpoint},
     ::Val{:NATURAL_UNITS},
 ) = "ReactivePower"
 InfrastructureCoreOpenAPIModels.declared_unit(
     ::Type{ThermalStandard},
-    ::Val{:reactive_power},
+    ::Val{:reactive_power_setpoint},
     ::Val{:COMPONENT_BASE},
 ) = "pu"
 InfrastructureCoreOpenAPIModels.declared_quantity(
     ::Type{ThermalStandard},
-    ::Val{:reactive_power},
+    ::Val{:reactive_power_setpoint},
     ::Val{:COMPONENT_BASE},
 ) = "ReactivePower"
 InfrastructureCoreOpenAPIModels.has_declared_unit(::Type{ThermalStandard}, ::Val{:rating}) =
@@ -6072,62 +5946,6 @@ InfrastructureCoreOpenAPIModels.declared_quantity(
 ) = "ActivePower"
 InfrastructureCoreOpenAPIModels.has_declared_unit(
     ::Type{TransformerCircuit},
-    ::Val{:active_power_flow},
-) = true
-InfrastructureCoreOpenAPIModels.unit_discriminator(
-    ::Type{TransformerCircuit},
-    ::Val{:active_power_flow},
-) = :power_units
-InfrastructureCoreOpenAPIModels.declared_unit(
-    ::Type{TransformerCircuit},
-    ::Val{:active_power_flow},
-    ::Val{:NATURAL_UNITS},
-) = "MW"
-InfrastructureCoreOpenAPIModels.declared_quantity(
-    ::Type{TransformerCircuit},
-    ::Val{:active_power_flow},
-    ::Val{:NATURAL_UNITS},
-) = "ActivePower"
-InfrastructureCoreOpenAPIModels.declared_unit(
-    ::Type{TransformerCircuit},
-    ::Val{:active_power_flow},
-    ::Val{:COMPONENT_BASE},
-) = "pu"
-InfrastructureCoreOpenAPIModels.declared_quantity(
-    ::Type{TransformerCircuit},
-    ::Val{:active_power_flow},
-    ::Val{:COMPONENT_BASE},
-) = "ActivePower"
-InfrastructureCoreOpenAPIModels.has_declared_unit(
-    ::Type{TransformerCircuit},
-    ::Val{:reactive_power_flow},
-) = true
-InfrastructureCoreOpenAPIModels.unit_discriminator(
-    ::Type{TransformerCircuit},
-    ::Val{:reactive_power_flow},
-) = :power_units
-InfrastructureCoreOpenAPIModels.declared_unit(
-    ::Type{TransformerCircuit},
-    ::Val{:reactive_power_flow},
-    ::Val{:NATURAL_UNITS},
-) = "MVAr"
-InfrastructureCoreOpenAPIModels.declared_quantity(
-    ::Type{TransformerCircuit},
-    ::Val{:reactive_power_flow},
-    ::Val{:NATURAL_UNITS},
-) = "ReactivePower"
-InfrastructureCoreOpenAPIModels.declared_unit(
-    ::Type{TransformerCircuit},
-    ::Val{:reactive_power_flow},
-    ::Val{:COMPONENT_BASE},
-) = "pu"
-InfrastructureCoreOpenAPIModels.declared_quantity(
-    ::Type{TransformerCircuit},
-    ::Val{:reactive_power_flow},
-    ::Val{:COMPONENT_BASE},
-) = "ReactivePower"
-InfrastructureCoreOpenAPIModels.has_declared_unit(
-    ::Type{TransformerCircuit},
     ::Val{:base_power},
 ) = true
 InfrastructureCoreOpenAPIModels.declared_unit(
@@ -6204,30 +6022,30 @@ InfrastructureCoreOpenAPIModels.declared_quantity(
 ) = "ApparentPower"
 InfrastructureCoreOpenAPIModels.has_declared_unit(
     ::Type{TwoTerminalGenericHVDCLine},
-    ::Val{:active_power_flow},
+    ::Val{:active_power_setpoint},
 ) = true
 InfrastructureCoreOpenAPIModels.unit_discriminator(
     ::Type{TwoTerminalGenericHVDCLine},
-    ::Val{:active_power_flow},
+    ::Val{:active_power_setpoint},
 ) = :power_units
 InfrastructureCoreOpenAPIModels.declared_unit(
     ::Type{TwoTerminalGenericHVDCLine},
-    ::Val{:active_power_flow},
+    ::Val{:active_power_setpoint},
     ::Val{:NATURAL_UNITS},
 ) = "MW"
 InfrastructureCoreOpenAPIModels.declared_quantity(
     ::Type{TwoTerminalGenericHVDCLine},
-    ::Val{:active_power_flow},
+    ::Val{:active_power_setpoint},
     ::Val{:NATURAL_UNITS},
 ) = "ActivePower"
 InfrastructureCoreOpenAPIModels.declared_unit(
     ::Type{TwoTerminalGenericHVDCLine},
-    ::Val{:active_power_flow},
+    ::Val{:active_power_setpoint},
     ::Val{:COMPONENT_BASE},
 ) = "pu"
 InfrastructureCoreOpenAPIModels.declared_quantity(
     ::Type{TwoTerminalGenericHVDCLine},
-    ::Val{:active_power_flow},
+    ::Val{:active_power_setpoint},
     ::Val{:COMPONENT_BASE},
 ) = "ActivePower"
 InfrastructureCoreOpenAPIModels.has_declared_unit(
@@ -6410,34 +6228,6 @@ InfrastructureCoreOpenAPIModels.declared_quantity(
     ::Type{TwoTerminalGenericHVDCLine},
     ::Val{:base_power},
 ) = "ApparentPower"
-InfrastructureCoreOpenAPIModels.has_declared_unit(
-    ::Type{TwoTerminalLCCLine},
-    ::Val{:active_power_flow},
-) = true
-InfrastructureCoreOpenAPIModels.unit_discriminator(
-    ::Type{TwoTerminalLCCLine},
-    ::Val{:active_power_flow},
-) = :power_units
-InfrastructureCoreOpenAPIModels.declared_unit(
-    ::Type{TwoTerminalLCCLine},
-    ::Val{:active_power_flow},
-    ::Val{:NATURAL_UNITS},
-) = "MW"
-InfrastructureCoreOpenAPIModels.declared_quantity(
-    ::Type{TwoTerminalLCCLine},
-    ::Val{:active_power_flow},
-    ::Val{:NATURAL_UNITS},
-) = "ActivePower"
-InfrastructureCoreOpenAPIModels.declared_unit(
-    ::Type{TwoTerminalLCCLine},
-    ::Val{:active_power_flow},
-    ::Val{:COMPONENT_BASE},
-) = "pu"
-InfrastructureCoreOpenAPIModels.declared_quantity(
-    ::Type{TwoTerminalLCCLine},
-    ::Val{:active_power_flow},
-    ::Val{:COMPONENT_BASE},
-) = "ActivePower"
 InfrastructureCoreOpenAPIModels.has_declared_unit(::Type{TwoTerminalLCCLine}, ::Val{:r}) =
     true
 InfrastructureCoreOpenAPIModels.declared_unit(::Type{TwoTerminalLCCLine}, ::Val{:r}) = "ohm"
@@ -6679,18 +6469,6 @@ InfrastructureCoreOpenAPIModels.declared_quantity(
 ) = "Dimensionless"
 InfrastructureCoreOpenAPIModels.has_declared_unit(
     ::Type{TwoTerminalLCCLine},
-    ::Val{:rectifier_delay_angle},
-) = true
-InfrastructureCoreOpenAPIModels.declared_unit(
-    ::Type{TwoTerminalLCCLine},
-    ::Val{:rectifier_delay_angle},
-) = "rad"
-InfrastructureCoreOpenAPIModels.declared_quantity(
-    ::Type{TwoTerminalLCCLine},
-    ::Val{:rectifier_delay_angle},
-) = "Angle"
-InfrastructureCoreOpenAPIModels.has_declared_unit(
-    ::Type{TwoTerminalLCCLine},
     ::Val{:rectifier_capacitor_reactance},
 ) = true
 InfrastructureCoreOpenAPIModels.declared_unit(
@@ -6749,18 +6527,6 @@ InfrastructureCoreOpenAPIModels.declared_quantity(
     ::Type{TwoTerminalLCCLine},
     ::Val{:inverter_tap_step},
 ) = "Dimensionless"
-InfrastructureCoreOpenAPIModels.has_declared_unit(
-    ::Type{TwoTerminalLCCLine},
-    ::Val{:inverter_extinction_angle},
-) = true
-InfrastructureCoreOpenAPIModels.declared_unit(
-    ::Type{TwoTerminalLCCLine},
-    ::Val{:inverter_extinction_angle},
-) = "rad"
-InfrastructureCoreOpenAPIModels.declared_quantity(
-    ::Type{TwoTerminalLCCLine},
-    ::Val{:inverter_extinction_angle},
-) = "Angle"
 InfrastructureCoreOpenAPIModels.has_declared_unit(
     ::Type{TwoTerminalLCCLine},
     ::Val{:inverter_capacitor_reactance},
@@ -6953,34 +6719,6 @@ InfrastructureCoreOpenAPIModels.declared_quantity(
     ::Type{TwoTerminalLCCLine},
     ::Val{:base_power},
 ) = "ApparentPower"
-InfrastructureCoreOpenAPIModels.has_declared_unit(
-    ::Type{TwoTerminalVSCLine},
-    ::Val{:active_power_flow},
-) = true
-InfrastructureCoreOpenAPIModels.unit_discriminator(
-    ::Type{TwoTerminalVSCLine},
-    ::Val{:active_power_flow},
-) = :power_units
-InfrastructureCoreOpenAPIModels.declared_unit(
-    ::Type{TwoTerminalVSCLine},
-    ::Val{:active_power_flow},
-    ::Val{:NATURAL_UNITS},
-) = "MW"
-InfrastructureCoreOpenAPIModels.declared_quantity(
-    ::Type{TwoTerminalVSCLine},
-    ::Val{:active_power_flow},
-    ::Val{:NATURAL_UNITS},
-) = "ActivePower"
-InfrastructureCoreOpenAPIModels.declared_unit(
-    ::Type{TwoTerminalVSCLine},
-    ::Val{:active_power_flow},
-    ::Val{:COMPONENT_BASE},
-) = "pu"
-InfrastructureCoreOpenAPIModels.declared_quantity(
-    ::Type{TwoTerminalVSCLine},
-    ::Val{:active_power_flow},
-    ::Val{:COMPONENT_BASE},
-) = "ActivePower"
 InfrastructureCoreOpenAPIModels.has_declared_unit(
     ::Type{TwoTerminalVSCLine},
     ::Val{:rating},
@@ -7018,42 +6756,30 @@ InfrastructureCoreOpenAPIModels.declared_quantity(
 ) = "Conductance"
 InfrastructureCoreOpenAPIModels.has_declared_unit(
     ::Type{TwoTerminalVSCLine},
-    ::Val{:dc_current},
-) = true
-InfrastructureCoreOpenAPIModels.declared_unit(
-    ::Type{TwoTerminalVSCLine},
-    ::Val{:dc_current},
-) = "kA"
-InfrastructureCoreOpenAPIModels.declared_quantity(
-    ::Type{TwoTerminalVSCLine},
-    ::Val{:dc_current},
-) = "CurrentFlow"
-InfrastructureCoreOpenAPIModels.has_declared_unit(
-    ::Type{TwoTerminalVSCLine},
-    ::Val{:reactive_power_from},
+    ::Val{:reactive_power_setpoint_from},
 ) = true
 InfrastructureCoreOpenAPIModels.unit_discriminator(
     ::Type{TwoTerminalVSCLine},
-    ::Val{:reactive_power_from},
+    ::Val{:reactive_power_setpoint_from},
 ) = :power_units
 InfrastructureCoreOpenAPIModels.declared_unit(
     ::Type{TwoTerminalVSCLine},
-    ::Val{:reactive_power_from},
+    ::Val{:reactive_power_setpoint_from},
     ::Val{:NATURAL_UNITS},
 ) = "MVAr"
 InfrastructureCoreOpenAPIModels.declared_quantity(
     ::Type{TwoTerminalVSCLine},
-    ::Val{:reactive_power_from},
+    ::Val{:reactive_power_setpoint_from},
     ::Val{:NATURAL_UNITS},
 ) = "ReactivePower"
 InfrastructureCoreOpenAPIModels.declared_unit(
     ::Type{TwoTerminalVSCLine},
-    ::Val{:reactive_power_from},
+    ::Val{:reactive_power_setpoint_from},
     ::Val{:COMPONENT_BASE},
 ) = "pu"
 InfrastructureCoreOpenAPIModels.declared_quantity(
     ::Type{TwoTerminalVSCLine},
-    ::Val{:reactive_power_from},
+    ::Val{:reactive_power_setpoint_from},
     ::Val{:COMPONENT_BASE},
 ) = "ReactivePower"
 InfrastructureCoreOpenAPIModels.has_declared_unit(
@@ -7226,30 +6952,30 @@ InfrastructureCoreOpenAPIModels.declared_quantity(
 ) = "VoltagePerPower"
 InfrastructureCoreOpenAPIModels.has_declared_unit(
     ::Type{TwoTerminalVSCLine},
-    ::Val{:reactive_power_to},
+    ::Val{:reactive_power_setpoint_to},
 ) = true
 InfrastructureCoreOpenAPIModels.unit_discriminator(
     ::Type{TwoTerminalVSCLine},
-    ::Val{:reactive_power_to},
+    ::Val{:reactive_power_setpoint_to},
 ) = :power_units
 InfrastructureCoreOpenAPIModels.declared_unit(
     ::Type{TwoTerminalVSCLine},
-    ::Val{:reactive_power_to},
+    ::Val{:reactive_power_setpoint_to},
     ::Val{:NATURAL_UNITS},
 ) = "MVAr"
 InfrastructureCoreOpenAPIModels.declared_quantity(
     ::Type{TwoTerminalVSCLine},
-    ::Val{:reactive_power_to},
+    ::Val{:reactive_power_setpoint_to},
     ::Val{:NATURAL_UNITS},
 ) = "ReactivePower"
 InfrastructureCoreOpenAPIModels.declared_unit(
     ::Type{TwoTerminalVSCLine},
-    ::Val{:reactive_power_to},
+    ::Val{:reactive_power_setpoint_to},
     ::Val{:COMPONENT_BASE},
 ) = "pu"
 InfrastructureCoreOpenAPIModels.declared_quantity(
     ::Type{TwoTerminalVSCLine},
-    ::Val{:reactive_power_to},
+    ::Val{:reactive_power_setpoint_to},
     ::Val{:COMPONENT_BASE},
 ) = "ReactivePower"
 InfrastructureCoreOpenAPIModels.has_declared_unit(

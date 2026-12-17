@@ -40,8 +40,6 @@ line = Line(;
     id = 1,
     name = "line1",
     available = true,
-    active_power_flow = 0.0,
-    reactive_power_flow = 0.0,
     arc = 2,
     r = 0.01,
     x = 0.1,
@@ -72,7 +70,7 @@ basis rather than a document-wide setting:
 
 ```julia
 declared_unit(Line, Val(:base_power))                      # "MVA" — fixed by the type
-declared_unit(line, Val(:active_power_flow))               # "MW"  — follows power_units
+declared_unit(line, Val(:rating))                          # "MVA" — follows power_units
 declared_unit(
     Line(; parameter_units = ImpedanceUnitBasis("COMPONENT_BASE"), ...),
     Val(:r),

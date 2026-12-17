@@ -1,16 +1,5 @@
 # Generated from SiennaSchemas x-unit annotations. Do not edit.
 
-InfrastructureCoreOpenAPIModels.has_declared_unit(::Type{ACBus}, ::Val{:angle}) = true
-InfrastructureCoreOpenAPIModels.declared_unit(::Type{ACBus}, ::Val{:angle}) = "rad"
-InfrastructureCoreOpenAPIModels.declared_quantity(::Type{ACBus}, ::Val{:angle}) = "Angle"
-InfrastructureCoreOpenAPIModels.has_declared_unit(::Type{ACBus}, ::Val{:magnitude}) = true
-InfrastructureCoreOpenAPIModels.declared_unit(::Type{ACBus}, ::Val{:magnitude}) = "pu"
-InfrastructureCoreOpenAPIModels.declared_quantity(
-    ::Type{ACBus},
-    ::Val{:magnitude},
-) = "Voltage"
-InfrastructureCoreOpenAPIModels.has_unit_base(::Type{ACBus}, ::Val{:magnitude}) = true
-InfrastructureCoreOpenAPIModels.unit_base(::Type{ACBus}, ::Val{:magnitude}) = :base_voltage
 InfrastructureCoreOpenAPIModels.has_declared_unit(::Type{ACBus}, ::Val{:voltage_setpoint}) =
     true
 InfrastructureCoreOpenAPIModels.declared_unit(
@@ -144,24 +133,23 @@ InfrastructureCoreOpenAPIModels.declared_quantity(
     ::Type{DCBus},
     ::Val{:base_voltage},
 ) = "Voltage"
-InfrastructureCoreOpenAPIModels.has_declared_unit(::Type{DCBus}, ::Val{:magnitude}) = true
-InfrastructureCoreOpenAPIModels.declared_unit(::Type{DCBus}, ::Val{:magnitude}) = "pu"
-InfrastructureCoreOpenAPIModels.declared_quantity(
-    ::Type{DCBus},
-    ::Val{:magnitude},
-) = "Voltage"
-InfrastructureCoreOpenAPIModels.has_unit_base(::Type{DCBus}, ::Val{:magnitude}) = true
-InfrastructureCoreOpenAPIModels.unit_base(::Type{DCBus}, ::Val{:magnitude}) = :base_voltage
 InfrastructureCoreOpenAPIModels.has_declared_unit(::Type{DCBus}, ::Val{:voltage_limits}) =
     true
-InfrastructureCoreOpenAPIModels.declared_unit(::Type{DCBus}, ::Val{:voltage_limits}) = "pu"
+InfrastructureCoreOpenAPIModels.declared_unit(::Type{DCBus}, ::Val{:voltage_limits}) = "kV"
 InfrastructureCoreOpenAPIModels.declared_quantity(
     ::Type{DCBus},
     ::Val{:voltage_limits},
 ) = "Voltage"
-InfrastructureCoreOpenAPIModels.has_unit_base(::Type{DCBus}, ::Val{:voltage_limits}) = true
-InfrastructureCoreOpenAPIModels.unit_base(::Type{DCBus}, ::Val{:voltage_limits}) =
-    :base_voltage
+InfrastructureCoreOpenAPIModels.has_declared_unit(::Type{DCBus}, ::Val{:voltage_setpoint}) =
+    true
+InfrastructureCoreOpenAPIModels.declared_unit(
+    ::Type{DCBus},
+    ::Val{:voltage_setpoint},
+) = "kV"
+InfrastructureCoreOpenAPIModels.declared_quantity(
+    ::Type{DCBus},
+    ::Val{:voltage_setpoint},
+) = "Voltage"
 InfrastructureCoreOpenAPIModels.has_declared_unit(
     ::Type{EmissionsData},
     ::Val{:start_up_adder},

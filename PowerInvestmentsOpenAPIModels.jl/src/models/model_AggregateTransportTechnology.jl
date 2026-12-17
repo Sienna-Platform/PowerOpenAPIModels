@@ -6,13 +6,13 @@ An aggregated representation of a transmission interchange between two regions. 
   - `id`: ID for individual component.
   - `name`: Name of the component.
   - `available`: Indicator of whether the component is connected and online (`true`) or disconnected, offline, or down (`false`).
-  - `power_systems_type`: Corresponding type to be used in PCM modeling.
+  - `power_systems_type`: Name of the operations component type that corresponds to this technology.
   - `start_region`: Start region for transport technology.
   - `end_region`: End region for transport technology.
   - `capacity_limits`: Allowable capacity for a transmission line. Units: MW.
   - `capital_costs`: Capital and interconnection cost of adding new capacity to the transmission line (capital cost in USD/MW).
   - `line_loss`: Transmission loss for each transport technology. Units: 1.
-  - `unit_size`: Used for integer investment decisions. Represents the rating capacity of individual new lines. Units: MW.
+  - `unit_size`: Represents the rating capacity of individual new lines. Units: MW.
   - `financial_data`: Struct containing relevant financial information for a technology.
 """
 Base.@kwdef struct AggregateTransportTechnology <: APIModel

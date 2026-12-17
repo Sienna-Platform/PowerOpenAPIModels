@@ -5,7 +5,7 @@ Automatic generation control (AGC) for the system or a certain `Area` within the
 
   - `id`: Unique integer identifier for this component.
   - `name`: Name of the component. Components of the same type (e.g., `PowerLoad`) must have unique names, but components of different types (e.g., `PowerLoad` and `ACBus`) can have the same name.
-  - `available`: Indicator of whether the component is connected and online (`true`) or disconnected, offline, or down (`false`). Unavailable components are excluded during simulations.
+  - `available`: Indicator of whether the component is connected and online (`true`) or disconnected, offline, or down (`false`).
   - `bias`: Area frequency bias. Units: MW/Hz.
   - `k_p`: PID Proportional Constant.
   - `k_i`: PID Integral Constant.

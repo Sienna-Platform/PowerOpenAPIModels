@@ -1,7 +1,7 @@
 """
     TimeSeriesFeatures
 
-User-defined key/value tags forming part of a series' identity. A map, matching the backing store's feature-map type (a BTreeMap whose sort order is load-bearing, because the hash of the feature map keys the catalog's uniqueness index). The excluded property names each already name a field of a time series or of the tuple that addresses one: consumers routinely spread a feature map into keyword arguments, where a feature called `name` or `resolution` would shadow the real field and silently change what a query means. The comparison is exact and case-sensitive — `resolution` is reserved, `Resolution` is not.
+User-defined key/value tags forming part of a series' identity. A map, matching the backing store's feature-map type (a BTreeMap whose sort order is load-bearing, because the hash of the feature map keys the catalog's uniqueness index). The excluded property names each already name a field of a time series or of the tuple that addresses one: consumers routinely spread a feature map into keyword arguments, where a feature called `name` or `resolution` would shadow the real field and silently change what a query means. The comparison is exact and case-sensitive — `resolution` is reserved, `Resolution` is not. Numeric feature values use their JSON token spelling to distinguish int from float: integers have neither a fractional part nor an exponent, while floats have a fractional part or an exponent. Tools must preserve this spelling and must not reformat or canonicalize feature values.
 """
 Base.@kwdef struct TimeSeriesFeatures <: APIModel
     additional_properties::Dict{String, TimeSeriesFeatureValue} =

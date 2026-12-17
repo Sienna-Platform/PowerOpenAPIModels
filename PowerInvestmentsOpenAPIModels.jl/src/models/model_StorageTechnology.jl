@@ -7,15 +7,15 @@ Candidate storage technology in a region. Charge capacity, discharge capacity, a
   - `name`: Name of the component.
   - `available`: Indicator of whether the component is connected and online (`true`) or disconnected, offline, or down (`false`).
   - `region`: Location where the component applies. Can be a zone or node.
-  - `power_systems_type`: Corresponding type to be used in PCM modeling.
+  - `power_systems_type`: Name of the operations component type that corresponds to this technology.
   - `min_discharge_fraction`: Minimum discharge as a fraction of total discharge capacity. Units: 1.
   - `prime_mover_type`: Prime mover for generator.
   - `storage_tech`: Storage Technology Type.
   - `capital_costs`: Capital and interconnection cost for investing in a storage technology's charge, discharge, and energy capacity (charge and discharge in USD/MW, energy in USD/MWh).
   - `operation_costs`: Fixed and variable O&M costs for a storage technology. Units: USD/MWh.
-  - `unit_size_discharge`: Used for discrete investment decisions. Size of each unit of discharging capacity being built. Units: MW.
-  - `unit_size_charge`: Used for discrete investment decisions. Unit size of charging capacity. Units: MW.
-  - `unit_size_energy`: Used for discrete investment decisions. Size of each unit of energy capacity being built. Units: MWh.
+  - `unit_size_discharge`: Size of each unit of discharging capacity being built. Units: MW.
+  - `unit_size_charge`: Unit size of charging capacity. Units: MW.
+  - `unit_size_energy`: Size of each unit of energy capacity being built. Units: MWh.
   - `capacity_limits_charge`: Allowable installed power capacity for charging of a storage technology, given either as a single bound applied to all capacity or as a mapping from a float key (stringified) to the bound that applies at that key. Units: MW.
   - `capacity_limits_discharge`: Allowable installed power capacity for discharging of a storage technology, given either as a single bound applied to all capacity or as a mapping from a float key (stringified) to the bound that applies at that key. Units: MW.
   - `capacity_limits_energy`: Allowable installed energy capacity for a storage technology, given either as a single bound applied to all capacity or as a mapping from a float key (stringified) to the bound that applies at that key. Units: MWh.
