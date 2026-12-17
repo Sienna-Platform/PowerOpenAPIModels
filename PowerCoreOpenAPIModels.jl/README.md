@@ -67,8 +67,8 @@ a unit that depends on the record's own basis resolves from the instance:
 
 ```julia
 declared_unit(ACBus, Val(:base_voltage))    # "kV"
-declared_quantity(ACBus, Val(:angle))       # "Angle"
-unit_base(ACBus, Val(:magnitude))           # :base_voltage — the field the pu value is on
+declared_quantity(ACBus, Val(:base_voltage)) # "Voltage"
+unit_base(ACBus, Val(:voltage_setpoint))    # :base_voltage — the field the pu value is on
 conversion_factor("Angle", "deg")           # 0.017453292519943295
 ```
 

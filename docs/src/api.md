@@ -180,7 +180,7 @@ in the component's own `base_power` and travels as `COMPONENT_BASE`.
 **Per-unit** — the value needs a base, and `unit_base` names the sibling field holding it:
 
 ```@example api
-unit_base(ACBus, Val(:magnitude))
+unit_base(ACBus, Val(:voltage_setpoint))
 ```
 
 Unannotated fields fall through to a generic `false`, so a caller can ask about any field:

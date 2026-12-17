@@ -1,33 +1,29 @@
 {
-  "schema_version": "0.6.0",
   "combined_cycle_associations": [],
   "components": {
     "ACBus": [
       {
-        "angle": 0.0,
         "area": 2,
         "available": true,
         "base_voltage": 138.0,
         "bustype": "REF",
         "id": 3,
         "load_zone": 1,
-        "magnitude": 1.0,
         "name": "BUS 101",
         "number": 101,
         "voltage_limits": {
           "max": 1.1,
           "min": 0.9
-        }
+        },
+        "voltage_setpoint": 1.0
       },
       {
-        "angle": -0.005340707511102648,
         "area": 2,
         "available": true,
         "base_voltage": 138.0,
         "bustype": "PQ",
         "id": 4,
         "load_zone": 1,
-        "magnitude": 0.99896,
         "name": "BUS 102",
         "number": 102,
         "voltage_limits": {
@@ -36,14 +32,12 @@
         }
       },
       {
-        "angle": -0.03134262270731417,
         "area": 2,
         "available": true,
         "base_voltage": 138.0,
         "bustype": "PQ",
         "id": 5,
         "load_zone": 1,
-        "magnitude": 1.00307,
         "name": "BUS 103",
         "number": 103,
         "voltage_limits": {
@@ -52,14 +46,12 @@
         }
       },
       {
-        "angle": -0.05023581186015279,
         "area": 2,
         "available": true,
         "base_voltage": 138.0,
         "bustype": "PQ",
         "id": 6,
         "load_zone": 1,
-        "magnitude": 0.99365,
         "name": "BUS 104",
         "number": 104,
         "voltage_limits": {
@@ -68,14 +60,12 @@
         }
       },
       {
-        "angle": -0.05023581186015279,
         "area": 2,
         "available": true,
         "base_voltage": 138.0,
         "bustype": "PQ",
         "id": 7,
         "load_zone": 1,
-        "magnitude": 0.99365,
         "name": "BUS 105",
         "number": 105,
         "voltage_limits": {
@@ -84,14 +74,12 @@
         }
       },
       {
-        "angle": -0.05077162794051504,
         "area": 2,
         "available": true,
         "base_voltage": 230.0,
         "bustype": "PQ",
         "id": 8,
         "load_zone": 1,
-        "magnitude": 0.99394,
         "name": "BUS 106",
         "number": 106,
         "voltage_limits": {
@@ -100,14 +88,12 @@
         }
       },
       {
-        "angle": -0.049874528704989964,
         "area": 2,
         "available": true,
         "base_voltage": 65.0,
         "bustype": "PQ",
         "id": 9,
         "load_zone": 1,
-        "magnitude": 0.99476,
         "name": "BUS 107",
         "number": 107,
         "voltage_limits": {
@@ -116,30 +102,27 @@
         }
       },
       {
-        "angle": 0.20523850272976918,
         "area": 2,
         "available": true,
         "base_voltage": 65.0,
         "bustype": "REF",
         "id": 10,
         "load_zone": 1,
-        "magnitude": 1.0,
         "name": "BUS 108",
         "number": 108,
         "voltage_limits": {
           "max": 1.1,
           "min": 0.9
-        }
+        },
+        "voltage_setpoint": 1.0
       },
       {
-        "angle": -0.05096885014599041,
         "area": 2,
         "available": true,
         "base_voltage": 500.0,
         "bustype": "PQ",
         "id": 11,
         "load_zone": 1,
-        "magnitude": 0.99627,
         "name": "BUS 109",
         "number": 109,
         "voltage_limits": {
@@ -148,30 +131,27 @@
         }
       },
       {
-        "angle": -0.05223072319518231,
         "area": 2,
         "available": true,
         "base_voltage": 230.0,
         "bustype": "PV",
         "id": 12,
         "load_zone": 1,
-        "magnitude": 1.0,
         "name": "BUS 110",
         "number": 110,
         "voltage_limits": {
           "max": 1.1,
           "min": 0.9
-        }
+        },
+        "voltage_setpoint": 1.0
       },
       {
-        "angle": -0.05307197189464357,
         "area": 2,
         "available": true,
         "base_voltage": 230.0,
         "bustype": "PQ",
         "id": 13,
         "load_zone": 1,
-        "magnitude": 0.98996,
         "name": "BUS 111",
         "number": 111,
         "voltage_limits": {
@@ -180,14 +160,12 @@
         }
       },
       {
-        "angle": -0.05405633759276837,
         "area": 2,
         "available": true,
         "base_voltage": 230.0,
         "bustype": "PQ",
         "id": 14,
         "load_zone": 1,
-        "magnitude": 0.99941,
         "name": "BUS 112",
         "number": 112,
         "voltage_limits": {
@@ -196,14 +174,12 @@
         }
       },
       {
-        "angle": -0.05405633759276837,
         "area": 2,
         "available": true,
         "base_voltage": 230.0,
         "bustype": "PQ",
         "id": 15,
         "load_zone": 1,
-        "magnitude": 0.99941,
         "name": "BUS 113",
         "number": 113,
         "voltage_limits": {
@@ -212,14 +188,12 @@
         }
       },
       {
-        "angle": -0.054241342493479776,
         "area": 2,
         "available": true,
         "base_voltage": 500.0,
         "bustype": "PQ",
         "id": 16,
         "load_zone": 1,
-        "magnitude": 0.99959,
         "name": "BUS 114",
         "number": 114,
         "voltage_limits": {
@@ -228,14 +202,12 @@
         }
       },
       {
-        "angle": -0.053845152753277066,
         "area": 2,
         "available": true,
         "base_voltage": 500.0,
         "bustype": "PQ",
         "id": 17,
         "load_zone": 1,
-        "magnitude": 0.99965,
         "name": "BUS 200",
         "number": 200,
         "voltage_limits": {
@@ -244,14 +216,12 @@
         }
       },
       {
-        "angle": -0.054188982615919944,
         "area": 2,
         "available": true,
         "base_voltage": 500.0,
         "bustype": "PQ",
         "id": 18,
         "load_zone": 1,
-        "magnitude": 0.9992,
         "name": "BUS 201",
         "number": 201,
         "voltage_limits": {
@@ -260,14 +230,12 @@
         }
       },
       {
-        "angle": -0.05498136209632537,
         "area": 2,
         "available": true,
         "base_voltage": 500.0,
         "bustype": "PQ",
         "id": 19,
         "load_zone": 1,
-        "magnitude": 0.99912,
         "name": "BUS 301",
         "number": 301,
         "voltage_limits": {
@@ -276,14 +244,12 @@
         }
       },
       {
-        "angle": -0.0519863770999031,
         "area": 2,
         "available": true,
         "base_voltage": 500.0,
         "bustype": "PQ",
         "id": 20,
         "load_zone": 1,
-        "magnitude": 0.99889,
         "name": "BUS 401",
         "number": 401,
         "voltage_limits": {
@@ -292,14 +258,12 @@
         }
       },
       {
-        "angle": -0.05406157358052436,
         "area": 2,
         "available": true,
         "base_voltage": 500.0,
         "bustype": "PQ",
         "id": 21,
         "load_zone": 1,
-        "magnitude": 0.99894,
         "name": "BUS 501",
         "number": 501,
         "voltage_limits": {
@@ -308,14 +272,12 @@
         }
       },
       {
-        "angle": -0.05113640175418186,
         "area": 2,
         "available": true,
         "base_voltage": 500.0,
         "bustype": "PQ",
         "id": 22,
         "load_zone": 1,
-        "magnitude": 0.99662,
         "name": "BUS 601",
         "number": 601,
         "voltage_limits": {
@@ -324,14 +286,12 @@
         }
       },
       {
-        "angle": -0.05035973023704439,
         "area": 2,
         "available": true,
         "base_voltage": 1.0,
         "bustype": "PQ",
         "id": 23,
         "load_zone": 1,
-        "magnitude": 0.99489,
         "name": "starbus_109_104_107_1",
         "number": 1001,
         "voltage_limits": {
@@ -340,14 +300,12 @@
         }
       },
       {
-        "angle": -0.05350830420764215,
         "area": 2,
         "available": true,
         "base_voltage": 1.0,
         "bustype": "PQ",
         "id": 24,
         "load_zone": 1,
-        "magnitude": 0.99967,
         "name": "starbus_113_110_114_1",
         "number": 1002,
         "voltage_limits": {
@@ -523,7 +481,6 @@
     ],
     "DiscreteControlledACBranch": [
       {
-        "active_power_flow": 0.0,
         "arc": 107,
         "available": true,
         "base_power": 100.0,
@@ -534,11 +491,9 @@
         "power_units": "COMPONENT_BASE",
         "r": -0.0,
         "rating": 0.0,
-        "reactive_power_flow": 0.0,
         "x": 0.0001
       },
       {
-        "active_power_flow": 0.0,
         "arc": 109,
         "available": true,
         "base_power": 100.0,
@@ -549,7 +504,6 @@
         "power_units": "COMPONENT_BASE",
         "r": -0.0,
         "rating": 0.0,
-        "reactive_power_flow": 0.0,
         "x": 0.0001
       }
     ],
@@ -563,7 +517,6 @@
         "max_shunt_current": 99.99,
         "name": "108_FACTS      1",
         "power_units": "COMPONENT_BASE",
-        "reactive_power_required": 0.0,
         "regulated_bus_number": 0,
         "voltage_setpoint": 1.0,
         "voltage_setpoint_units": "COMPONENT_BASE"
@@ -621,7 +574,6 @@
     ],
     "Line": [
       {
-        "active_power_flow": 0.0,
         "angle_limits": {
           "max": 1.0472,
           "min": -1.0472
@@ -639,11 +591,9 @@
         "power_units": "COMPONENT_BASE",
         "r": 0.000125,
         "rating": 7558.826105567585,
-        "reactive_power_flow": 0.0,
         "x": 0.0001
       },
       {
-        "active_power_flow": 0.0,
         "angle_limits": {
           "max": 1.0472,
           "min": -1.0472
@@ -661,11 +611,9 @@
         "power_units": "COMPONENT_BASE",
         "r": 0.0025,
         "rating": 483.614289632185,
-        "reactive_power_flow": 0.0,
         "x": 0.0001
       },
       {
-        "active_power_flow": 0.0,
         "angle_limits": {
           "max": 1.0472,
           "min": -1.0472
@@ -683,11 +631,9 @@
         "power_units": "COMPONENT_BASE",
         "r": 0.00128,
         "rating": 147.55207231536653,
-        "reactive_power_flow": 0.0,
         "x": 0.0081
       },
       {
-        "active_power_flow": 0.0,
         "angle_limits": {
           "max": 1.0472,
           "min": -1.0472
@@ -705,11 +651,9 @@
         "power_units": "COMPONENT_BASE",
         "r": 0.0034,
         "rating": 227.1729530084371,
-        "reactive_power_flow": 0.0,
         "x": 0.0041
       },
       {
-        "active_power_flow": 0.0,
         "angle_limits": {
           "max": 1.0472,
           "min": -1.0472
@@ -727,11 +671,9 @@
         "power_units": "COMPONENT_BASE",
         "r": 0.00188,
         "rating": 554.9994032513398,
-        "reactive_power_flow": 0.0,
         "x": 0.001104
       },
       {
-        "active_power_flow": 0.0,
         "angle_limits": {
           "max": 1.0472,
           "min": -1.0472
@@ -749,11 +691,9 @@
         "power_units": "COMPONENT_BASE",
         "r": 0.00745,
         "rating": 149.59408636384828,
-        "reactive_power_flow": 0.0,
         "x": 0.00315
       },
       {
-        "active_power_flow": 0.0,
         "angle_limits": {
           "max": 1.0472,
           "min": -1.0472
@@ -771,11 +711,9 @@
         "power_units": "COMPONENT_BASE",
         "r": 0.00134,
         "rating": 898.4723824683383,
-        "reactive_power_flow": 0.0,
         "x": 0.0001345
       },
       {
-        "active_power_flow": 0.0,
         "angle_limits": {
           "max": 1.0472,
           "min": -1.0472
@@ -793,11 +731,9 @@
         "power_units": "COMPONENT_BASE",
         "r": 0.0125,
         "rating": 81.23567379649153,
-        "reactive_power_flow": 0.0,
         "x": 0.0081
       },
       {
-        "active_power_flow": 0.0,
         "angle_limits": {
           "max": 1.0472,
           "min": -1.0472
@@ -815,11 +751,9 @@
         "power_units": "COMPONENT_BASE",
         "r": 0.001456,
         "rating": 278.1068707969224,
-        "reactive_power_flow": 0.0,
         "x": 0.0041
       },
       {
-        "active_power_flow": 0.0,
         "angle_limits": {
           "max": 1.0472,
           "min": -1.0472
@@ -837,11 +771,9 @@
         "power_units": "COMPONENT_BASE",
         "r": 0.00798,
         "rating": 23.851084994058134,
-        "reactive_power_flow": 0.0,
         "x": 0.0501
       },
       {
-        "active_power_flow": 0.0,
         "angle_limits": {
           "max": 1.0472,
           "min": -1.0472
@@ -859,11 +791,9 @@
         "power_units": "COMPONENT_BASE",
         "r": 0.00123,
         "rating": 167.9216994937519,
-        "reactive_power_flow": 0.0,
         "x": 0.0071
       },
       {
-        "active_power_flow": 0.0,
         "angle_limits": {
           "max": 1.0472,
           "min": -1.0472
@@ -881,11 +811,9 @@
         "power_units": "COMPONENT_BASE",
         "r": 0.0753,
         "rating": 16.045324162937217,
-        "reactive_power_flow": 0.0,
         "x": 0.0041
       },
       {
-        "active_power_flow": 0.0,
         "angle_limits": {
           "max": 1.0472,
           "min": -1.0472
@@ -903,11 +831,9 @@
         "power_units": "COMPONENT_BASE",
         "r": 0.00188,
         "rating": 429.29491072673903,
-        "reactive_power_flow": 0.0,
         "x": 0.0021
       },
       {
-        "active_power_flow": 0.0,
         "angle_limits": {
           "max": 1.0472,
           "min": -1.0472
@@ -925,11 +851,9 @@
         "power_units": "COMPONENT_BASE",
         "r": 0.00356,
         "rating": 49.668601297803704,
-        "reactive_power_flow": 0.0,
         "x": 0.0241
       },
       {
-        "active_power_flow": 0.0,
         "angle_limits": {
           "max": 1.0472,
           "min": -1.0472
@@ -947,11 +871,9 @@
         "power_units": "COMPONENT_BASE",
         "r": 0.00124,
         "rating": 972.6507607563623,
-        "reactive_power_flow": 0.0,
         "x": 0.0001
       },
       {
-        "active_power_flow": 0.0,
         "angle_limits": {
           "max": 1.0472,
           "min": -1.0472
@@ -969,11 +891,9 @@
         "power_units": "COMPONENT_BASE",
         "r": 0.006443,
         "rating": 147.2525559274442,
-        "reactive_power_flow": 0.0,
         "x": 0.0051
       },
       {
-        "active_power_flow": 0.0,
         "angle_limits": {
           "max": 1.0472,
           "min": -1.0472
@@ -991,11 +911,9 @@
         "power_units": "COMPONENT_BASE",
         "r": 0.0023,
         "rating": 59.8088454692927,
-        "reactive_power_flow": 0.0,
         "x": 0.0201
       },
       {
-        "active_power_flow": 0.0,
         "angle_limits": {
           "max": 1.0472,
           "min": -1.0472
@@ -1013,11 +931,9 @@
         "power_units": "COMPONENT_BASE",
         "r": 0.00453,
         "rating": 220.43484147121978,
-        "reactive_power_flow": 0.0,
         "x": 0.0031
       },
       {
-        "active_power_flow": 0.0,
         "angle_limits": {
           "max": 1.0472,
           "min": -1.0472
@@ -1035,11 +951,9 @@
         "power_units": "COMPONENT_BASE",
         "r": 0.005343,
         "rating": 207.86940040991468,
-        "reactive_power_flow": 0.0,
         "x": 0.00231
       },
       {
-        "active_power_flow": 0.0,
         "angle_limits": {
           "max": 1.0472,
           "min": -1.0472
@@ -1057,7 +971,6 @@
         "power_units": "COMPONENT_BASE",
         "r": 0.0523,
         "rating": 22.984544086538627,
-        "reactive_power_flow": 0.0,
         "x": 0.00601
       }
     ],
@@ -1354,10 +1267,7 @@
             "real": 0.0
           }
         ],
-        "voltage_limits": {
-          "max": 1.0,
-          "min": 1.0
-        },
+        "admittance_setting": 50.0,
         "admittance_units": "COMPONENT_MVAR",
         "available": true,
         "bus": 3,
@@ -1371,7 +1281,10 @@
           5
         ],
         "regulated_bus_number": 0,
-        "solved_admittance": 50.0
+        "voltage_limits": {
+          "max": 1.0,
+          "min": 1.0
+        }
       },
       {
         "Y_increase": [
@@ -1380,10 +1293,7 @@
             "real": 0.0
           }
         ],
-        "voltage_limits": {
-          "max": 1.0,
-          "min": 1.0
-        },
+        "admittance_setting": 10.0,
         "admittance_units": "COMPONENT_MVAR",
         "available": true,
         "bus": 15,
@@ -1397,16 +1307,19 @@
           2
         ],
         "regulated_bus_number": 0,
-        "solved_admittance": 10.0
+        "voltage_limits": {
+          "max": 1.0,
+          "min": 1.0
+        }
       }
     ],
     "ThermalStandard": [
       {
-        "active_power": 20.88167,
         "active_power_limits": {
           "max": 99.99,
           "min": -99.99
         },
+        "active_power_setpoint": 20.88167,
         "available": true,
         "base_power": 100.0,
         "bus": 3,
@@ -1447,19 +1360,19 @@
           "up": 99.99
         },
         "rating": 141.40721410168578,
-        "reactive_power": -24.46801,
         "reactive_power_limits": {
           "max": 99.99,
           "min": -99.99
         },
+        "reactive_power_setpoint": -24.46801,
         "status": "ONLINE"
       },
       {
-        "active_power": 10.89478,
         "active_power_limits": {
           "max": 99.99,
           "min": -99.99
         },
+        "active_power_setpoint": 10.89478,
         "available": true,
         "base_power": 100.0,
         "bus": 3,
@@ -1500,19 +1413,19 @@
           "up": 99.99
         },
         "rating": 141.40721410168578,
-        "reactive_power": -12.765920000000001,
         "reactive_power_limits": {
           "max": 99.99,
           "min": -99.99
         },
+        "reactive_power_setpoint": -12.765920000000001,
         "status": "ONLINE"
       },
       {
-        "active_power": 3.0,
         "active_power_limits": {
           "max": 99.99,
           "min": -99.99
         },
+        "active_power_setpoint": 3.0,
         "available": true,
         "base_power": 100.0,
         "bus": 4,
@@ -1553,19 +1466,19 @@
           "up": 99.99
         },
         "rating": 141.40721410168578,
-        "reactive_power": -0.5,
         "reactive_power_limits": {
           "max": 99.99,
           "min": -99.99
         },
+        "reactive_power_setpoint": -0.5,
         "status": "ONLINE"
       },
       {
-        "active_power": 2.0,
         "active_power_limits": {
           "max": 99.99,
           "min": -99.99
         },
+        "active_power_setpoint": 2.0,
         "available": true,
         "base_power": 100.0,
         "bus": 8,
@@ -1606,19 +1519,19 @@
           "up": 99.99
         },
         "rating": 141.40721410168578,
-        "reactive_power": -0.5,
         "reactive_power_limits": {
           "max": 99.99,
           "min": -99.99
         },
+        "reactive_power_setpoint": -0.5,
         "status": "ONLINE"
       },
       {
-        "active_power": 5.002730000000001,
         "active_power_limits": {
           "max": 99.99,
           "min": -99.99
         },
+        "active_power_setpoint": 5.002730000000001,
         "available": true,
         "base_power": 100.0,
         "bus": 10,
@@ -1659,19 +1572,19 @@
           "up": 99.99
         },
         "rating": 141.40721410168578,
-        "reactive_power": -0.04997,
         "reactive_power_limits": {
           "max": 99.99,
           "min": -99.99
         },
+        "reactive_power_setpoint": -0.04997,
         "status": "ONLINE"
       },
       {
-        "active_power": 3.0,
         "active_power_limits": {
           "max": 99.99,
           "min": -99.99
         },
+        "active_power_setpoint": 3.0,
         "available": true,
         "base_power": 100.0,
         "bus": 12,
@@ -1712,19 +1625,19 @@
           "up": 99.99
         },
         "rating": 141.40721410168578,
-        "reactive_power": 27.08623,
         "reactive_power_limits": {
           "max": 99.99,
           "min": -99.99
         },
+        "reactive_power_setpoint": 27.08623,
         "status": "ONLINE"
       },
       {
-        "active_power": 0.9,
         "active_power_limits": {
           "max": 99.99,
           "min": -99.99
         },
+        "active_power_setpoint": 0.9,
         "available": true,
         "base_power": 100.0,
         "bus": 13,
@@ -1765,11 +1678,11 @@
           "up": 99.99
         },
         "rating": 141.40721410168578,
-        "reactive_power": 7.84759,
         "reactive_power_limits": {
           "max": 99.99,
           "min": -99.99
         },
+        "reactive_power_setpoint": 7.84759,
         "status": "ONLINE"
       }
     ],
@@ -1823,17 +1736,12 @@
     ],
     "TransformerCircuit": [
       {
-        "active_power_flow": 0.0,
         "alpha": 0.0,
         "arc": 84,
         "available": true,
         "base_power": 100.0,
         "base_voltage_primary": 500.0,
         "base_voltage_secondary": 138.0,
-        "tap_ratio_limits": {
-          "max": 1.1,
-          "min": 0.9
-        },
         "control_objective": "FIXED",
         "controlled_voltage_limits": {
           "max": 1.1,
@@ -1845,23 +1753,21 @@
         "power_units": "COMPONENT_BASE",
         "r": 0.0,
         "rating": 12100.025660774989,
-        "reactive_power_flow": 0.0,
         "regulated_bus_number": 0,
         "tap": 1.0,
+        "tap_ratio_limits": {
+          "max": 1.1,
+          "min": 0.9
+        },
         "x": 0.0001
       },
       {
-        "active_power_flow": 0.0,
         "alpha": 0.0,
         "arc": 87,
         "available": true,
         "base_power": 100.0,
         "base_voltage_primary": 230.0,
         "base_voltage_secondary": 138.0,
-        "tap_ratio_limits": {
-          "max": 1.1,
-          "min": 0.9
-        },
         "control_objective": "FIXED",
         "controlled_voltage_limits": {
           "max": 1.1,
@@ -1873,23 +1779,21 @@
         "power_units": "COMPONENT_BASE",
         "r": 0.0,
         "rating": 12100.025660774989,
-        "reactive_power_flow": 0.0,
         "regulated_bus_number": 0,
         "tap": 1.0,
+        "tap_ratio_limits": {
+          "max": 1.1,
+          "min": 0.9
+        },
         "x": 0.0001
       },
       {
-        "active_power_flow": 0.0,
         "alpha": 0.0,
         "arc": 90,
         "available": true,
         "base_power": 100.0,
         "base_voltage_primary": 230.0,
         "base_voltage_secondary": 500.0,
-        "tap_ratio_limits": {
-          "max": 1.1,
-          "min": 0.9
-        },
         "control_objective": "FIXED",
         "controlled_voltage_limits": {
           "max": 1.1,
@@ -1901,23 +1805,21 @@
         "power_units": "COMPONENT_BASE",
         "r": 0.0,
         "rating": 12100.025660774989,
-        "reactive_power_flow": 0.0,
         "regulated_bus_number": 0,
         "tap": 1.0,
+        "tap_ratio_limits": {
+          "max": 1.1,
+          "min": 0.9
+        },
         "x": 0.0001
       },
       {
-        "active_power_flow": 0.0,
         "alpha": 0.0,
         "arc": 93,
         "available": true,
         "base_power": 100.0,
         "base_voltage_primary": 500.0,
         "base_voltage_secondary": 500.0,
-        "tap_ratio_limits": {
-          "max": 1.1,
-          "min": 0.9
-        },
         "control_objective": "FIXED",
         "controlled_voltage_limits": {
           "max": 1.1,
@@ -1929,23 +1831,21 @@
         "power_units": "COMPONENT_BASE",
         "r": 0.0,
         "rating": 10000.0,
-        "reactive_power_flow": 0.0,
         "regulated_bus_number": 0,
         "tap": 1.0,
+        "tap_ratio_limits": {
+          "max": 1.1,
+          "min": 0.9
+        },
         "x": 0.0001
       },
       {
-        "active_power_flow": 0.0,
         "alpha": 0.0,
         "arc": 95,
         "available": true,
         "base_power": 100.0,
         "base_voltage_primary": 138.0,
         "base_voltage_secondary": 138.0,
-        "tap_ratio_limits": {
-          "max": 1.1,
-          "min": 0.9
-        },
         "control_objective": "FIXED",
         "controlled_voltage_limits": {
           "max": 1.1,
@@ -1957,23 +1857,21 @@
         "power_units": "COMPONENT_BASE",
         "r": 0.0,
         "rating": 10000.0,
-        "reactive_power_flow": 0.0,
         "regulated_bus_number": 0,
         "tap": 1.0,
+        "tap_ratio_limits": {
+          "max": 1.1,
+          "min": 0.9
+        },
         "x": 0.0001
       },
       {
-        "active_power_flow": 0.0,
         "alpha": 0.0,
         "arc": 97,
         "available": true,
         "base_power": 100.0,
         "base_voltage_primary": 65.0,
         "base_voltage_secondary": 65.0,
-        "tap_ratio_limits": {
-          "max": 1.1,
-          "min": 0.9
-        },
         "control_objective": "FIXED",
         "controlled_voltage_limits": {
           "max": 1.1,
@@ -1985,23 +1883,21 @@
         "power_units": "COMPONENT_BASE",
         "r": 0.0,
         "rating": 10000.0,
-        "reactive_power_flow": 0.0,
         "regulated_bus_number": 0,
         "tap": 1.0,
+        "tap_ratio_limits": {
+          "max": 1.1,
+          "min": 0.9
+        },
         "x": 0.0001
       },
       {
-        "active_power_flow": 0.0,
         "alpha": 0.0,
         "arc": 100,
         "available": true,
         "base_power": 100.0,
         "base_voltage_primary": 230.0,
         "base_voltage_secondary": 230.0,
-        "tap_ratio_limits": {
-          "max": 1.1,
-          "min": 0.9
-        },
         "control_objective": "FIXED",
         "controlled_voltage_limits": {
           "max": 1.1,
@@ -2013,23 +1909,21 @@
         "power_units": "COMPONENT_BASE",
         "r": 0.0,
         "rating": 10000.0,
-        "reactive_power_flow": 0.0,
         "regulated_bus_number": 0,
         "tap": 1.0,
+        "tap_ratio_limits": {
+          "max": 1.1,
+          "min": 0.9
+        },
         "x": 0.0001
       },
       {
-        "active_power_flow": 0.0,
         "alpha": 0.0,
         "arc": 102,
         "available": true,
         "base_power": 100.0,
         "base_voltage_primary": 230.0,
         "base_voltage_secondary": 230.0,
-        "tap_ratio_limits": {
-          "max": 1.1,
-          "min": 0.9
-        },
         "control_objective": "FIXED",
         "controlled_voltage_limits": {
           "max": 1.1,
@@ -2041,23 +1935,21 @@
         "power_units": "COMPONENT_BASE",
         "r": 0.0,
         "rating": 10000.0,
-        "reactive_power_flow": 0.0,
         "regulated_bus_number": 0,
         "tap": 1.0,
+        "tap_ratio_limits": {
+          "max": 1.1,
+          "min": 0.9
+        },
         "x": 0.0001
       },
       {
-        "active_power_flow": 0.0,
         "alpha": 0.0,
         "arc": 104,
         "available": true,
         "base_power": 100.0,
         "base_voltage_primary": 500.0,
         "base_voltage_secondary": 500.0,
-        "tap_ratio_limits": {
-          "max": 1.1,
-          "min": 0.9
-        },
         "control_objective": "FIXED",
         "controlled_voltage_limits": {
           "max": 1.1,
@@ -2069,24 +1961,26 @@
         "power_units": "COMPONENT_BASE",
         "r": 0.0,
         "rating": 10000.0,
-        "reactive_power_flow": 0.0,
         "regulated_bus_number": 0,
         "tap": 1.0,
+        "tap_ratio_limits": {
+          "max": 1.1,
+          "min": 0.9
+        },
         "x": 0.0001
       }
     ],
     "TwoTerminalLCCLine": [
       {
-        "active_power_flow": 5.0,
         "arc": 111,
         "available": true,
         "base_power": 100.0,
         "compounding_resistance": 0.0,
+        "control_mode": "POWER",
         "id": 112,
         "inverter_base_voltage": 230.0,
         "inverter_bridges": 0,
         "inverter_capacitor_reactance": 0.0,
-        "inverter_extinction_angle": 0.08726646259971647,
         "inverter_extinction_angle_limits": {
           "max": 1.5707963267948966,
           "min": 0.08726646259971647
@@ -2113,13 +2007,13 @@
         },
         "min_compounding_voltage": 0.0,
         "name": "BUS 111-BUS 104-i_LINE       1",
-        "control_mode": "POWER",
+        "power_transfer_setpoint": 5.0,
         "power_units": "COMPONENT_BASE",
         "r": 2000.0,
+        "rating": 5.0,
         "rectifier_base_voltage": 230.0,
         "rectifier_bridges": 0,
         "rectifier_capacitor_reactance": 0.0,
-        "rectifier_delay_angle": 0.08726646259971647,
         "rectifier_delay_angle_limits": {
           "max": 1.5707963267948966,
           "min": 0.08726646259971647
@@ -2134,9 +2028,7 @@
         "rectifier_transformer_ratio": 1.0,
         "rectifier_xc": 0.0003364839319470699,
         "scheduled_dc_voltage": 1.0,
-        "switch_mode_voltage": 0.0,
-        "power_transfer_setpoint": 5.0,
-        "rating": 5.0
+        "switch_mode_voltage": 0.0
       }
     ],
     "TwoWindingTransformer": [
@@ -2574,6 +2466,7 @@
     }
   },
   "plant_associations": [],
+  "schema_version": "0.6.0",
   "service_associations": [],
   "supplemental_attribute_associations": [
     {
@@ -2634,6 +2527,7 @@
   "supplemental_attributes": [
     {
       "id": 120,
+      "table_number": 4,
       "tap_ratio_correction_curve": {
         "function_type": "PIECEWISE_LINEAR",
         "points": [
@@ -2659,7 +2553,6 @@
           }
         ]
       },
-      "table_number": 4,
       "transformer_control_mode": "TAP_RATIO",
       "transformer_winding": "TR2W_WINDING"
     },
@@ -2735,6 +2628,7 @@
     },
     {
       "id": 123,
+      "table_number": 1,
       "tap_ratio_correction_curve": {
         "function_type": "PIECEWISE_LINEAR",
         "points": [
@@ -2756,7 +2650,6 @@
           }
         ]
       },
-      "table_number": 1,
       "transformer_control_mode": "TAP_RATIO",
       "transformer_winding": "PRIMARY_WINDING"
     },
@@ -2817,6 +2710,7 @@
     },
     {
       "id": 125,
+      "table_number": 4,
       "tap_ratio_correction_curve": {
         "function_type": "PIECEWISE_LINEAR",
         "points": [
@@ -2842,7 +2736,6 @@
           }
         ]
       },
-      "table_number": 4,
       "transformer_control_mode": "TAP_RATIO",
       "transformer_winding": "TERTIARY_WINDING"
     },
