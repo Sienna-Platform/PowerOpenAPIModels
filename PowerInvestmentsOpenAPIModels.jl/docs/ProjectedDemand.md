@@ -8,7 +8,7 @@ Name | Type | Description | Notes
 **`id`** | **`Int64`** | ID for individual component. | [required]
 **`name`** | **`String`** | Name of the component. | [required]
 **`available`** | **`Union{Absent,Bool,Nothing}`** | Indicator of whether the component is connected and online (`true`) or disconnected, offline, or down (`false`). | [optional]
-**`power_systems_type`** | **`String`** | Corresponding type to be used in PCM modeling. | [required]
+**`power_systems_type`** | **`String`** | Name of the operations component type that corresponds to this technology. | [required]
 **`region`** | **`Union{Absent,Nothing,Vector{Int64}}`** | Location where the component applies. Can be a zone or node. | [optional]
 **`peak_demand_mw`** | **`Union{Absent,Float64,Nothing}`** | Peak demand. Demands with existing loads in the base system derive their peak demand from those loads, not from this value. Units: MW. | [optional]
 **`construction_year`** | **`Union{Absent,Int64,Nothing}`** | The year in which a new demand starts. Should only be used for new demands. | [optional]

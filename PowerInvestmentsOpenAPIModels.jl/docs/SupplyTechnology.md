@@ -20,7 +20,7 @@ Name | Type | Description | Notes
 **`capacity_limits`** | **`Union{Absent,Nothing,SupplyTechnologyCapacityLimits}`** | Minimum and maximum allowable installed capacity for a technology, given either as a single bound applied to all capacity or as a mapping from a float key (stringified) to the bound that applies at that key. Units: MW. | [optional]
 **`outage_factor`** | **`Union{Absent,Nothing,OutageFactors}`** | Planned and forced outage factors for a technology, each a fraction of total availability (the fraction of hours in a year the technology is unavailable). | [optional]
 **`min_generation_fraction`** | **`Union{Absent,Float64,Nothing}`** | Minimum generation as a fraction of total capacity. Units: 1. | [optional]
-**`ramp_limits`** | **`Union{Absent,Nothing,UpDown}`** | Maximum decrease and increase in output between operation periods. Units: MW/min. | [optional]
+**`ramp_limits`** | **`Union{Absent,Nothing,UpDown}`** | Maximum increase and decrease in output per minute, as fractions of installed capacity. Units: pu/min. | [optional]
 **`time_limits`** | **`Union{Absent,Nothing,UpDown}`** | Minimum amount of time a resource has to stay in the committed or shutdown state (minutes). Units: min. | [optional]
 **`start_fuel_mmbtu_per_mw`** | **`Union{Absent,Float64,Nothing}`** | Startup fuel use per MW of nameplate capacity of each generator. Units: MMBtu/MW. | [optional]
 **`lifetime`** | **`Union{Absent,Int64,Nothing}`** | Maximum number of years a technology can be active once installed. Units: yr. | [optional]

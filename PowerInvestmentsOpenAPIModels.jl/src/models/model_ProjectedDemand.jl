@@ -6,7 +6,7 @@ A projected demand in a region: an exogenous load profile that must be served, w
   - `id`: ID for individual component.
   - `name`: Name of the component.
   - `available`: Indicator of whether the component is connected and online (`true`) or disconnected, offline, or down (`false`).
-  - `power_systems_type`: Corresponding type to be used in PCM modeling.
+  - `power_systems_type`: Name of the operations component type that corresponds to this technology.
   - `region`: Location where the component applies. Can be a zone or node.
   - `peak_demand_mw`: Peak demand. Demands with existing loads in the base system derive their peak demand from those loads, not from this value. Units: MW.
   - `construction_year`: The year in which a new demand starts. Should only be used for new demands.

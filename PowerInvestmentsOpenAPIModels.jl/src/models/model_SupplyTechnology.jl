@@ -18,7 +18,7 @@ Candidate generation technology for a region, representing either a thermal or a
   - `capacity_limits`: Minimum and maximum allowable installed capacity for a technology, given either as a single bound applied to all capacity or as a mapping from a float key (stringified) to the bound that applies at that key. Units: MW.
   - `outage_factor`: Planned and forced outage factors for a technology, each a fraction of total availability (the fraction of hours in a year the technology is unavailable).
   - `min_generation_fraction`: Minimum generation as a fraction of total capacity. Units: 1.
-  - `ramp_limits`: Maximum decrease and increase in output between operation periods. Units: MW/min.
+  - `ramp_limits`: Maximum increase and decrease in output per minute, as fractions of installed capacity. Units: pu/min.
   - `time_limits`: Minimum amount of time a resource has to stay in the committed or shutdown state (minutes). Units: min.
   - `start_fuel_mmbtu_per_mw`: Startup fuel use per MW of nameplate capacity of each generator. Units: MMBtu/MW.
   - `lifetime`: Maximum number of years a technology can be active once installed. Units: yr.

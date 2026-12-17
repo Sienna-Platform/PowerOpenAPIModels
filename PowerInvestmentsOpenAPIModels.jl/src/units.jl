@@ -182,7 +182,7 @@ InfrastructureCoreOpenAPIModels.has_declared_unit(
 InfrastructureCoreOpenAPIModels.declared_unit(
     ::Type{DemandSideTechnology},
     ::Val{:ramp_limits},
-) = "MW/min"
+) = "pu/min"
 InfrastructureCoreOpenAPIModels.declared_quantity(
     ::Type{DemandSideTechnology},
     ::Val{:ramp_limits},
@@ -355,6 +355,126 @@ InfrastructureCoreOpenAPIModels.declared_quantity(
     ::Type{NodalHVDCTransportTechnology},
     ::Val{:unit_size},
 ) = "ActivePower"
+InfrastructureCoreOpenAPIModels.has_declared_unit(
+    ::Type{ProjectedDemand},
+    ::Val{:peak_demand_mw},
+) = true
+InfrastructureCoreOpenAPIModels.declared_unit(
+    ::Type{ProjectedDemand},
+    ::Val{:peak_demand_mw},
+) = "MW"
+InfrastructureCoreOpenAPIModels.declared_quantity(
+    ::Type{ProjectedDemand},
+    ::Val{:peak_demand_mw},
+) = "ActivePower"
+InfrastructureCoreOpenAPIModels.has_declared_unit(
+    ::Type{ProjectedDemand},
+    ::Val{:growth_rate},
+) = true
+InfrastructureCoreOpenAPIModels.declared_unit(
+    ::Type{ProjectedDemand},
+    ::Val{:growth_rate},
+) = "1"
+InfrastructureCoreOpenAPIModels.declared_quantity(
+    ::Type{ProjectedDemand},
+    ::Val{:growth_rate},
+) = "Fraction"
+InfrastructureCoreOpenAPIModels.has_declared_unit(
+    ::Type{ProjectedDemand},
+    ::Val{:max_demand_curtailment},
+) = true
+InfrastructureCoreOpenAPIModels.declared_unit(
+    ::Type{ProjectedDemand},
+    ::Val{:max_demand_curtailment},
+) = "1"
+InfrastructureCoreOpenAPIModels.declared_quantity(
+    ::Type{ProjectedDemand},
+    ::Val{:max_demand_curtailment},
+) = "Fraction"
+InfrastructureCoreOpenAPIModels.has_declared_unit(
+    ::Type{ProjectedDemand},
+    ::Val{:curtailment_cost},
+) = true
+InfrastructureCoreOpenAPIModels.declared_unit(
+    ::Type{ProjectedDemand},
+    ::Val{:curtailment_cost},
+) = "USD/MWh"
+InfrastructureCoreOpenAPIModels.declared_quantity(
+    ::Type{ProjectedDemand},
+    ::Val{:curtailment_cost},
+) = "CostPerEnergy"
+InfrastructureCoreOpenAPIModels.has_declared_unit(
+    ::Type{ProjectedDemand},
+    ::Val{:value_of_lost_load},
+) = true
+InfrastructureCoreOpenAPIModels.declared_unit(
+    ::Type{ProjectedDemand},
+    ::Val{:value_of_lost_load},
+) = "USD/MWh"
+InfrastructureCoreOpenAPIModels.declared_quantity(
+    ::Type{ProjectedDemand},
+    ::Val{:value_of_lost_load},
+) = "CostPerEnergy"
+InfrastructureCoreOpenAPIModels.has_declared_unit(
+    ::Type{ProjectedDemand},
+    ::Val{:flexible_fraction},
+) = true
+InfrastructureCoreOpenAPIModels.declared_unit(
+    ::Type{ProjectedDemand},
+    ::Val{:flexible_fraction},
+) = "1"
+InfrastructureCoreOpenAPIModels.declared_quantity(
+    ::Type{ProjectedDemand},
+    ::Val{:flexible_fraction},
+) = "Fraction"
+InfrastructureCoreOpenAPIModels.has_declared_unit(
+    ::Type{ProjectedDemand},
+    ::Val{:max_demand_delay},
+) = true
+InfrastructureCoreOpenAPIModels.declared_unit(
+    ::Type{ProjectedDemand},
+    ::Val{:max_demand_delay},
+) = "min"
+InfrastructureCoreOpenAPIModels.declared_quantity(
+    ::Type{ProjectedDemand},
+    ::Val{:max_demand_delay},
+) = "OperationalDuration"
+InfrastructureCoreOpenAPIModels.has_declared_unit(
+    ::Type{ProjectedDemand},
+    ::Val{:max_demand_advance},
+) = true
+InfrastructureCoreOpenAPIModels.declared_unit(
+    ::Type{ProjectedDemand},
+    ::Val{:max_demand_advance},
+) = "min"
+InfrastructureCoreOpenAPIModels.declared_quantity(
+    ::Type{ProjectedDemand},
+    ::Val{:max_demand_advance},
+) = "OperationalDuration"
+InfrastructureCoreOpenAPIModels.has_declared_unit(
+    ::Type{ProjectedDemand},
+    ::Val{:shift_efficiency},
+) = true
+InfrastructureCoreOpenAPIModels.declared_unit(
+    ::Type{ProjectedDemand},
+    ::Val{:shift_efficiency},
+) = "1"
+InfrastructureCoreOpenAPIModels.declared_quantity(
+    ::Type{ProjectedDemand},
+    ::Val{:shift_efficiency},
+) = "Fraction"
+InfrastructureCoreOpenAPIModels.has_declared_unit(
+    ::Type{ProjectedDemand},
+    ::Val{:shift_cost},
+) = true
+InfrastructureCoreOpenAPIModels.declared_unit(
+    ::Type{ProjectedDemand},
+    ::Val{:shift_cost},
+) = "USD/MWh"
+InfrastructureCoreOpenAPIModels.declared_quantity(
+    ::Type{ProjectedDemand},
+    ::Val{:shift_cost},
+) = "CostPerEnergy"
 InfrastructureCoreOpenAPIModels.has_declared_unit(
     ::Type{RetirementPotential},
     ::Val{:retirement_cost},
@@ -614,7 +734,7 @@ InfrastructureCoreOpenAPIModels.has_declared_unit(
 InfrastructureCoreOpenAPIModels.declared_unit(
     ::Type{SupplyTechnology},
     ::Val{:ramp_limits},
-) = "MW/min"
+) = "pu/min"
 InfrastructureCoreOpenAPIModels.declared_quantity(
     ::Type{SupplyTechnology},
     ::Val{:ramp_limits},

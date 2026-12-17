@@ -6,18 +6,18 @@ An end-use technology that consumes electricity and can be built, such as a hydr
   - `id`: ID for individual component.
   - `name`: Name of the component.
   - `available`: Indicator of whether the component is connected and online (`true`) or disconnected, offline, or down (`false`).
-  - `region`: Location where the component applies. Can be a zone or node.
   - `power_systems_type`: Name of the operations component type that corresponds to this technology.
-  - `technology_efficiency`: MWh of electricity per unit of output. Ex: MWh per ton of hydrogen for electrolyzers. Units: 1.
-  - `price_per_unit`: Price or value per unit of output. Ex: USD per ton of hydrogen for electrolyzers. Units: USD/t.
-  - `min_power`: Minimum operation of demandside unit as a fraction of peak demand. Units: 1.
-  - `peak_demand_mw`: Peak demand value in MW. Units: MW.
-  - `max_demand_delay`: Maximum number of minutes that demand can be deferred or delayed (minutes). Units: min.
-  - `max_demand_advance`: Maximum number of minutes that demand can be scheduled in advance of the original schedule (minutes). Units: min.
-  - `demand_energy_efficiency`: Energy efficiency associated with time shifting demand. Represents energy losses due to time shifting. Units: 1.
-  - `shift_variable_cost`: Variable operation and maintenance costs associated with flexible demand deferral/advancement. Units: USD/MWh.
-  - `curtailment_cost`: Energy cost of curtailed demand, USD per MWh. Units: USD/MWh.
-  - `max_demand_curtailment`: Maximum fraction of demand that can be curtailed. Units: 1.
+  - `region`: Location where the component applies. Can be a zone or node.
+  - `capacity_limits`: Minimum and maximum allowable installed capacity for a technology. Units: MW.
+  - `unit_size`: Size of each unit being built. Units: MW.
+  - `capital_costs`: Capital and interconnection cost for investing in a technology (capital cost in USD/MW).
+  - `operation_costs`: Fixed and variable O&M costs, the variable cost per MWh consumed. Units: USD/MWh.
+  - `min_power`: Minimum consumption as a fraction of installed capacity. Units: 1.
+  - `ramp_limits`: Maximum increase and decrease in consumption per minute, as fractions of installed capacity. Units: pu/min.
+  - `technology_efficiency`: Electricity consumed per unit of product. Ex: MWh per tonne of hydrogen for electrolyzers. Units: 1.
+  - `price_per_unit`: Price or value per unit of product. Ex: USD per tonne of hydrogen for electrolyzers. Units: USD/t.
+  - `lifetime`: Maximum number of years a technology can be active once installed. Units: yr.
+  - `financial_data`: Struct containing relevant financial information for a technology.
 """
 Base.@kwdef struct DemandSideTechnology <: APIModel
     id::Int64

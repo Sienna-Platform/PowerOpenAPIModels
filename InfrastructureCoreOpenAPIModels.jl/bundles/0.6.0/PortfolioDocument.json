@@ -635,71 +635,6 @@
       "title": "DataSource",
       "type": "object"
     },
-    "DemandRequirement": {
-      "additionalProperties": false,
-      "description": "Demand requirements for a region. New demand enters at a stated peak in its construction year and scales forward by a growth rate; `value_of_lost_load` and `unserved_demand_curve` price whatever portion goes unserved.",
-      "properties": {
-        "available": {
-          "default": true,
-          "description": "Indicator of whether the component is connected and online (`true`) or disconnected, offline, or down (`false`).",
-          "type": "boolean"
-        },
-        "conformity": {
-          "default": "UNDEFINED",
-          "description": "Indicator of how the demand requirement should conform to the load profile of existing technologies in the system. Should only be used for new demand requirements.",
-          "type": "string"
-        },
-        "growth_rate": {
-          "default": 0.0,
-          "description": "The annual growth rate of the demand requirement, used to scale present-day loads into future projections. Should only be used for conforming loads. Units: 1.",
-          "type": "number"
-        },
-        "id": {
-          "description": "ID for individual component.",
-          "type": "integer"
-        },
-        "name": {
-          "description": "Name of the component.",
-          "type": "string"
-        },
-        "new_construction_year": {
-          "default": 2020,
-          "description": "The year in which the new demand requirement will be installed. Should only be used for new demand requirements.",
-          "type": "integer"
-        },
-        "new_demand_mw": {
-          "default": 0.0,
-          "description": "The value of the peak demand to be used for new DemandRequirements. Units: MW.",
-          "type": "number"
-        },
-        "power_systems_type": {
-          "description": "Name of the operations component type that corresponds to this technology.",
-          "type": "string"
-        },
-        "region": {
-          "description": "Location where the component applies. Can be a zone or node.",
-          "items": {
-            "type": "integer"
-          },
-          "type": "array"
-        },
-        "unserved_demand_curve": {
-          "$ref": "#/$defs/ValueCurve",
-          "description": "Piecewise curve to scale the cost of unserved load based on the value of lost load. Units: USD/MWh."
-        },
-        "value_of_lost_load": {
-          "description": "Value of unserved load. Units: USD/MWh.",
-          "type": "number"
-        }
-      },
-      "required": [
-        "id",
-        "name",
-        "power_systems_type"
-      ],
-      "title": "DemandRequirement",
-      "type": "object"
-    },
     "DemandSideTechnology": {
       "additionalProperties": false,
       "description": "An end-use technology that consumes electricity and can be built, such as a hydrogen electrolyzer, direct air capture, or an industrial heat pump. Its consumption is a decision, valued by what it produces: `technology_efficiency` converts electricity into product and `price_per_unit` prices the product. It carries the capital and operating cost of new capacity together with its capacity limits, minimum consumption, and ramp limits.",
@@ -708,9 +643,9 @@
           "description": "Indicator of whether the component is connected and online (`true`) or disconnected, offline, or down (`false`).",
           "type": "boolean"
         },
-        "curtailment_cost": {
-          "$ref": "#/$defs/ValueCurve",
-          "description": "Energy cost of curtailed demand, USD per MWh. Units: USD/MWh."
+        "capacity_limits": {
+          "$ref": "#/$defs/MinMax",
+          "description": "Minimum and maximum allowable installed capacity for a technology. Units: MW."
         },
         "capital_costs": {
           "$ref": "#/$defs/CapitalCost",
@@ -748,7 +683,11 @@
         },
         "price_per_unit": {
           "$ref": "#/$defs/ValueCurve",
-          "description": "Price or value per unit of output. Ex: USD per ton of hydrogen for electrolyzers. Units: USD/t."
+          "description": "Price or value per unit of product. Ex: USD per tonne of hydrogen for electrolyzers. Units: USD/t."
+        },
+        "ramp_limits": {
+          "$ref": "#/$defs/UpDown",
+          "description": "Maximum increase and decrease in consumption per minute, as fractions of installed capacity. Units: pu/min."
         },
         "region": {
           "description": "Location where the component applies. Can be a zone or node.",
@@ -757,10 +696,6 @@
           },
           "type": "array"
         },
-        "shift_variable_cost": {
-          "$ref": "#/$defs/ValueCurve",
-          "description": "Variable operation and maintenance costs associated with flexible demand deferral/advancement. Units: USD/MWh."
-        },
         "technology_efficiency": {
           "default": 1.0,
           "description": "Electricity consumed per unit of product. Ex: MWh per tonne of hydrogen for electrolyzers. Units: 1.",
@@ -768,7 +703,7 @@
         },
         "unit_size": {
           "default": 0.0,
-          "description": "Used for discrete investment decisions. Size of each unit being built. Units: MW.",
+          "description": "Size of each unit being built. Units: MW.",
           "type": "number"
         }
       },
@@ -2553,7 +2488,7 @@
           "type": "number"
         },
         "power_systems_type": {
-          "description": "Corresponding type to be used in PCM modeling.",
+          "description": "Name of the operations component type that corresponds to this technology.",
           "type": "string"
         },
         "region": {
@@ -3564,7 +3499,7 @@
         },
         "ramp_limits": {
           "$ref": "#/$defs/UpDown",
-          "description": "Maximum decrease and increase in output between operation periods. Units: MW/min."
+          "description": "Maximum increase and decrease in output per minute, as fractions of installed capacity. Units: pu/min."
         },
         "region": {
           "description": "Location where the component applies. Can be a zone or node.",
@@ -4157,12 +4092,6 @@
         "DCBus": {
           "items": {
             "$ref": "#/$defs/DCBus"
-          },
-          "type": "array"
-        },
-        "DemandRequirement": {
-          "items": {
-            "$ref": "#/$defs/DemandRequirement"
           },
           "type": "array"
         },

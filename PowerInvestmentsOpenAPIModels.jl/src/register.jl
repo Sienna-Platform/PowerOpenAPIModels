@@ -24,6 +24,9 @@ function __init__()
     InfrastructureCoreOpenAPIModels.register_model_type!(
         NodalHVDCTransportTechnologyLineLoss,
     )
+    InfrastructureCoreOpenAPIModels.register_model_type!(ProjectedDemand)
+    InfrastructureCoreOpenAPIModels.register_model_type!(ProjectedDemandCurtailmentCost)
+    InfrastructureCoreOpenAPIModels.register_model_type!(ProjectedDemandShiftCost)
     InfrastructureCoreOpenAPIModels.register_model_type!(RequirementAssociation)
     InfrastructureCoreOpenAPIModels.register_model_type!(RetirementPotential)
     InfrastructureCoreOpenAPIModels.register_model_type!(RetirementPotentialBuildYear)
