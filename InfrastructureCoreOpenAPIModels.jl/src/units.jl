@@ -43,6 +43,7 @@ const UNIT_VOCABULARY = Dict{Tuple{String, String}, Float64}(
     ("FractionPerTime", "1/min") => 1.0,
     ("Frequency", "Hz") => 60.0,
     ("HeadRate", "m/s") => 1.0,
+    ("HeatRate", "GJ/MWh") => 0.9478171203133172,
     ("HeatRate", "MMBtu/MWh") => 1.0,
     ("Impedance", "ohm") => 1.0,
     ("Inductance", "H") => 1.0,
@@ -68,7 +69,12 @@ const UNIT_VOCABULARY = Dict{Tuple{String, String}, Float64}(
     ("Volume", "km3") => 1.0e9,
     ("Volume", "m3") => 1.0,
     ("VolumeFlowRate", "L/h") => 2.7777777777777776e-7,
+    ("VolumeFlowRate", "km3/h") => 277777.77777777775,
+    ("VolumeFlowRate", "m3/h") => 0.0002777777777777778,
     ("VolumeFlowRate", "m3/s") => 1.0,
+    ("VolumePerEnergy", "L/MWh") => 0.001,
+    ("VolumePerEnergy", "km3/MWh") => 1.0e9,
+    ("VolumePerEnergy", "m3/MWh") => 1.0,
 )
 
 has_conversion_factor(q::AbstractString, u::AbstractString) =
