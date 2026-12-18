@@ -2466,7 +2466,7 @@
     }
   },
   "plant_associations": [],
-  "schema_version": "0.6.0",
+  "schema_version": "0.6.1",
   "service_associations": [],
   "supplemental_attribute_associations": [
     {
